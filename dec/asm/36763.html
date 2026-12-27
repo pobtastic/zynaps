@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 36763</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 36763. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 36763" />
+<meta property="og:description" content="Zynaps: Routine at 36763. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/36763.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/36763.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 36763",
+"name": "Zynaps: Routine at 36763",
+"description": "Zynaps: Routine at 36763. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/36763.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 36763"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/36763.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36720.html">36720</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36763">Map</a></td>
+<td class="next">
+Next: <a href="36802.html">36802</a>
+</td>
+</tr>
+</table>
+<div class="description">36763: Place Sprites</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="43501.html">Interrupt_Playing</a>.
+</div>
+<div class="paragraph">
+Works out which rows every active object is on, ready for <a href="34250.html">Draw_PlayingArea</a> to draw them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprites</td>
+<td class="address-2"><span id="36763"></span>36763</td>
+<td class="instruction">CALL <a href="36720.html">Clear_RowSprites</a></td>
+<td class="comment-1" rowspan="1">Call <a href="36720.html">Clear_RowSprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36766"></span>36766</td>
+<td class="instruction">LD IY,62976</td>
+<td class="comment-1" rowspan="2">Start with the last object, at <a href="62316.html#62976">Object_CornerMarkers</a>, and set a counter for 16 objects.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36770"></span>36770</td>
+<td class="instruction">LD B,16</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprites_Loop</td>
+<td class="address-2"><span id="36772"></span>36772</td>
+<td class="instruction">BIT 7,(IY+8)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="36763.html#36783">Place_Sprites_Next</a> if the object isn't active.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36776"></span>36776</td>
+<td class="instruction">JR Z,<a href="36763.html#36783">Place_Sprites_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36778"></span>36778</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Call <a href="36802.html">Place_Sprite</a>, keeping the counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36779"></span>36779</td>
+<td class="instruction">CALL <a href="36802.html">Place_Sprite</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36782"></span>36782</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36783"></span>
+<div class="comments">
+<div class="paragraph">
+The objects are placed from the last to the first, so the ship is drawn first and keeps its own colour.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprites_Next</td>
+<td class="address-2"><span id="36783"></span>36783</td>
+<td class="instruction">LD DE,65492</td>
+<td class="comment-1" rowspan="2">Move to the object before this one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36786"></span>36786</td>
+<td class="instruction">ADD IY,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36788"></span>36788</td>
+<td class="instruction">LD HL,32642</td>
+<td class="comment-1" rowspan="7">Make a noise if *<a href="32638.html#32643">Noise_Sprites_Mask</a> is set for this interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36791"></span>36791</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36792"></span>36792</td>
+<td class="instruction">XOR %00011000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36794"></span>36794</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36795"></span>36795</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36796"></span>36796</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36797"></span>36797</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36799"></span>36799</td>
+<td class="instruction">DJNZ <a href="36763.html#36772">Place_Sprites_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter and loop back to <a href="36763.html#36772">Place_Sprites_Loop</a> until all of the objects are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36801"></span>36801</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36720.html">36720</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36763">Map</a></td>
+<td class="next">
+Next: <a href="36802.html">36802</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/8F9B.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

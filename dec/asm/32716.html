@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Game status buffer entry at 32716</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Game status buffer entry at 32716. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Game status buffer entry at 32716" />
+<meta property="og:description" content="Zynaps: Game status buffer entry at 32716. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/32716.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/32716.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Game status buffer entry at 32716",
+"name": "Zynaps: Game status buffer entry at 32716",
+"description": "Zynaps: Game status buffer entry at 32716. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/32716.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at 32716"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/32716.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32668.html">32668</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32716">Map</a></td>
+<td class="next">
+Next: <a href="32764.html">32764</a>
+</td>
+</tr>
+</table>
+<div class="description">32716: Player 2 Data</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The same as <a href="32668.html">Player1_Data</a>, but for player 2.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player2_Data</td>
+<td class="address-1"><span id="32716"></span>32716</td>
+<td class="instruction">DEFB 0,0,0,0</td>
+<td class="comment-1" rowspan="1">Score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32720"></span>32720</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Lives left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32721"></span>32721</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Lives lost on this level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32722"></span>32722</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Position in the level order.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32723"></span>32723</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Selected power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32724"></span>32724</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Special weapon.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32725"></span>32725</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Strength of the special weapon.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32726"></span>32726</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Laser power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32727"></span>32727</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Ship speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32728"></span>32728</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Extra lives awarded.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32729"></span>32729</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="5">Saved level state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32737"></span>32737</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32745"></span>32745</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32753"></span>32753</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32761"></span>32761</td>
+<td class="instruction">DEFB 0,0,0</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32668.html">32668</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32716">Map</a></td>
+<td class="next">
+Next: <a href="32764.html">32764</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/7FCC.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

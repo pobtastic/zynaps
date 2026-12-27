@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 91EC</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 91EC. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 91EC" />
+<meta property="og:description" content="Zynaps: Routine at 91EC. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/91EC.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/91EC.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 91EC",
+"name": "Zynaps: Routine at 91EC",
+"description": "Zynaps: Routine at 91EC. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/91EC.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 91EC"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/91EC.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="91E2.html">91E2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#91ec">Map</a></td>
+<td class="next">
+Next: <a href="938D.html">938D</a>
+</td>
+</tr>
+</table>
+<div class="description">91EC: Create Enemy Wave</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="AD66.html">Run_LevelScript</a>.
+</div>
+<div class="paragraph">
+Creates a wave of enemies from <a href="6943.html">Data_EnemyWaves</a>. If there isn't room for all of them, the rest are left out.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Wave number</td>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Vertical position</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Horizontal position</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Carry flag set if the wave was created</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_EnemyWave</td>
+<td class="address-2"><span id="91ec"></span>91EC</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the position and the wave number on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91ed"></span>91ED</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91ee"></span>91EE</td>
+<td class="instruction">LD A,($8072)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="91EC.html#9389">Create_EnemyWave_NoRoom</a> if *<a href="8072.html">EnemiesAvailable</a> shows that there isn't room for any more enemies.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91f1"></span>91F1</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91f2"></span>91F2</td>
+<td class="instruction">JP Z,<a href="91EC.html#9389">Create_EnemyWave_NoRoom</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91f5"></span>91F5</td>
+<td class="instruction">LD A,($8073)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="91EC.html#9389">Create_EnemyWave_NoRoom</a> if *<a href="8073.html">WavesAvailable</a> shows that there isn't room for another wave.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91f8"></span>91F8</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91f9"></span>91F9</td>
+<td class="instruction">JP M,<a href="91EC.html#9389">Create_EnemyWave_NoRoom</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91fc"></span>91FC</td>
+<td class="instruction">LD ($8073),A</td>
+<td class="comment-1" rowspan="1">Write the new number of waves to *<a href="8073.html">WavesAvailable</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="91ff"></span>
+<div class="comments">
+<div class="paragraph">
+Find an unused entry for the wave.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91ff"></span>91FF</td>
+<td class="instruction">LD IX,$8075</td>
+<td class="comment-1" rowspan="3">Point <span class="register">IX</span> at <a href="8075.html">ActiveWaves</a>, and start with wave 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9203"></span>9203</td>
+<td class="instruction">LD DE,$0003</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9206"></span>9206</td>
+<td class="instruction">LD C,D</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9207"></span>
+<div class="comments">
+<div class="paragraph">
+There's always a free entry, as the number of waves was checked first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_EnemyWave_FindEntry</td>
+<td class="address-2"><span id="9207"></span>9207</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="91EC.html#9212">Create_EnemyWave_FoundEntry</a> if this entry isn't being used.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="920a"></span>920A</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="920b"></span>920B</td>
+<td class="instruction">JR Z,<a href="91EC.html#9212">Create_EnemyWave_FoundEntry</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="920d"></span>920D</td>
+<td class="instruction">ADD IX,DE</td>
+<td class="comment-1" rowspan="2">Move to the next entry.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="920f"></span>920F</td>
+<td class="instruction">INC C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9210"></span>9210</td>
+<td class="instruction">JR <a href="91EC.html#9207">Create_EnemyWave_FindEntry</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="91EC.html#9207">Create_EnemyWave_FindEntry</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9212"></span>
+<div class="comments">
+<div class="paragraph">
+This entry is free.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_EnemyWave_FoundEntry</td>
+<td class="address-2"><span id="9212"></span>9212</td>
+<td class="instruction">LD (IX+$00),$00</td>
+<td class="comment-1" rowspan="1">Start with no enemies in the wave.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9216"></span>9216</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="2">Keep the entry number in <span class="register">A'</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9217"></span>9217</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9218"></span>9218</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="8">Restore the wave number from the stack, and look it up in <a href="6926.html">Table_EnemyWaveOffsets</a> and <a href="6943.html">Data_EnemyWaves</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9219"></span>9219</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="921a"></span>921A</td>
+<td class="instruction">LD HL,$6926</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="921d"></span>921D</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="921e"></span>921E</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="921f"></span>921F</td>
+<td class="instruction">LD HL,$6943</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9222"></span>9222</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9223"></span>9223</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9224"></span>9224</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Copy the bonus for destroying all of the wave.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9225"></span>9225</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9226"></span>9226</td>
+<td class="instruction">LD (IX+$01),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9229"></span>9229</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the enemy type and the number of enemies.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="922a"></span>922A</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="922b"></span>922B</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="922c"></span>922C</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="922d"></span>922D</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the number of enemies on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="922e"></span>922E</td>
+<td class="instruction">LD DE,$806A</td>
+<td class="comment-1" rowspan="4">Store the enemy type, and point <span class="register">DE</span> at <a href="806A.html">NewEnemy_Patterns</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9231"></span>9231</td>
+<td class="instruction">BIT 7,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9233"></span>9233</td>
+<td class="instruction">RES 7,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9235"></span>9235</td>
+<td class="instruction">LD (IX+$02),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9238"></span>9238</td>
+<td class="instruction">JR Z,<a href="91EC.html#9245">Create_EnemyWave_TypePatternLoop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="91EC.html#9245">Create_EnemyWave_TypePatternLoop</a> if the movement pattern is the same as the enemy type.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="923a"></span>923A</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="4">Fetch the movement pattern, and move past the two bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="923b"></span>923B</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="923c"></span>923C</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="923d"></span>923D</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label">Create_EnemyWave_PatternLoop</td>
+<td class="address-2"><span id="923e"></span>923E</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="3">Use the pattern for every enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="923f"></span>923F</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9240"></span>9240</td>
+<td class="instruction">DJNZ <a href="91EC.html#923e">Create_EnemyWave_PatternLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9242"></span>9242</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="2">Fetch the enemy type and jump to <a href="91EC.html#9249">Create_EnemyWave_FillTemplate</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9243"></span>9243</td>
+<td class="instruction">JR <a href="91EC.html#9249">Create_EnemyWave_FillTemplate</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9245"></span>
+<div class="comments">
+<div class="paragraph">
+The enemy type chooses the pattern.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_EnemyWave_TypePatternLoop</td>
+<td class="address-2"><span id="9245"></span>9245</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="3">Use the pattern for every enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9246"></span>9246</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9247"></span>9247</td>
+<td class="instruction">DJNZ <a href="91EC.html#9245">Create_EnemyWave_TypePatternLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9249"></span>
+<div class="comments">
+<div class="paragraph">
+Fill in <a href="803E.html">NewEnemy</a> with everything which is the same for all of the enemies.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_EnemyWave_FillTemplate</td>
+<td class="address-2"><span id="9249"></span>9249</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="6">Stash the wave pointer on the stack, and clear <a href="803E.html">NewEnemy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="924a"></span>924A</td>
+<td class="instruction">LD HL,$803E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="924d"></span>924D</td>
+<td class="instruction">LD DE,$803F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9250"></span>9250</td>
+<td class="instruction">LD (HL),$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9252"></span>9252</td>
+<td class="instruction">LD BC,$002B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9255"></span>9255</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9257"></span>9257</td>
+<td class="instruction">LD HL,$F36C</td>
+<td class="comment-1" rowspan="2">Point the template at <a href="F36C.html">Object_Ship</a> (the ship) as its target.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="925a"></span>925A</td>
+<td class="instruction">LD ($8067),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="925d"></span>925D</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="8">Point <span class="register">HL</span> at the enemy type in <a href="6A65.html">Data_EnemyTypes</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="925e"></span>925E</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="925f"></span>925F</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9260"></span>9260</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9261"></span>9261</td>
+<td class="instruction">LD HL,$6A65</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9264"></span>9264</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9265"></span>9265</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9267"></span>9267</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9268"></span>9268</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Copy the first byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9269"></span>9269</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="926a"></span>926A</td>
+<td class="instruction">LD ($8056),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="926d"></span>926D</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Fetch how the enemy fires.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="926e"></span>926E</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="926f"></span>926F</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9270"></span>9270</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="3">Add *<a href="80E9.html">EnemyTypeAdjustment</a>, so that it fires differently at a more powerful player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9271"></span>9271</td>
+<td class="instruction">LD A,($80E9)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9274"></span>9274</td>
+<td class="instruction">ADD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9275"></span>9275</td>
+<td class="instruction">AND %00011100</td>
+<td class="comment-1" rowspan="1">Keep only bits 2-4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9277"></span>9277</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="8">Look up the way of firing in <a href="6B15.html">Data_EnemyFireTypes</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9278"></span>9278</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9279"></span>9279</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="927a"></span>927A</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="927b"></span>927B</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="927c"></span>927C</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="927e"></span>927E</td>
+<td class="instruction">LD HL,$6B15</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9281"></span>9281</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9282"></span>9282</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="6">Copy the first two bytes of it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9283"></span>9283</td>
+<td class="instruction">LD ($8057),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9286"></span>9286</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9287"></span>9287</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9288"></span>9288</td>
+<td class="instruction">LD ($805E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="928b"></span>928B</td>
+<td class="instruction">LD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="928c"></span>928C</td>
+<td class="instruction">AND %11100011</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1 and 5-7 of the original value.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="928e"></span>928E</td>
+<td class="instruction">LD ($805F),A</td>
+<td class="comment-1" rowspan="5">Write that, and copy the third byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9291"></span>9291</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9292"></span>9292</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9293"></span>9293</td>
+<td class="instruction">LD ($8060),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9296"></span>9296</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9297"></span>9297</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the third byte of the enemy type.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9298"></span>9298</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3, for the points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="929a"></span>929A</td>
+<td class="instruction">LD ($804A),A</td>
+<td class="comment-1" rowspan="7">Write both halves of the byte separately.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="929d"></span>929D</td>
+<td class="instruction">XOR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="929e"></span>929E</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="929f"></span>929F</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92a0"></span>92A0</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92a1"></span>92A1</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92a2"></span>92A2</td>
+<td class="instruction">LD ($8055),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92a5"></span>92A5</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="15">Copy the last five bytes, which include the object type, the colour and the hits needed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92a6"></span>92A6</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92a7"></span>92A7</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92a8"></span>92A8</td>
+<td class="instruction">LD ($804E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92ab"></span>92AB</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92ac"></span>92AC</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92ad"></span>92AD</td>
+<td class="instruction">LD ($8052),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92b0"></span>92B0</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92b1"></span>92B1</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92b2"></span>92B2</td>
+<td class="instruction">LD ($8045),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92b5"></span>92B5</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92b6"></span>92B6</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92b7"></span>92B7</td>
+<td class="instruction">LD ($8063),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92ba"></span>92BA</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92bb"></span>92BB</td>
+<td class="instruction">LD ($804B),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92be"></span>92BE</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="2">Call <a href="93A7.html">Get_EnemySprite</a> to get a sprite for this enemy type.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92bf"></span>92BF</td>
+<td class="instruction">CALL <a href="93A7.html">Get_EnemySprite</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92c2"></span>92C2</td>
+<td class="instruction">LD ($803E),HL</td>
+<td class="comment-1" rowspan="1">Write the address of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92c5"></span>92C5</td>
+<td class="instruction">LD DE,$000F</td>
+<td class="comment-1" rowspan="4">Copy the byte which shows what memory the sprite is using.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92c8"></span>92C8</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92c9"></span>92C9</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92ca"></span>92CA</td>
+<td class="instruction">LD ($8061),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92cd"></span>92CD</td>
+<td class="instruction">LD DE,$FFFD</td>
+<td class="comment-1" rowspan="4">Copy the byte which says which of the sprite's rows to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92d0"></span>92D0</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92d1"></span>92D1</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92d2"></span>92D2</td>
+<td class="instruction">LD ($8049),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92d5"></span>92D5</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Start with the first frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92d7"></span>92D7</td>
+<td class="instruction">LD ($8040),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92da"></span>92DA</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="2">Write the wave's entry number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92db"></span>92DB</td>
+<td class="instruction">LD ($8058),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92de"></span>92DE</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="3">Restore the wave pointer, the number of enemies and the position from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92df"></span>92DF</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92e0"></span>92E0</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92e1"></span>92E1</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="8">Set the delay between the enemies, with a delay of one for the first, and set a counter for the enemies.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92e2"></span>92E2</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92e3"></span>92E3</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92e4"></span>92E4</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92e5"></span>92E5</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92e6"></span>92E6</td>
+<td class="instruction">LD D,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92e8"></span>92E8</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92e9"></span>92E9</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92ea"></span>92EA</td>
+<td class="instruction">LD HL,$806A</td>
+<td class="comment-1" rowspan="2">Point the instruction at <a href="91EC.html#931a">Create_EnemyWave_Pattern</a> to <a href="806A.html">NewEnemy_Patterns</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92ed"></span>92ED</td>
+<td class="instruction">LD ($931B),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="92f0"></span>
+<div class="comments">
+<div class="paragraph">
+Create the enemies one at a time, by copying <a href="803E.html">NewEnemy</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_EnemyWave_Loop</td>
+<td class="address-2"><span id="92f0"></span>92F0</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="3">Call <a href="938D.html">Get_FreeEnemy</a>, and jump to <a href="91EC.html#9386">Create_EnemyWave_TooMany</a> if there isn't room for another enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92f1"></span>92F1</td>
+<td class="instruction">CALL <a href="938D.html">Get_FreeEnemy</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92f4"></span>92F4</td>
+<td class="instruction">JP NC,<a href="91EC.html#9386">Create_EnemyWave_TooMany</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92f7"></span>92F7</td>
+<td class="instruction">INC (IX+$00)</td>
+<td class="comment-1" rowspan="1">Add one to the number of enemies in the wave.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92fa"></span>92FA</td>
+<td class="instruction">LD A,(IY+$24)</td>
+<td class="comment-1" rowspan="2">Copy the object's own bit, as it's always the same.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92fd"></span>92FD</td>
+<td class="instruction">LD ($8062),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9300"></span>9300</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="6">Copy the first 09 bytes of <a href="803E.html">NewEnemy</a> to the object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9301"></span>9301</td>
+<td class="instruction">PUSH IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9303"></span>9303</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9304"></span>9304</td>
+<td class="instruction">LD HL,$803E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9307"></span>9307</td>
+<td class="instruction">LD BC,$0009</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="930a"></span>930A</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="930c"></span>930C</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="6">Skip the address of its drawing entries, and copy the rest.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="930d"></span>930D</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="930e"></span>930E</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="930f"></span>930F</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9310"></span>9310</td>
+<td class="instruction">LD BC,$0021</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9313"></span>9313</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9315"></span>9315</td>
+<td class="instruction">LD ($8067),IY</td>
+<td class="comment-1" rowspan="1">Point the template at this enemy, so that it becomes the target for the next one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9319"></span>9319</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Restore the enemy counter.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="931a"></span>
+<div class="comments">
+<div class="paragraph">
+The address of the pattern is kept in the instruction.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_EnemyWave_Pattern</td>
+<td class="address-1"><span id="931a"></span>931A</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="4">Fetch the movement pattern for this enemy, and move to the next one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="931d"></span>931D</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="931e"></span>931E</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="931f"></span>931F</td>
+<td class="instruction">LD ($931B),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9322"></span>9322</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="7">Look it up in <a href="6800.html">Table_MovementPatternOffsets</a> and <a href="681C.html">Data_MovementPatterns</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9324"></span>9324</td>
+<td class="instruction">LD HL,$6800</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9327"></span>9327</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9328"></span>9328</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9329"></span>9329</td>
+<td class="instruction">LD HL,$681C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="932c"></span>932C</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="932d"></span>932D</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="932e"></span>932E</td>
+<td class="instruction">LD (IY+$1D),L</td>
+<td class="comment-1" rowspan="2">Point the object at the start of the pattern.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9331"></span>9331</td>
+<td class="instruction">LD (IY+$1E),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9334"></span>9334</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Set the delay before it starts to move.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9335"></span>9335</td>
+<td class="instruction">LD (IY+$1B),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9338"></span>9338</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Add to the delay for the next enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9339"></span>9339</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="933a"></span>933A</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="933b"></span>933B</td>
+<td class="instruction">SET 7,(IY+$08)</td>
+<td class="comment-1" rowspan="2">Mark the enemy as active and on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="933f"></span>933F</td>
+<td class="instruction">SET 5,(IY+$08)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9343"></span>9343</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="7">Work out the horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9344"></span>9344</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9345"></span>9345</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9346"></span>9346</td>
+<td class="instruction">SRA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9348"></span>9348</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9349"></span>9349</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="934a"></span>934A</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="934b"></span>934B</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Keep a copy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="934c"></span>934C</td>
+<td class="instruction">AND %11000000</td>
+<td class="comment-1" rowspan="1">Keep only bits 6-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="934e"></span>934E</td>
+<td class="instruction">LD (IY+$03),A</td>
+<td class="comment-1" rowspan="3">Write the horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9351"></span>9351</td>
+<td class="instruction">XOR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9352"></span>9352</td>
+<td class="instruction">LD (IY+$04),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9355"></span>9355</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="91EC.html#9362">Create_EnemyWave_AddPosition</a> unless the vertical position should be random.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9356"></span>9356</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9357"></span>9357</td>
+<td class="instruction">CP $FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9359"></span>9359</td>
+<td class="instruction">JR NZ,<a href="91EC.html#9362">Create_EnemyWave_AddPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="935b"></span>935B</td>
+<td class="instruction">CALL <a href="8544.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8544.html">Get_RandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="935e"></span>935E</td>
+<td class="instruction">AND %01111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9360"></span>9360</td>
+<td class="instruction">JR <a href="91EC.html#9363">Create_EnemyWave_SetVertical</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="91EC.html#9363">Create_EnemyWave_SetVertical</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9362"></span>
+<div class="comments">
+<div class="paragraph">
+The position is relative to where the wave was created.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_EnemyWave_AddPosition</td>
+<td class="address-2"><span id="9362"></span>9362</td>
+<td class="instruction">ADD A,D</td>
+<td class="comment-1" rowspan="1">Add the vertical position of the wave.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9363"></span>
+<div class="comments">
+<div class="paragraph">
+Both kinds of position end up here, in lines from the top.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_EnemyWave_SetVertical</td>
+<td class="address-2"><span id="9363"></span>9363</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="4">Move the position to the right bits, and keep a copy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9364"></span>9364</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9365"></span>9365</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9366"></span>9366</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9367"></span>9367</td>
+<td class="instruction">AND %00011111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9369"></span>9369</td>
+<td class="instruction">LD (IY+$06),A</td>
+<td class="comment-1" rowspan="3">Write the vertical position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="936c"></span>936C</td>
+<td class="instruction">XOR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="936d"></span>936D</td>
+<td class="instruction">LD (IY+$05),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9370"></span>9370</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="3">Decrease the counter and loop back to <a href="91EC.html#92f0">Create_EnemyWave_Loop</a> until all of the enemies are created.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9371"></span>9371</td>
+<td class="instruction">DEC B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9372"></span>9372</td>
+<td class="instruction">JP NZ,<a href="91EC.html#92f0">Create_EnemyWave_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9375"></span>
+<div class="comments">
+<div class="paragraph">
+Remember how many enemies are using the sprite, so that it isn't replaced too soon.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_EnemyWave_Finish</td>
+<td class="address-2"><span id="9375"></span>9375</td>
+<td class="instruction">LD HL,($803E)</td>
+<td class="comment-1" rowspan="6">Add the number of enemies to the number using the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9378"></span>9378</td>
+<td class="instruction">LD DE,$000D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="937b"></span>937B</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="937c"></span>937C</td>
+<td class="instruction">LD A,(IX+$00)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="937f"></span>937F</td>
+<td class="instruction">ADD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9380"></span>9380</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9381"></span>9381</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Set the border colour to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9382"></span>9382</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9384"></span>9384</td>
+<td class="instruction">SCF</td>
+<td class="comment-1" rowspan="1">Set the carry flag, as the wave was created.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9385"></span>9385</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9386"></span>
+<div class="comments">
+<div class="paragraph">
+There isn't room for all of the enemies.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_EnemyWave_TooMany</td>
+<td class="address-2"><span id="9386"></span>9386</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore the stack pointer to where it should be, and jump to <a href="91EC.html#9375">Create_EnemyWave_Finish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9387"></span>9387</td>
+<td class="instruction">JR <a href="91EC.html#9375">Create_EnemyWave_Finish</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9389"></span>
+<div class="comments">
+<div class="paragraph">
+The wave can't be created at all.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_EnemyWave_NoRoom</td>
+<td class="address-2"><span id="9389"></span>9389</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="2">Restore the wave number and position from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="938a"></span>938A</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="938b"></span>938B</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag, as the wave wasn't created.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="938c"></span>938C</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="91E2.html">91E2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#91ec">Map</a></td>
+<td class="next">
+Next: <a href="938D.html">938D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/37356.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

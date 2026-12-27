@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at AD16</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at AD16. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at AD16" />
+<meta property="og:description" content="Zynaps: Routine at AD16. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/AD16.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/AD16.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at AD16",
+"name": "Zynaps: Routine at AD16",
+"description": "Zynaps: Routine at AD16. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/AD16.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at AD16"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/AD16.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="ACD9.html">ACD9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ad16">Map</a></td>
+<td class="next">
+Next: <a href="AD56.html">AD56</a>
+</td>
+</tr>
+</table>
+<div class="description">AD16: Make Pixel Positions</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="ACA6.html">Task_PrepareEnemyGraphics</a>.
+</div>
+<div class="paragraph">
+Makes copies of a sprite's graphics, each one a little further to the right. Drawing the right copy is much quicker than moving the graphics every time.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to the sprite</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Make_PixelPositions</td>
+<td class="address-2"><span id="ad16"></span>AD16</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the address of the graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad17"></span>AD17</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad18"></span>AD18</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad19"></span>AD19</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad1a"></span>AD1A</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="7">Store the size of each copy in the instruction at <a href="AD16.html#ad3d">Make_PixelPositions_Size</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad1b"></span>AD1B</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad1c"></span>AD1C</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad1d"></span>AD1D</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad1e"></span>AD1E</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad1f"></span>AD1F</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad20"></span>AD20</td>
+<td class="instruction">LD ($AD3E),BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad24"></span>AD24</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="6">Store which positions are needed in the instruction at <a href="AD16.html#ad46">Make_PixelPositions_Needed</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad25"></span>AD25</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad26"></span>AD26</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad27"></span>AD27</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad28"></span>AD28</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad29"></span>AD29</td>
+<td class="instruction">LD ($AD47),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad2c"></span>AD2C</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="4">Store the size of the sprite in the instruction at <a href="AD16.html#ad49">Make_PixelPositions_MoveSize</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad2d"></span>AD2D</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad2e"></span>AD2E</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad2f"></span>AD2F</td>
+<td class="instruction">LD ($AD4A),BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad33"></span>AD33</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="3">Always make the first copy, and set a counter for 07 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad35"></span>AD35</td>
+<td class="instruction">LD B,$07</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad37"></span>AD37</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label">Make_PixelPositions_Loop</td>
+<td class="address-2"><span id="ad38"></span>AD38</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Stash the counter on the stack, and jump to <a href="AD16.html#ad48">Make_PixelPositions_Move</a> if this position doesn't need a copy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad39"></span>AD39</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad3a"></span>AD3A</td>
+<td class="instruction">JR NC,<a href="AD16.html#ad48">Make_PixelPositions_Move</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad3c"></span>AD3C</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Keep the address of the graphics.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ad3d"></span>
+<div class="comments">
+<div class="paragraph">
+The size is different for each kind of sprite.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Make_PixelPositions_Size</td>
+<td class="address-1"><span id="ad3d"></span>AD3D</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="1">Load the size of the copy. The value is written here at <a href="AD16.html#ad1a">AD1A</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad40"></span>AD40</td>
+<td class="instruction">LD B,H</td>
+<td class="comment-1" rowspan="5">Copy the graphics to the memory which follows them.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad41"></span>AD41</td>
+<td class="instruction">LD C,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad42"></span>AD42</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad43"></span>AD43</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad44"></span>AD44</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ad46"></span>
+<div class="comments">
+<div class="paragraph">
+Get the same bits every time, as the last copy moved them along.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Make_PixelPositions_Needed</td>
+<td class="address-1"><span id="ad46"></span>AD46</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1">Load the positions which are needed. The value is written here at <a href="AD16.html#ad24">AD24</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ad48"></span>
+<div class="comments">
+<div class="paragraph">
+The graphics have to move at every step, even if this position isn't kept.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Make_PixelPositions_Move</td>
+<td class="address-2"><span id="ad48"></span>AD48</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the address of the graphics on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ad49"></span>
+<div class="comments">
+<div class="paragraph">
+The size is different for each kind of sprite.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Make_PixelPositions_MoveSize</td>
+<td class="address-1"><span id="ad49"></span>AD49</td>
+<td class="instruction">LD BC,$0000</td>
+<td class="comment-1" rowspan="1">Load the size of the sprite. The value is written here at <a href="AD16.html#ad2c">AD2C</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad4c"></span>AD4C</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="3">Call <a href="8F5A.html">Move_GraphicsRight</a>, keeping the positions which are needed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad4d"></span>AD4D</td>
+<td class="instruction">CALL <a href="8F5A.html">Move_GraphicsRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad50"></span>AD50</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad51"></span>AD51</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the address of the graphics from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad52"></span>AD52</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the counter from the stack, and loop back to <a href="AD16.html#ad38">Make_PixelPositions_Loop</a> until all of the pixels are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad53"></span>AD53</td>
+<td class="instruction">DJNZ <a href="AD16.html#ad38">Make_PixelPositions_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ad55"></span>AD55</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="ACD9.html">ACD9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ad16">Map</a></td>
+<td class="next">
+Next: <a href="AD56.html">AD56</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/44310.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

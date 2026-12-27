@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Graphics</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Graphics. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Graphics" />
+<meta property="og:description" content="Zynaps: Graphics. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/graphics/graphics.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/graphics/graphics.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Graphics",
+"name": "Zynaps: Graphics",
+"description": "Zynaps: Graphics. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/graphics/graphics.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Graphics"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/graphics/graphics.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Graphics">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Graphics</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#ship">Ship</a></li>
+<li><a href="#laser-shot">Laser Shot</a></li>
+<li><a href="#round-shot">Round Shot</a></li>
+<li><a href="#explosion">Explosion</a></li>
+<li><a href="#power-up">Power-Up</a></li>
+<li><a href="#corner-markers">Corner Markers</a></li>
+<li><a href="#power-up-icons">Power-Up Icons</a></li>
+<li><a href="#enemy-0">Enemy 00</a></li>
+<li><a href="#enemy-1">Enemy 01</a></li>
+<li><a href="#enemy-2">Enemy 02</a></li>
+<li><a href="#enemy-3">Enemy 03</a></li>
+<li><a href="#enemy-4">Enemy 04</a></li>
+<li><a href="#enemy-5">Enemy 05</a></li>
+<li><a href="#enemy-6">Enemy 06</a></li>
+<li><a href="#enemy-7">Enemy 07</a></li>
+<li><a href="#enemy-8">Enemy 08</a></li>
+<li><a href="#enemy-9">Enemy 09</a></li>
+<li><a href="#enemy-10">Enemy 0A</a></li>
+<li><a href="#enemy-11">Enemy 0B</a></li>
+<li><a href="#enemy-12">Enemy 0C</a></li>
+<li><a href="#enemy-13">Enemy 0D</a></li>
+<li><a href="#enemy-14">Enemy 0E</a></li>
+<li><a href="#enemy-15">Enemy 0F</a></li>
+<li><a href="#enemy-16">Enemy 10</a></li>
+<li><a href="#enemy-17">Enemy 11</a></li>
+<li><a href="#enemy-18">Enemy 12</a></li>
+<li><a href="#enemy-19">Enemy 13</a></li>
+<li><a href="#large-enemy-1">First Large Enemy</a></li>
+<li><a href="#large-enemy-2">Second Large Enemy</a></li>
+<li><a href="#status-panel">Status Panel</a></li>
+</ul>
+<div><span id="ship"></span></div>
+<div class="box box-1">
+<div class="box-title">Ship</div>
+<div class="paragraph">
+The ship at <a href="../asm/E000.html">Graphics_Ship</a>. It is yellow while the game is being played, and flashes
+when fire has been held down for long enough to get a power-up.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="ship-1" src="../images/udgs/ship-1.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="laser-shot"></span></div>
+<div class="box box-2">
+<div class="box-title">Laser Shot</div>
+<div class="paragraph">
+A shot from <a href="../asm/E608.html">Graphics_LaserShot</a>, which is fired by <a href="../asm/9C1D.html">Fire_Laser</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="laser-shot-1" src="../images/udgs/laser-shot-1.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="round-shot"></span></div>
+<div class="box box-1">
+<div class="box-title">Round Shot</div>
+<div class="paragraph">
+A shot from <a href="../asm/E648.html">Graphics_RoundShot</a>. The enemies, the bombs and both kinds of missile all use
+this picture.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="round-shot-1" src="../images/udgs/round-shot-1.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="explosion"></span></div>
+<div class="box box-2">
+<div class="box-title">Explosion</div>
+<div class="paragraph">
+The eight frames at <a href="../asm/E488.html">Graphics_Explosion</a>, and the animation played by <a href="../asm/A1C8.html">Object_UpdateExplosion</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="blast-1" src="../images/udgs/blast-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="blast-2" src="../images/udgs/blast-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="blast-3" src="../images/udgs/blast-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="blast-4" src="../images/udgs/blast-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="blast-5" src="../images/udgs/blast-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="blast-6" src="../images/udgs/blast-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="blast-7" src="../images/udgs/blast-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="blast-8" src="../images/udgs/blast-8.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="explosion" src="../images/udgs/explosion.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="power-up"></span></div>
+<div class="box box-1">
+<div class="box-title">Power-Up</div>
+<div class="paragraph">
+The four pictures at <a href="../asm/F048.html">Graphics_PowerUp</a>. The game picks one from the position on the
+screen, so the power-up seems to spin as it moves.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="power-up-1" src="../images/udgs/power-up-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="power-up-2" src="../images/udgs/power-up-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="power-up-3" src="../images/udgs/power-up-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="power-up-4" src="../images/udgs/power-up-4.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="corner-markers"></span></div>
+<div class="box box-2">
+<div class="box-title">Corner Markers</div>
+<div class="paragraph">
+The markers at <a href="../asm/E248.html">Graphics_CornerMarkers</a>, which are used to aim the homing missiles.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="mark-1" src="../images/udgs/mark-1.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="power-up-icons"></span></div>
+<div class="box box-1">
+<div class="box-title">Power-Up Icons</div>
+<div class="paragraph">
+The icons at <a href="../asm/B4AF.html">Graphics_PowerUpIcons</a>, which show the selected power-up on the status panel.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Power-Up</th>
+<th colspan="1" rowspan="1">Icon</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Speed</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="power-up-icon-1" src="../images/udgs/power-up-icon-1.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Laser Power</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="power-up-icon-2" src="../images/udgs/power-up-icon-2.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Bombs</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="power-up-icon-3" src="../images/udgs/power-up-icon-3.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Homing Missiles</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="power-up-icon-4" src="../images/udgs/power-up-icon-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Seeker Missile</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="power-up-icon-5" src="../images/udgs/power-up-icon-5.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="enemy-0"></span></div>
+<div class="box box-2">
+<div class="box-title">Enemy 00</div>
+<div class="paragraph">
+The tiles at <a href="../asm/C400.html">Graphics_Enemies</a>. It takes one hit to destroy. Found in levels 03,
+04, 06, 08 and 0A.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-0" src="../images/udgs/enemy-0.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="enemy-1"></span></div>
+<div class="box box-1">
+<div class="box-title">Enemy 01</div>
+<div class="paragraph">
+The tiles at <a href="../asm/C400.html#c420">C420</a>. It takes one hit to destroy. Found in levels 04,
+07, 08 and 0A.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-1" src="../images/udgs/enemy-1.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="enemy-2"></span></div>
+<div class="box box-2">
+<div class="box-title">Enemy 02</div>
+<div class="paragraph">
+The tiles at <a href="../asm/C400.html#c440">C440</a>. It takes one hit to destroy. Found in levels 00,
+04, 07 and 0A.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-2" src="../images/udgs/enemy-2.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="enemy-3"></span></div>
+<div class="box box-1">
+<div class="box-title">Enemy 03</div>
+<div class="paragraph">
+The tiles at <a href="../asm/C400.html#c460">C460</a>. It takes one hit to destroy. Found in levels 05,
+07, 08, 09 and 0B.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-3" src="../images/udgs/enemy-3.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="enemy-4"></span></div>
+<div class="box box-2">
+<div class="box-title">Enemy 04</div>
+<div class="paragraph">
+The tiles at <a href="../asm/C400.html#c480">C480</a>. It takes one hit to destroy. Found in levels 06,
+07, 08, 0A and 0B.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-4" src="../images/udgs/enemy-4.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="enemy-5"></span></div>
+<div class="box box-1">
+<div class="box-title">Enemy 05</div>
+<div class="paragraph">
+The tiles at <a href="../asm/C400.html#c4a0">C4A0</a>. It takes one hit to destroy. Found in levels 00,
+01, 02, 03, 04, 05, 07 and 0A.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-5" src="../images/udgs/enemy-5.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="enemy-6"></span></div>
+<div class="box box-2">
+<div class="box-title">Enemy 06</div>
+<div class="paragraph">
+The tiles at <a href="../asm/C400.html#c4c0">C4C0</a>. It takes one hit to destroy. Found in levels 01,
+04, 06 and 08.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-6" src="../images/udgs/enemy-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="enemy-7"></span></div>
+<div class="box box-1">
+<div class="box-title">Enemy 07</div>
+<div class="paragraph">
+The tiles at <a href="../asm/C400.html#c4e0">C4E0</a>. It takes one hit to destroy. Found in levels 00,
+01, 02, 05, 06, 07, 08, 09 and 0B.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-7" src="../images/udgs/enemy-7.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="enemy-8"></span></div>
+<div class="box box-2">
+<div class="box-title">Enemy 08</div>
+<div class="paragraph">
+The tiles at <a href="../asm/C400.html#c500">C500</a>. It takes one hit to destroy. Found in levels 02,
+06, 08 and 0A.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-8" src="../images/udgs/enemy-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="enemy-9"></span></div>
+<div class="box box-1">
+<div class="box-title">Enemy 09</div>
+<div class="paragraph">
+The tiles at <a href="../asm/C400.html#c520">C520</a>. It takes one hit to destroy. Found in levels 01,
+03, 04, 05, 07, 08, 09, 0A and 0B.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-9" src="../images/udgs/enemy-9.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="enemy-10"></span></div>
+<div class="box box-2">
+<div class="box-title">Enemy 0A</div>
+<div class="paragraph">
+The tiles at <a href="../asm/C400.html#c540">C540</a>. It takes 08 hits to destroy. Found in level 0B.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-10" src="../images/udgs/enemy-10.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="enemy-11"></span></div>
+<div class="box box-1">
+<div class="box-title">Enemy 0B</div>
+<div class="paragraph">
+The tiles at <a href="../asm/C400.html#c560">C560</a>. It can't be destroyed. Found in levels 01, 03,
+05 and 09.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-11" src="../images/udgs/enemy-11.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="enemy-12"></span></div>
+<div class="box box-2">
+<div class="box-title">Enemy 0C</div>
+<div class="paragraph">
+The tiles at <a href="../asm/C400.html#c580">C580</a>. It takes one hit to destroy. Found in levels 03,
+05, 06, 07, 0A and 0B.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-12" src="../images/udgs/enemy-12.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="enemy-13"></span></div>
+<div class="box box-1">
+<div class="box-title">Enemy 0D</div>
+<div class="paragraph">
+The tiles at <a href="../asm/C400.html#c5a0">C5A0</a>. It takes 04 hits to destroy. Found in level 0B.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-13" src="../images/udgs/enemy-13.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="enemy-14"></span></div>
+<div class="box box-2">
+<div class="box-title">Enemy 0E</div>
+<div class="paragraph">
+The tiles at <a href="../asm/C400.html#c5c0">C5C0</a>. It takes one hit to destroy. None of the levels use it.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-14" src="../images/udgs/enemy-14.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="enemy-15"></span></div>
+<div class="box box-1">
+<div class="box-title">Enemy 0F</div>
+<div class="paragraph">
+The tiles at <a href="../asm/C400.html#c5e0">C5E0</a>. It takes 02 hits to destroy. Found in levels 00 and
+04.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-15" src="../images/udgs/enemy-15.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="enemy-16"></span></div>
+<div class="box box-2">
+<div class="box-title">Enemy 10</div>
+<div class="paragraph">
+The tiles at <a href="../asm/C400.html#c620">C620</a>. It takes 0A hits to destroy. Found in level 09.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-16" src="../images/udgs/enemy-16.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="enemy-17"></span></div>
+<div class="box box-1">
+<div class="box-title">Enemy 11</div>
+<div class="paragraph">
+The tiles at <a href="../asm/C400.html#c650">C650</a>. It takes 08 hits to destroy. Found in level 05.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-17" src="../images/udgs/enemy-17.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="enemy-18"></span></div>
+<div class="box box-2">
+<div class="box-title">Enemy 12</div>
+<div class="paragraph">
+The tiles at <a href="../asm/C400.html#c680">C680</a>. It takes 08 hits to destroy. Found in levels 01 and
+03.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-18" src="../images/udgs/enemy-18.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="enemy-19"></span></div>
+<div class="box box-1">
+<div class="box-title">Enemy 13</div>
+<div class="paragraph">
+The tiles at <a href="../asm/C400.html#c6b0">C6B0</a>. It takes 06 hits to destroy. Found in level 00.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-19" src="../images/udgs/enemy-19.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="large-enemy-1"></span></div>
+<div class="box box-2">
+<div class="box-title">First Large Enemy</div>
+<div class="paragraph">
+Built from the tiles at <a href="../asm/C6E0.html">Graphics_LargeEnemy</a>, using the shape at <a href="../asm/8098.html">Data_LargeEnemyShapes_First</a>. It takes 31 hits
+to destroy, but a homing missile counts as four of them. Found in levels
+06, 08 and 0A.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="large-enemy-1" src="../images/udgs/large-enemy-1.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="large-enemy-2"></span></div>
+<div class="box box-1">
+<div class="box-title">Second Large Enemy</div>
+<div class="paragraph">
+Built from the tiles at <a href="../asm/BC00.html">Graphics_LandscapeTiles</a>, using the shape at <a href="../asm/8098.html#80a1">Data_LargeEnemyShapes_Second</a>. It takes 31 hits
+to destroy, but a homing missile counts as four of them. Found in levels
+02, 04 and 07.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="large-enemy-2" src="../images/udgs/large-enemy-2.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="status-panel"></span></div>
+<div class="box box-2">
+<div class="box-title">Status Panel</div>
+<div class="paragraph">
+The status panel at <a href="../asm/E748.html">Graphics_StatusPanel</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="status-panel" src="../images/scr/status-panel.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/graphics/graphics.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

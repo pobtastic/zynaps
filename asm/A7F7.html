@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at A7F7</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at A7F7. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at A7F7" />
+<meta property="og:description" content="Zynaps: Routine at A7F7. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/A7F7.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/A7F7.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at A7F7",
+"name": "Zynaps: Routine at A7F7",
+"description": "Zynaps: Routine at A7F7. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/A7F7.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at A7F7"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/A7F7.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A78D.html">A78D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a7f7">Map</a></td>
+<td class="next">
+Next: <a href="A8BE.html">A8BE</a>
+</td>
+</tr>
+</table>
+<div class="description">A7F7: Enter High Score</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="B119.html">Handle_LostLife</a>.
+</div>
+<div class="paragraph">
+Checks if the current player has one of the five best scores, and lets them enter their initials if they do.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Enter_HighScore</td>
+<td class="address-2"><span id="a7f7"></span>A7F7</td>
+<td class="instruction">CALL <a href="A685.html">Prepare_TextScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A685.html">Prepare_TextScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7fa"></span>A7FA</td>
+<td class="instruction">LD A,$19</td>
+<td class="comment-1" rowspan="2">Call <a href="A423.html">Print_Message</a> with message 19 ("ROLE OF HONOUR").</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7fc"></span>A7FC</td>
+<td class="instruction">CALL <a href="A423.html">Print_Message</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7ff"></span>A7FF</td>
+<td class="instruction">LD HL,($7F99)</td>
+<td class="comment-1" rowspan="4">Point <span class="register">DE</span> at the current player's score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a802"></span>A802</td>
+<td class="instruction">LD DE,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a805"></span>A805</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a806"></span>A806</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a807"></span>A807</td>
+<td class="instruction">LD HL,$826B</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the best score in <a href="8261.html">826B</a>, and set a counter for 05 scores.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a80a"></span>A80A</td>
+<td class="instruction">LD B,$05</td>
+</tr>
+<tr>
+<td class="asm-label">Enter_HighScore_FindLoop</td>
+<td class="address-2"><span id="a80c"></span>A80C</td>
+<td class="instruction">CALL <a href="A4DA.html">Compare_Scores</a></td>
+<td class="comment-1" rowspan="2">Call <a href="A4DA.html">Compare_Scores</a>, and jump to <a href="A7F7.html#a82c">Enter_HighScore_Ranked</a> if the player's score is higher.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a80f"></span>A80F</td>
+<td class="instruction">JR C,<a href="A7F7.html#a82c">Enter_HighScore_Ranked</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a811"></span>A811</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="5">Move to the next score, and loop back to <a href="A7F7.html#a80c">Enter_HighScore_FindLoop</a> until they've all been compared.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a812"></span>A812</td>
+<td class="instruction">LD BC,$000E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a815"></span>A815</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a816"></span>A816</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a817"></span>A817</td>
+<td class="instruction">DJNZ <a href="A7F7.html#a80c">Enter_HighScore_FindLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a819"></span>
+<div class="comments">
+<div class="paragraph">
+The score isn't good enough.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a819"></span>A819</td>
+<td class="instruction">LD A,$1A</td>
+<td class="comment-1" rowspan="2">Call <a href="A423.html">Print_Message</a> with message 1A ("UNRANKED").</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a81b"></span>A81B</td>
+<td class="instruction">CALL <a href="A423.html">Print_Message</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a81e"></span>A81E</td>
+<td class="instruction">LD B,$96</td>
+<td class="comment-1" rowspan="1">Set a counter for 96 frames.</td>
+</tr>
+<tr>
+<td class="asm-label">Enter_HighScore_UnrankedLoop</td>
+<td class="address-2"><span id="a820"></span>A820</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a821"></span>A821</td>
+<td class="instruction">CALL <a href="A748.html">Test_Fire</a></td>
+<td class="comment-1" rowspan="2">Call <a href="A748.html">Test_Fire</a>, and jump to <a href="A7F7.html#a8b7">Enter_HighScore_Finish</a> if fire is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a824"></span>A824</td>
+<td class="instruction">JP C,<a href="A7F7.html#a8b7">Enter_HighScore_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a827"></span>A827</td>
+<td class="instruction">DJNZ <a href="A7F7.html#a820">Enter_HighScore_UnrankedLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter and loop back to <a href="A7F7.html#a820">Enter_HighScore_UnrankedLoop</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a829"></span>A829</td>
+<td class="instruction">JP <a href="A7F7.html#a8b7">Enter_HighScore_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A7F7.html#a8b7">Enter_HighScore_Finish</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a82c"></span>
+<div class="comments">
+<div class="paragraph">
+The player is in the table.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Enter_HighScore_Ranked</td>
+<td class="address-2"><span id="a82c"></span>A82C</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the pointers to the entry and the player's score on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a82d"></span>A82D</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a82e"></span>A82E</td>
+<td class="instruction">LD A,$1B</td>
+<td class="comment-1" rowspan="2">Call <a href="A423.html">Print_Message</a> with message 1B ("ENTER YOUR INITIALS").</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a830"></span>A830</td>
+<td class="instruction">CALL <a href="A423.html">Print_Message</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a833"></span>
+<div class="comments">
+<div class="paragraph">
+Move all of the lower scores down a place, starting with the last. The first one would go off the end of the table, so it's copied to the ROM where it does nothing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a833"></span>A833</td>
+<td class="instruction">LD DE,$0000</td>
+<td class="comment-1" rowspan="2">Point <span class="register">DE</span> at the start of the ROM, and <span class="register">HL</span> at the last entry in <a href="8261.html">829D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a836"></span>A836</td>
+<td class="instruction">LD HL,$829D</td>
+</tr>
+<tr>
+<td class="asm-label">Enter_HighScore_MoveLoop</td>
+<td class="address-2"><span id="a839"></span>A839</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="6">Copy the initials and score to the entry below, and make this the next one to copy to.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a83a"></span>A83A</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a83b"></span>A83B</td>
+<td class="instruction">LD BC,$000A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a83e"></span>A83E</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a840"></span>A840</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a841"></span>A841</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a842"></span>A842</td>
+<td class="instruction">LD HL,$FFF2</td>
+<td class="comment-1" rowspan="3">Move to the entry above, and loop back to <a href="A7F7.html#a839">Enter_HighScore_MoveLoop</a> until the player's place is empty.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a845"></span>A845</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a846"></span>A846</td>
+<td class="instruction">DJNZ <a href="A7F7.html#a839">Enter_HighScore_MoveLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a848"></span>A848</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the pointers from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a849"></span>A849</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a84a"></span>A84A</td>
+<td class="instruction">LD BC,$0004</td>
+<td class="comment-1" rowspan="2">Copy the player's score into the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a84d"></span>A84D</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a84f"></span>A84F</td>
+<td class="instruction">LD HL,$FFF6</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the initials.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a852"></span>A852</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a853"></span>A853</td>
+<td class="instruction">LD IX,$59AD</td>
+<td class="comment-1" rowspan="1">Set the print position to 59AD (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a857"></span>A857</td>
+<td class="instruction">LD B,$03</td>
+<td class="comment-1" rowspan="1">Set a counter for three initials.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a859"></span>
+<div class="comments">
+<div class="paragraph">
+Let the player choose three initials, each starting from "A".
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Enter_HighScore_InitialLoop</td>
+<td class="address-2"><span id="a859"></span>A859</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a85a"></span>A85A</td>
+<td class="instruction">LD C,$41</td>
+<td class="comment-1" rowspan="1">Start with "A".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a85c"></span>A85C</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="3">Set the time limit in <span class="register">A'</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a85d"></span>A85D</td>
+<td class="instruction">LD A,$64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a85f"></span>A85F</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a860"></span>
+<div class="comments">
+<div class="paragraph">
+The letter can be changed until the player presses fire or runs out of time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Enter_HighScore_LetterLoop</td>
+<td class="address-2"><span id="a860"></span>A860</td>
+<td class="instruction">LD ($80AA),IX</td>
+<td class="comment-1" rowspan="3">Call <a href="A321.html">Print_Character</a> to print the letter, always in the same place.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a864"></span>A864</td>
+<td class="instruction">LD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a865"></span>A865</td>
+<td class="instruction">CALL <a href="A321.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a868"></span>A868</td>
+<td class="instruction">CALL <a href="A6B6.html">Read_Controls</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A6B6.html">Read_Controls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a86b"></span>A86B</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="2">Call <a href="A6AE.html">Wait_Frames</a> to wait for 05 frames.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a86d"></span>A86D</td>
+<td class="instruction">CALL <a href="A6AE.html">Wait_Frames</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a870"></span>A870</td>
+<td class="instruction">LD A,($8184)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A7F7.html#a89f">Enter_HighScore_Accept</a> if *<a href="8184.html">FireTimer</a> shows that fire is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a873"></span>A873</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a874"></span>A874</td>
+<td class="instruction">JR NZ,<a href="A7F7.html#a89f">Enter_HighScore_Accept</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a876"></span>A876</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="3">Take one from the time limit, and jump to <a href="A7F7.html#a89f">Enter_HighScore_Accept</a> if it's run out.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a877"></span>A877</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a878"></span>A878</td>
+<td class="instruction">JR Z,<a href="A7F7.html#a89f">Enter_HighScore_Accept</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a87a"></span>A87A</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="2">Fetch the controls from *<a href="8186.html">DirectionControls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a87b"></span>A87B</td>
+<td class="instruction">LD A,($8186)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a87e"></span>A87E</td>
+<td class="instruction">AND %00000011</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1, for left and right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a880"></span>A880</td>
+<td class="instruction">JR Z,<a href="A7F7.html#a886">Enter_HighScore_ChangeLetter</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A7F7.html#a886">Enter_HighScore_ChangeLetter</a> if neither of them is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a882"></span>A882</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="3">Reset the time limit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a883"></span>A883</td>
+<td class="instruction">LD A,$64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a885"></span>A885</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a886"></span>
+<div class="comments">
+<div class="paragraph">
+The letters go round in a loop from "A" to "Z".
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Enter_HighScore_ChangeLetter</td>
+<td class="address-2"><span id="a886"></span>A886</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="2">Fetch the letter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a887"></span>A887</td>
+<td class="instruction">LD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a888"></span>A888</td>
+<td class="instruction">RR E</td>
+<td class="comment-1" rowspan="4">Move to the next letter for right, or the one before for left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a88a"></span>A88A</td>
+<td class="instruction">ADC A,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a88c"></span>A88C</td>
+<td class="instruction">RR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a88e"></span>A88E</td>
+<td class="instruction">SBC A,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a890"></span>A890</td>
+<td class="instruction">CP $5B</td>
+<td class="comment-1" rowspan="3">Go back to "A" and jump to <a href="A7F7.html#a89d">Enter_HighScore_NextTurn</a> if it's gone past "Z".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a892"></span>A892</td>
+<td class="instruction">LD C,$41</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a894"></span>A894</td>
+<td class="instruction">JR Z,<a href="A7F7.html#a89d">Enter_HighScore_NextTurn</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a896"></span>A896</td>
+<td class="instruction">CP $40</td>
+<td class="comment-1" rowspan="3">Go to "Z" and jump to <a href="A7F7.html#a89d">Enter_HighScore_NextTurn</a> if it's gone past "A".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a898"></span>A898</td>
+<td class="instruction">LD C,$5A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a89a"></span>A89A</td>
+<td class="instruction">JR Z,<a href="A7F7.html#a89d">Enter_HighScore_NextTurn</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a89c"></span>A89C</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Otherwise, use the new letter.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a89d"></span>
+<div class="comments">
+<div class="paragraph">
+The new letter is shown the next time round.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Enter_HighScore_NextTurn</td>
+<td class="address-2"><span id="a89d"></span>A89D</td>
+<td class="instruction">JR <a href="A7F7.html#a860">Enter_HighScore_LetterLoop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A7F7.html#a860">Enter_HighScore_LetterLoop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a89f"></span>
+<div class="comments">
+<div class="paragraph">
+The player has chosen this letter, or run out of time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Enter_HighScore_Accept</td>
+<td class="address-2"><span id="a89f"></span>A89F</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="2">Store the letter in the table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8a0"></span>A8A0</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8a1"></span>A8A1</td>
+<td class="instruction">LD A,$2E</td>
+<td class="comment-1" rowspan="2">Call <a href="A321.html">Print_Character</a> to print a full stop after it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8a3"></span>A8A3</td>
+<td class="instruction">CALL <a href="A321.html">Print_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8a6"></span>A8A6</td>
+<td class="instruction">LD A,$14</td>
+<td class="comment-1" rowspan="2">Call <a href="A6AE.html">Wait_Frames</a> to wait for 14 frames.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8a8"></span>A8A8</td>
+<td class="instruction">CALL <a href="A6AE.html">Wait_Frames</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8ab"></span>A8AB</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="2">Move the print position along two columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8ad"></span>A8AD</td>
+<td class="instruction">INC IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8af"></span>A8AF</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the counter from the stack, and loop back to <a href="A7F7.html#a859">Enter_HighScore_InitialLoop</a> until all of the initials are entered.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8b0"></span>A8B0</td>
+<td class="instruction">DJNZ <a href="A7F7.html#a859">Enter_HighScore_InitialLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8b2"></span>A8B2</td>
+<td class="instruction">LD A,$32</td>
+<td class="comment-1" rowspan="2">Call <a href="A6AE.html">Wait_Frames</a> to wait for 32 frames (one second).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8b4"></span>A8B4</td>
+<td class="instruction">CALL <a href="A6AE.html">Wait_Frames</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a8b7"></span>
+<div class="comments">
+<div class="paragraph">
+This is the end for every score, whether or not it was good enough.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Enter_HighScore_Finish</td>
+<td class="address-2"><span id="a8b7"></span>A8B7</td>
+<td class="instruction">CALL <a href="A595.html">Finish_ColouringText</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A595.html">Finish_ColouringText</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8ba"></span>A8BA</td>
+<td class="instruction">CALL <a href="858B.html">Clear_Screen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="858B.html">Clear_Screen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8bd"></span>A8BD</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A78D.html">A78D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a7f7">Map</a></td>
+<td class="next">
+Next: <a href="A8BE.html">A8BE</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/42999.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

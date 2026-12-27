@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at B174</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at B174. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at B174" />
+<meta property="og:description" content="Zynaps: Routine at B174. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/B174.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/B174.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at B174",
+"name": "Zynaps: Routine at B174",
+"description": "Zynaps: Routine at B174. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/B174.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B174"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/B174.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B149.html">B149</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b174">Map</a></td>
+<td class="next">
+Next: <a href="B18A.html">B18A</a>
+</td>
+</tr>
+</table>
+<div class="description">B174: Start Next Level</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Moves the current player on to their next level, going back to the first one after the last.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_NextLevel</td>
+<td class="address-2"><span id="b174"></span>B174</td>
+<td class="instruction">LD HL,($7F99)</td>
+<td class="comment-1" rowspan="3">Point <span class="register">IX</span> at the current player's data (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b177"></span>B177</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b178"></span>B178</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b17a"></span>B17A</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="2">Move to the next position in the level order.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b17d"></span>B17D</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b17e"></span>B17E</td>
+<td class="instruction">CP $0C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B174.html#b183">Start_NextLevel_Load</a> unless that was the last of the 0C levels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b180"></span>B180</td>
+<td class="instruction">JR NZ,<a href="B174.html#b183">Start_NextLevel_Load</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b182"></span>B182</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Go back to the first level.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b183"></span>
+<div class="comments">
+<div class="paragraph">
+The position is always from 00 to 0B here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_NextLevel_Load</td>
+<td class="address-2"><span id="b183"></span>B183</td>
+<td class="instruction">LD (IX+$06),A</td>
+<td class="comment-1" rowspan="1">Store the new position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b186"></span>B186</td>
+<td class="instruction">CALL <a href="B062.html">Load_Level</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B062.html">Load_Level</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b189"></span>B189</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B149.html">B149</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b174">Map</a></td>
+<td class="next">
+Next: <a href="B18A.html">B18A</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/45428.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

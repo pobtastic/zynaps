@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 8F0C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 8F0C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 8F0C" />
+<meta property="og:description" content="Zynaps: Routine at 8F0C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/8F0C.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/8F0C.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 8F0C",
+"name": "Zynaps: Routine at 8F0C",
+"description": "Zynaps: Routine at 8F0C. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/8F0C.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 8F0C"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/8F0C.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8EDB.html">8EDB</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8f0c">Map</a></td>
+<td class="next">
+Next: <a href="8F4B.html">8F4B</a>
+</td>
+</tr>
+</table>
+<div class="description">8F0C: Copy Large Enemy</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="ACD9.html">Copy_EnemyGraphics</a>.
+</div>
+<div class="paragraph">
+Copies one of the two large enemies to where the landscape tiles normally go.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">01 for the first large enemy, or 02 for the second</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_LargeEnemy</td>
+<td class="address-2"><span id="8f0c"></span>8F0C</td>
+<td class="instruction">LD DE,$C000</td>
+<td class="comment-1" rowspan="2">Clear the tile before the graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f0f"></span>8F0F</td>
+<td class="instruction">CALL <a href="8EDB.html#8eff">Write_EmptyTile</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f12"></span>8F12</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8F0C.html#8f23">Copy_LargeEnemy_Second</a> if this is the second large enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f13"></span>8F13</td>
+<td class="instruction">JR NZ,<a href="8F0C.html#8f23">Copy_LargeEnemy_Second</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f15"></span>8F15</td>
+<td class="instruction">LD HL,$66E0</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL'</span> at the tiles for the first large enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f18"></span>8F18</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f19"></span>8F19</td>
+<td class="instruction">LD A,$23</td>
+<td class="comment-1" rowspan="2">These tiles are stored one after another, so set the instructions to move along one byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f1b"></span>8F1B</td>
+<td class="instruction">LD DE,$0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f1e"></span>8F1E</td>
+<td class="instruction">LD HL,$8098</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at <a href="8098.html">Data_LargeEnemyShapes_First</a> and jump to <a href="8F0C.html#8f2f">Copy_LargeEnemy_Prepare</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f21"></span>8F21</td>
+<td class="instruction">JR <a href="8F0C.html#8f2f">Copy_LargeEnemy_Prepare</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8f23"></span>
+<div class="comments">
+<div class="paragraph">
+The second large enemy is stored with the landscape tiles, where the lines are a page apart.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_LargeEnemy_Second</td>
+<td class="address-2"><span id="8f23"></span>8F23</td>
+<td class="instruction">LD HL,$5CDC</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL'</span> at the tiles for the second large enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f26"></span>8F26</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f27"></span>8F27</td>
+<td class="instruction">LD A,$24</td>
+<td class="comment-1" rowspan="2">Set the instructions to move along one page, then go back for the next tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f29"></span>8F29</td>
+<td class="instruction">LD DE,$2C61</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f2c"></span>8F2C</td>
+<td class="instruction">LD HL,$80A1</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="8098.html#80a1">Data_LargeEnemyShapes_Second</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8f2f"></span>
+<div class="comments">
+<div class="paragraph">
+Both enemies are copied in the same way from here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_LargeEnemy_Prepare</td>
+<td class="address-2"><span id="8f2f"></span>8F2F</td>
+<td class="instruction">LD ($8F52),A</td>
+<td class="comment-1" rowspan="2">Change the instructions in <a href="8F4B.html">Copy_LargeEnemyTile</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f32"></span>8F32</td>
+<td class="instruction">LD ($8F56),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f36"></span>8F36</td>
+<td class="instruction">LD C,$09</td>
+<td class="comment-1" rowspan="1">Set a counter for 09 columns.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8f38"></span>
+<div class="comments">
+<div class="paragraph">
+Each column has a byte for its shape, with one bit for each tile.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_LargeEnemy_ColumnLoop</td>
+<td class="address-2"><span id="8f38"></span>8F38</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Fetch the shape of the column, and set a counter for 07 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f39"></span>8F39</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f3a"></span>8F3A</td>
+<td class="instruction">LD B,$07</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_LargeEnemy_TileLoop</td>
+<td class="address-2"><span id="8f3c"></span>8F3C</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="2">Move the next bit of the shape into the carry flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f3d"></span>8F3D</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f3e"></span>8F3E</td>
+<td class="instruction">CALL NC,<a href="8EDB.html#8eff">Write_EmptyTile</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8EDB.html#8eff">Write_EmptyTile</a> if this tile is empty.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f41"></span>8F41</td>
+<td class="instruction">CALL C,<a href="8F4B.html">Copy_LargeEnemyTile</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8F4B.html">Copy_LargeEnemyTile</a> if it isn't.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f44"></span>8F44</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="2">Decrease the row counter and loop back to <a href="8F0C.html#8f3c">Copy_LargeEnemy_TileLoop</a> until the column is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f45"></span>8F45</td>
+<td class="instruction">DJNZ <a href="8F0C.html#8f3c">Copy_LargeEnemy_TileLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f47"></span>8F47</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the column counter and loop back to <a href="8F0C.html#8f38">Copy_LargeEnemy_ColumnLoop</a> until all of the columns are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f48"></span>8F48</td>
+<td class="instruction">JR NZ,<a href="8F0C.html#8f38">Copy_LargeEnemy_ColumnLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f4a"></span>8F4A</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8EDB.html">8EDB</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8f0c">Map</a></td>
+<td class="next">
+Next: <a href="8F4B.html">8F4B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/36620.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

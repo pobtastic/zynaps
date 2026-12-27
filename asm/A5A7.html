@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at A5A7</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at A5A7. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at A5A7" />
+<meta property="og:description" content="Zynaps: Routine at A5A7. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/A5A7.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/A5A7.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at A5A7",
+"name": "Zynaps: Routine at A5A7",
+"description": "Zynaps: Routine at A5A7. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/A5A7.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at A5A7"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/A5A7.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A595.html">A595</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a5a7">Map</a></td>
+<td class="next">
+Next: <a href="A5B0.html">A5B0</a>
+</td>
+</tr>
+</table>
+<div class="description">A5A7: Clear Text Colours</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="A595.html">Finish_ColouringText</a>, <a href="A685.html">Prepare_TextScreen</a> and <a href="A78D.html">Choose_TwoPlayers</a>.
+</div>
+<div class="paragraph">
+Makes the colour of every line INK:BLACK, PAPER:BLACK, which hides the text.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_TextColours</td>
+<td class="address-2"><span id="a5a7"></span>A5A7</td>
+<td class="instruction">LD HL,$FC00</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at <a href="FC00.html">EnemyColumns</a>, and load INK:BLACK, PAPER:BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5aa"></span>A5AA</td>
+<td class="instruction">XOR A</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_TextColours_Loop</td>
+<td class="address-2"><span id="a5ab"></span>A5AB</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="3">Write the colour, and loop back to <a href="A5A7.html#a5ab">Clear_TextColours_Loop</a> until the whole page is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5ac"></span>A5AC</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5ad"></span>A5AD</td>
+<td class="instruction">JR NZ,<a href="A5A7.html#a5ab">Clear_TextColours_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5af"></span>A5AF</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A595.html">A595</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a5a7">Map</a></td>
+<td class="next">
+Next: <a href="A5B0.html">A5B0</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/42407.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

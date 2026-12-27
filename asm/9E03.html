@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 9E03</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 9E03. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 9E03" />
+<meta property="og:description" content="Zynaps: Routine at 9E03. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/9E03.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/9E03.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 9E03",
+"name": "Zynaps: Routine at 9E03",
+"description": "Zynaps: Routine at 9E03. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/9E03.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 9E03"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/9E03.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9DDD.html">9DDD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9e03">Map</a></td>
+<td class="next">
+Next: <a href="9E32.html">9E32</a>
+</td>
+</tr>
+</table>
+<div class="description">9E03: Object: Corner Markers</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Moves the corner markers in front of the ship. They follow where it's been, so they lag behind a little.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Pointer to the corner markers</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateCornerMarkers</td>
+<td class="address-2"><span id="9e03"></span>9E03</td>
+<td class="instruction">LD A,($80E2)</td>
+<td class="comment-1" rowspan="6">Use INK:BLACK, PAPER:WHITE (BRIGHT), or INK:BLACK, PAPER:YELLOW (BRIGHT) if *<a href="80E2.html">MissileTarget</a> shows that there's a target.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e06"></span>9E06</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e07"></span>9E07</td>
+<td class="instruction">LD A,$78</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e09"></span>9E09</td>
+<td class="instruction">JR Z,<a href="9E03.html#9e0d">Object_UpdateCornerMarkers_0</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e0b"></span>9E0B</td>
+<td class="instruction">LD A,$70</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateCornerMarkers_0</td>
+<td class="address-2"><span id="9e0d"></span>9E0D</td>
+<td class="instruction">LD (IY+$25),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e10"></span>9E10</td>
+<td class="instruction">LD A,(IY+$0D)</td>
+<td class="comment-1" rowspan="2">Write the enemies inside the markers to *<a href="80E4.html">EnemiesInMarkers</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e13"></span>9E13</td>
+<td class="instruction">LD ($80E4),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e16"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="9DA5.html">CollectPowerUp_HomingMissiles</a>.
+</div>
+<div class="paragraph">
+This is also used by <a href="9DA5.html">CollectPowerUp_HomingMissiles</a>, to put the markers in the right place to begin with.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_CornerMarkersPosition</td>
+<td class="address-2"><span id="9e16"></span>9E16</td>
+<td class="instruction">LD A,($80BF)</td>
+<td class="comment-1" rowspan="7">Point <span class="register">HL</span> at the oldest entry in <a href="80C0.html">ShipTrail</a>, using *<a href="80BF.html">ShipTrail_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e19"></span>9E19</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e1a"></span>9E1A</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e1b"></span>9E1B</td>
+<td class="instruction">LD HL,$80C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e1e"></span>9E1E</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e1f"></span>9E1F</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e21"></span>9E21</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e22"></span>9E22</td>
+<td class="instruction">LD DE,$F603</td>
+<td class="comment-1" rowspan="2">Copy the low byte of the horizontal position to <a href="F36C.html#f600">F603</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e25"></span>9E25</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e27"></span>9E27</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="5">Move it 0A columns further along.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e28"></span>9E28</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e29"></span>9E29</td>
+<td class="instruction">ADD A,$0A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e2b"></span>9E2B</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e2c"></span>9E2C</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e2d"></span>9E2D</td>
+<td class="instruction">LDI</td>
+<td class="comment-1" rowspan="2">Copy the vertical position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e2f"></span>9E2F</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e31"></span>9E31</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9DDD.html">9DDD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9e03">Map</a></td>
+<td class="next">
+Next: <a href="9E32.html">9E32</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/40451.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

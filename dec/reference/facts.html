@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Trivia</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Trivia. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Trivia" />
+<meta property="og:description" content="Zynaps: Trivia. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/reference/facts.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/reference/facts.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Trivia",
+"name": "Zynaps: Trivia",
+"description": "Zynaps: Trivia. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/reference/facts.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Trivia"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/reference/facts.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Facts">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Trivia</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#safeShip">Safe Ship</a></li>
+<li><a href="#powerUps">Two Kinds Of Power-Up</a></li>
+<li><a href="#unusedEnemy">Unused Enemies</a></li>
+<li><a href="#scriptBug">Script Bug</a></li>
+<li><a href="#romScore">High Scores In The ROM</a></li>
+<li><a href="#waitForEnemy">Waiting For The Large Enemies</a></li>
+<li><a href="#numberKeys">Number Keys</a></li>
+<li><a href="#laserRelease">Laser On Release</a></li>
+<li><a href="#panelMemory">Shared Status Panel</a></li>
+</ul>
+<div><span id="safeShip"></span></div>
+<div class="box box-1">
+<div class="box-title">Safe Ship</div>
+<div class="paragraph">
+The ship has a switch which would make it impossible to destroy. <a href="../asm/39515.html">Object_UpdateShip</a> checks
+the byte at <a href="../asm/65495.html">SafeShipFlag</a> each time that the ship hits something, and carries on as if
+nothing had happened unless it's 0. Nothing in the game ever changes it.
+</div>
+</div>
+<div><span id="powerUps"></span></div>
+<div class="box box-2">
+<div class="box-title">Two Kinds Of Power-Up</div>
+<div class="paragraph">
+Power-ups were meant to come in two kinds. <a href="../asm/41686.html">Start_PowerUp</a> checks which one to make,
+then uses the same picture for both of them.
+</div>
+</div>
+<div><span id="unusedEnemy"></span></div>
+<div class="box box-1">
+<div class="box-title">Unused Enemies</div>
+<div class="paragraph">
+None of the levels use <a href="../graphics/graphics.html#enemy-14">enemy 14</a>. Its wave at
+<a href="../asm/26947.html#27091">27091</a> is still there, and so is another unused wave at <a href="../asm/26947.html#27201">27201</a>.
+</div>
+<div class="paragraph">
+There's also a gap in the enemy graphics at <a href="../asm/50176.html#50688">50688</a>, between the normal enemies
+and the wide ones. It's filled with a pattern of crosses.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="enemy-unused" src="../../images/udgs/enemy-unused.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="scriptBug"></span></div>
+<div class="box box-2">
+<div class="box-title">Script Bug</div>
+<div class="paragraph">
+The level scripts have a command to add a number to a variable, at <a href="../asm/44716.html">ScriptCommand_AddToVariable</a>. It
+doesn't work, as it writes back the number instead of the total. This makes no
+difference to the game because none of the levels use it.
+</div>
+</div>
+<div><span id="romScore"></span></div>
+<div class="box box-1">
+<div class="box-title">High Scores In The ROM</div>
+<div class="paragraph">
+When a new high score is entered, <a href="../asm/42999.html">Enter_HighScore</a> moves the lower scores down by one
+place. The lowest score has nowhere to go, so it's copied to the start of the
+ROM, where it does nothing.
+</div>
+</div>
+<div><span id="waitForEnemy"></span></div>
+<div class="box box-2">
+<div class="box-title">Waiting For The Large Enemies</div>
+<div class="paragraph">
+The large enemies don't have to be destroyed. At the end of each level, the
+script only checks 60 times for any enemies which are left. If the player
+survives for long enough, the level is completed anyway.
+</div>
+</div>
+<div><span id="numberKeys"></span></div>
+<div class="box box-1">
+<div class="box-title">Number Keys</div>
+<div class="paragraph">
+The keys which the player chooses aren't the only ones which work. Unless a
+joystick is being used, <a href="../asm/42678.html">Read_Controls</a> also reads the number keys. Pressing "5" uses
+"5" to "8" as cursor keys, and pressing "9" uses "6" to "9" instead. In both
+cases "0" is fire.
+</div>
+</div>
+<div><span id="laserRelease"></span></div>
+<div class="box box-2">
+<div class="box-title">Laser On Release</div>
+<div class="paragraph">
+The laser fires when fire is pressed, and then again when it's released. <a href="../asm/42678.html">Read_Controls</a>
+sets *<a href="../asm/33157.html">FireChangedFlag</a> for both of them.
+</div>
+</div>
+<div><span id="panelMemory"></span></div>
+<div class="box box-1">
+<div class="box-title">Shared Status Panel</div>
+<div class="paragraph">
+The only copy of the status panel in memory, at <a href="../asm/59208.html">Graphics_StatusPanel</a>, is overwritten by the
+enemy graphics during play. <a href="../asm/43405.html">Save_StatusPanel</a> copies it back from the screen whenever play
+stops.
+</div>
+</div>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../reference/facts.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

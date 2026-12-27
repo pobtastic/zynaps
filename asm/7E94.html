@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Data at 7E94</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Data at 7E94. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Data at 7E94" />
+<meta property="og:description" content="Zynaps: Data at 7E94. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/7E94.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/7E94.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Data at 7E94",
+"name": "Zynaps: Data at 7E94",
+"description": "Zynaps: Data at 7E94. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/7E94.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 7E94"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/7E94.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7E8A.html">7E8A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7e94">Map</a></td>
+<td class="next">
+Next: <a href="7EE2.html">7EE2</a>
+</td>
+</tr>
+</table>
+<div class="description">7E94: Sprites</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+How to draw each kind of object, 0D bytes each. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Offset</th>
+<th colspan="1" rowspan="1">Contents</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">00</td>
+<td class="left" colspan="1" rowspan="1">Address of the graphics (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">02</td>
+<td class="left" colspan="1" rowspan="1">Distance between animation frames (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">04</td>
+<td class="left" colspan="1" rowspan="1">Size of the graphics for one position (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">06</td>
+<td class="left" colspan="1" rowspan="1">Distance between pixel positions (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">08</td>
+<td class="left" colspan="1" rowspan="1">Height in character blocks</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">09</td>
+<td class="left" colspan="1" rowspan="1">Which bits of the pixel position to use</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0A</td>
+<td class="left" colspan="1" rowspan="1">Bytes in each column</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0B</td>
+<td class="left" colspan="1" rowspan="1">Width in character blocks</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0C</td>
+<td class="left" colspan="1" rowspan="1">A bit for each character row to draw</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7e94"></span>
+<div class="comments">
+<div class="paragraph">
+The ship.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sprite_Ship</td>
+<td class="address-1"><span id="7e94"></span>7E94</td>
+<td class="instruction">DEFW <a href="E000.html#e008">$E008</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7e96"></span>7E96</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7e98"></span>7E98</td>
+<td class="instruction">DEFW $0048</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7e9a"></span>7E9A</td>
+<td class="instruction">DEFW $0048</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7e9c"></span>7E9C</td>
+<td class="instruction">DEFB $03,$07,$18,$03,$E0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7ea1"></span>
+<div class="comments">
+<div class="paragraph">
+An explosion.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sprite_Explosion</td>
+<td class="address-1"><span id="7ea1"></span>7EA1</td>
+<td class="instruction">DEFW <a href="E248.html#e458">$E458</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ea3"></span>7EA3</td>
+<td class="instruction">DEFW $0030</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ea5"></span>7EA5</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ea7"></span>7EA7</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ea9"></span>7EA9</td>
+<td class="instruction">DEFB $03,$00,$18,$02,$E0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7eae"></span>
+<div class="comments">
+<div class="paragraph">
+The corner markers.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sprite_CornerMarkers</td>
+<td class="address-1"><span id="7eae"></span>7EAE</td>
+<td class="instruction">DEFW <a href="E248.html">Graphics_CornerMarkers</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7eb0"></span>7EB0</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7eb2"></span>7EB2</td>
+<td class="instruction">DEFW $0048</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7eb4"></span>7EB4</td>
+<td class="instruction">DEFW $0048</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7eb6"></span>7EB6</td>
+<td class="instruction">DEFB $03,$07,$18,$03,$E0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7ebb"></span>
+<div class="comments">
+<div class="paragraph">
+A power-up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sprite_PowerUp</td>
+<td class="address-1"><span id="7ebb"></span>7EBB</td>
+<td class="instruction">DEFW <a href="F048.html">Graphics_PowerUp</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ebd"></span>7EBD</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ebf"></span>7EBF</td>
+<td class="instruction">DEFW $0030</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ec1"></span>7EC1</td>
+<td class="instruction">DEFW $0018</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ec3"></span>7EC3</td>
+<td class="instruction">DEFB $03,$06,$10,$03,$C0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7ec8"></span>
+<div class="comments">
+<div class="paragraph">
+A laser shot.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sprite_LaserShot</td>
+<td class="address-1"><span id="7ec8"></span>7EC8</td>
+<td class="instruction">DEFW <a href="E608.html">Graphics_LaserShot</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7eca"></span>7ECA</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ecc"></span>7ECC</td>
+<td class="instruction">DEFW $0010</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ece"></span>7ECE</td>
+<td class="instruction">DEFW $0008</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ed0"></span>7ED0</td>
+<td class="instruction">DEFB $02,$06,$08,$02,$80</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7ed5"></span>
+<div class="comments">
+<div class="paragraph">
+A round shot, used by the enemies and the special weapons.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sprite_RoundShot</td>
+<td class="address-1"><span id="7ed5"></span>7ED5</td>
+<td class="instruction">DEFW <a href="E648.html">Graphics_RoundShot</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ed7"></span>7ED7</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7ed9"></span>7ED9</td>
+<td class="instruction">DEFW $0020</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7edb"></span>7EDB</td>
+<td class="instruction">DEFW $0020</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7edd"></span>7EDD</td>
+<td class="instruction">DEFB $02,$07,$10,$02,$C0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7E8A.html">7E8A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7e94">Map</a></td>
+<td class="next">
+Next: <a href="7EE2.html">7EE2</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/32404.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 44249</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 44249. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 44249" />
+<meta property="og:description" content="Zynaps: Routine at 44249. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/44249.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/44249.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 44249",
+"name": "Zynaps: Routine at 44249",
+"description": "Zynaps: Routine at 44249. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/44249.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 44249"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/44249.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44198.html">44198</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44249">Map</a></td>
+<td class="next">
+Next: <a href="44310.html">44310</a>
+</td>
+</tr>
+</table>
+<div class="description">44249: Copy Enemy Graphics</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="44198.html">Task_PrepareEnemyGraphics</a>.
+</div>
+<div class="paragraph">
+Copies the tiles for an enemy into the memory for its sprite.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Graphic number</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to the sprite</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_EnemyGraphics</td>
+<td class="address-2"><span id="44249"></span>44249</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the sprite pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44250"></span>44250</td>
+<td class="instruction">CP 20</td>
+<td class="comment-1" rowspan="2">Jump to <a href="44249.html#44261">Copy_EnemyGraphics_Normal</a> unless this is one of the large enemies.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44252"></span>44252</td>
+<td class="instruction">JR C,<a href="44249.html#44261">Copy_EnemyGraphics_Normal</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44254"></span>44254</td>
+<td class="instruction">SUB 19</td>
+<td class="comment-1" rowspan="2">Call <a href="36620.html">Copy_LargeEnemy</a>, counting the large enemies from 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44256"></span>44256</td>
+<td class="instruction">CALL <a href="36620.html">Copy_LargeEnemy</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44259"></span>44259</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the sprite pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44260"></span>44260</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44261"></span>
+<div class="comments">
+<div class="paragraph">
+Normal enemies are two tiles wide. The wide ones, from 16 upwards, have an extra column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_EnemyGraphics_Normal</td>
+<td class="address-2"><span id="44261"></span>44261</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="3">Fetch the address of the sprite's memory.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44262"></span>44262</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44263"></span>44263</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44264"></span>44264</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="9">Multiply the graphic number by 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44265"></span>44265</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44266"></span>44266</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44267"></span>44267</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44268"></span>44268</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44269"></span>44269</td>
+<td class="instruction">AND %11100000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44271"></span>44271</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44272"></span>44272</td>
+<td class="instruction">XOR B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44273"></span>44273</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44274"></span>44274</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="2">Restore the graphic number, but keep it on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44275"></span>44275</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44276"></span>44276</td>
+<td class="instruction">SUB 16</td>
+<td class="comment-1" rowspan="3">Jump to <a href="44249.html#44290">Copy_EnemyGraphics_Copy</a> unless this is a wide enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44278"></span>44278</td>
+<td class="instruction">LD HL,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44281"></span>44281</td>
+<td class="instruction">JR C,<a href="44249.html#44290">Copy_EnemyGraphics_Copy</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44283"></span>44283</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="6">Add another 16 bytes for each wide enemy before this one, and 32 for a gap.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44284"></span>44284</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44285"></span>44285</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44286"></span>44286</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44287"></span>44287</td>
+<td class="instruction">ADD A,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44289"></span>44289</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44290"></span>
+<div class="comments">
+<div class="paragraph">
+The offset for the graphics is ready.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_EnemyGraphics_Copy</td>
+<td class="address-2"><span id="44290"></span>44290</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the enemy's tiles, which <a href="46847.html">Initialise_Data</a> moves to <a href="25600.html">EnemyTileBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44291"></span>44291</td>
+<td class="instruction">LD BC,25600</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44294"></span>44294</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44295"></span>44295</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="5">Set the size to two tiles by two, or three across for a wide enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44296"></span>44296</td>
+<td class="instruction">LD BC,514</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44299"></span>44299</td>
+<td class="instruction">BIT 4,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44301"></span>44301</td>
+<td class="instruction">JR Z,<a href="44249.html#44305">Copy_EnemyGraphics_CopyTiles</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44303"></span>44303</td>
+<td class="instruction">LD C,3</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44305"></span>
+<div class="comments">
+<div class="paragraph">
+The size of the enemy is known.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_EnemyGraphics_CopyTiles</td>
+<td class="address-2"><span id="44305"></span>44305</td>
+<td class="instruction">CALL <a href="36571.html">Copy_EnemyTiles</a></td>
+<td class="comment-1" rowspan="1">Call <a href="36571.html">Copy_EnemyTiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44308"></span>44308</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the sprite pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44309"></span>44309</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44198.html">44198</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44249">Map</a></td>
+<td class="next">
+Next: <a href="44310.html">44310</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/ACD9.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

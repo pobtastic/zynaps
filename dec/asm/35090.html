@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 35090</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 35090. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 35090" />
+<meta property="og:description" content="Zynaps: Routine at 35090. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/35090.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/35090.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 35090",
+"name": "Zynaps: Routine at 35090",
+"description": "Zynaps: Routine at 35090. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/35090.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 35090"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/35090.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34964.html">34964</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#35090">Map</a></td>
+<td class="next">
+Next: <a href="35149.html">35149</a>
+</td>
+</tr>
+</table>
+<div class="description">35090: Find Free Tiles</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="35418.html">Start_NewRun</a>.
+</div>
+<div class="paragraph">
+Finds the next unused tiles, to hold the graphics for some new landscape.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Number of tiles needed</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Address of the first tile</td>
+</tr>
+<tr>
+<td class="register">H</td>
+<td class="register-desc">Bit for the first tile</td>
+</tr>
+<tr>
+<td class="register">L</td>
+<td class="register-desc">Low byte of the address for the first tile in <a href="65504.html">UsedTiles</a></td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_FreeTiles</td>
+<td class="address-2"><span id="35090"></span>35090</td>
+<td class="instruction">LD HL,(32790)</td>
+<td class="comment-1" rowspan="2">Fetch the position from *<a href="32790.html">NextTile_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35093"></span>35093</td>
+<td class="instruction">LD B,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35094"></span>35094</td>
+<td class="instruction">LD A,(32789)</td>
+<td class="comment-1" rowspan="2">Fetch the tile number from *<a href="32789.html">NextTile</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35097"></span>35097</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35098"></span>35098</td>
+<td class="instruction">LD H,255</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the byte with the first tile's bit.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="35100"></span>
+<div class="comments">
+<div class="paragraph">
+The bits for neighbouring tiles are in neighbouring bytes, so go through all 32 bytes before moving to the next bit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_FreeTiles_Loop</td>
+<td class="address-2"><span id="35100"></span>35100</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="35090.html#35116">Find_FreeTiles_Found</a> if this tile isn't being used.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35101"></span>35101</td>
+<td class="instruction">AND B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35102"></span>35102</td>
+<td class="instruction">JR Z,<a href="35090.html#35116">Find_FreeTiles_Found</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35104"></span>35104</td>
+<td class="instruction">INC E</td>
+<td class="comment-1" rowspan="3">Move to the next tile, and loop back to <a href="35090.html#35100">Find_FreeTiles_Loop</a> unless that was the last byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35105"></span>35105</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35106"></span>35106</td>
+<td class="instruction">JP NZ,<a href="35090.html#35100">Find_FreeTiles_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35109"></span>35109</td>
+<td class="instruction">LD L,224</td>
+<td class="comment-1" rowspan="2">Go back to the first byte, and move to the next bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35111"></span>35111</td>
+<td class="instruction">RLC B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35113"></span>35113</td>
+<td class="instruction">JP <a href="35090.html#35100">Find_FreeTiles_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="35090.html#35100">Find_FreeTiles_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="35116"></span>
+<div class="comments">
+<div class="paragraph">
+This tile is free.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_FreeTiles_Found</td>
+<td class="address-2"><span id="35116"></span>35116</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="35090.html#35141">Find_FreeTiles_Restart</a> if there aren't enough tiles left before the end.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35117"></span>35117</td>
+<td class="instruction">ADD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35118"></span>35118</td>
+<td class="instruction">JR C,<a href="35090.html#35141">Find_FreeTiles_Restart</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35120"></span>35120</td>
+<td class="instruction">LD H,B</td>
+<td class="comment-1" rowspan="2">Stash the position of the first tile on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35121"></span>35121</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35122"></span>35122</td>
+<td class="instruction">LD (32789),A</td>
+<td class="comment-1" rowspan="1">Write the tile after the last one to *<a href="32789.html">NextTile</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35125"></span>35125</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="3">Jump to <a href="35090.html#35133">Find_FreeTiles_Store</a> if its bit is in the same set of bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35126"></span>35126</td>
+<td class="instruction">ADD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35127"></span>35127</td>
+<td class="instruction">JR NC,<a href="35090.html#35133">Find_FreeTiles_Store</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35129"></span>35129</td>
+<td class="instruction">ADD A,224</td>
+<td class="comment-1" rowspan="2">Go back to the first byte, and move to the next bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35131"></span>35131</td>
+<td class="instruction">RLC H</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="35133"></span>
+<div class="comments">
+<div class="paragraph">
+Remember where to start looking the next time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_FreeTiles_Store</td>
+<td class="address-2"><span id="35133"></span>35133</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="2">Write the new position to *<a href="32790.html">NextTile_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35134"></span>35134</td>
+<td class="instruction">LD (32790),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35137"></span>35137</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the position of the first tile from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35138"></span>35138</td>
+<td class="instruction">LD D,192</td>
+<td class="comment-1" rowspan="1">Set the high byte of the tile's address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35140"></span>35140</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="35141"></span>
+<div class="comments">
+<div class="paragraph">
+Go back to the first tile and start again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_FreeTiles_Restart</td>
+<td class="address-2"><span id="35141"></span>35141</td>
+<td class="instruction">LD E,0</td>
+<td class="comment-1" rowspan="3">Start from the first tile and the first byte, with the next bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35143"></span>35143</td>
+<td class="instruction">LD L,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35145"></span>35145</td>
+<td class="instruction">RLC B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35147"></span>35147</td>
+<td class="instruction">JR <a href="35090.html#35100">Find_FreeTiles_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="35090.html#35100">Find_FreeTiles_Loop</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34964.html">34964</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#35090">Map</a></td>
+<td class="next">
+Next: <a href="35149.html">35149</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/8912.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

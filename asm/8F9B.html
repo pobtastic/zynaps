@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 8F9B</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 8F9B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 8F9B" />
+<meta property="og:description" content="Zynaps: Routine at 8F9B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/8F9B.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/8F9B.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 8F9B",
+"name": "Zynaps: Routine at 8F9B",
+"description": "Zynaps: Routine at 8F9B. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/8F9B.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 8F9B"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/8F9B.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8F70.html">8F70</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8f9b">Map</a></td>
+<td class="next">
+Next: <a href="8FC2.html">8FC2</a>
+</td>
+</tr>
+</table>
+<div class="description">8F9B: Place Sprites</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="A9ED.html">Interrupt_Playing</a>.
+</div>
+<div class="paragraph">
+Works out which rows every active object is on, ready for <a href="85CA.html">Draw_PlayingArea</a> to draw them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprites</td>
+<td class="address-2"><span id="8f9b"></span>8F9B</td>
+<td class="instruction">CALL <a href="8F70.html">Clear_RowSprites</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8F70.html">Clear_RowSprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f9e"></span>8F9E</td>
+<td class="instruction">LD IY,$F600</td>
+<td class="comment-1" rowspan="2">Start with the last object, at <a href="F36C.html#f600">Object_CornerMarkers</a>, and set a counter for 10 objects.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fa2"></span>8FA2</td>
+<td class="instruction">LD B,$10</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprites_Loop</td>
+<td class="address-2"><span id="8fa4"></span>8FA4</td>
+<td class="instruction">BIT 7,(IY+$08)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8F9B.html#8faf">Place_Sprites_Next</a> if the object isn't active.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fa8"></span>8FA8</td>
+<td class="instruction">JR Z,<a href="8F9B.html#8faf">Place_Sprites_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8faa"></span>8FAA</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Call <a href="8FC2.html">Place_Sprite</a>, keeping the counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fab"></span>8FAB</td>
+<td class="instruction">CALL <a href="8FC2.html">Place_Sprite</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fae"></span>8FAE</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8faf"></span>
+<div class="comments">
+<div class="paragraph">
+The objects are placed from the last to the first, so the ship is drawn first and keeps its own colour.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprites_Next</td>
+<td class="address-2"><span id="8faf"></span>8FAF</td>
+<td class="instruction">LD DE,$FFD4</td>
+<td class="comment-1" rowspan="2">Move to the object before this one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fb2"></span>8FB2</td>
+<td class="instruction">ADD IY,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fb4"></span>8FB4</td>
+<td class="instruction">LD HL,$7F82</td>
+<td class="comment-1" rowspan="7">Make a noise if *<a href="7F7E.html#7f83">Noise_Sprites_Mask</a> is set for this interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fb7"></span>8FB7</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fb8"></span>8FB8</td>
+<td class="instruction">XOR %00011000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fba"></span>8FBA</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fbb"></span>8FBB</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fbc"></span>8FBC</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fbd"></span>8FBD</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fbf"></span>8FBF</td>
+<td class="instruction">DJNZ <a href="8F9B.html#8fa4">Place_Sprites_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter and loop back to <a href="8F9B.html#8fa4">Place_Sprites_Loop</a> until all of the objects are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fc1"></span>8FC1</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8F70.html">8F70</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8f9b">Map</a></td>
+<td class="next">
+Next: <a href="8FC2.html">8FC2</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/36763.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

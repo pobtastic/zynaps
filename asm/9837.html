@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 9837</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 9837. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 9837" />
+<meta property="og:description" content="Zynaps: Routine at 9837. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/9837.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/9837.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 9837",
+"name": "Zynaps: Routine at 9837",
+"description": "Zynaps: Routine at 9837. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/9837.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 9837"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/9837.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="97CD.html">97CD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9837">Map</a></td>
+<td class="next">
+Next: <a href="9874.html">9874</a>
+</td>
+</tr>
+</table>
+<div class="description">9837: Movement: Wait To Launch</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Sits on the landscape until the ship is close enough to be hit on the way up, then usually takes off.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Pointer to the enemy</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_WaitToLaunch</td>
+<td class="address-2"><span id="9837"></span>9837</td>
+<td class="instruction">CALL <a href="9640.html">Movement_StayWithLandscape</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9640.html">Movement_StayWithLandscape</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="983a"></span>983A</td>
+<td class="instruction">LD IX,$F36C</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="F36C.html">Object_Ship</a> (the ship).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="983e"></span>
+<div class="comments">
+<div class="paragraph">
+The enemy will go up two rows for every column it moves left, so compare half of the height with the distance across.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="983e"></span>983E</td>
+<td class="instruction">LD A,(IY+$06)</td>
+<td class="comment-1" rowspan="6">Jump to <a href="9837.html#986b">Movement_WaitToLaunch_Stay</a> if the ship hasn't reached that point yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9841"></span>9841</td>
+<td class="instruction">SUB (IX+$06)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9844"></span>9844</td>
+<td class="instruction">SRA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9846"></span>9846</td>
+<td class="instruction">ADD A,(IX+$04)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9849"></span>9849</td>
+<td class="instruction">SUB (IY+$04)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="984c"></span>984C</td>
+<td class="instruction">JP M,<a href="9837.html#986b">Movement_WaitToLaunch_Stay</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="984f"></span>984F</td>
+<td class="instruction">CALL <a href="8544.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="3">Get a random number from <a href="8544.html">Get_RandomNumber</a>, and jump to <a href="9837.html#986b">Movement_WaitToLaunch_Stay</a> if it's C8 or higher.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9852"></span>9852</td>
+<td class="instruction">CP $C8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9854"></span>9854</td>
+<td class="instruction">JR NC,<a href="9837.html#986b">Movement_WaitToLaunch_Stay</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9856"></span>9856</td>
+<td class="instruction">LD (IY+$1B),$01</td>
+<td class="comment-1" rowspan="1">Set the timer to one turn, so that the next command follows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="985a"></span>985A</td>
+<td class="instruction">LD (IY+$12),$80</td>
+<td class="comment-1" rowspan="2">Set the vertical speed to four pixels upwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="985e"></span>985E</td>
+<td class="instruction">LD (IY+$13),$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9862"></span>9862</td>
+<td class="instruction">LD (IY+$0E),$C0</td>
+<td class="comment-1" rowspan="2">Set the horizontal speed to two pixels to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9866"></span>9866</td>
+<td class="instruction">LD (IY+$0F),$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="986a"></span>986A</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="986b"></span>
+<div class="comments">
+<div class="paragraph">
+It hasn't taken off.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_WaitToLaunch_Stay</td>
+<td class="address-2"><span id="986b"></span>986B</td>
+<td class="instruction">CALL <a href="99D5.html">Test_Landscape_SixBlocks</a></td>
+<td class="comment-1" rowspan="2">Call <a href="99D5.html">Test_Landscape_SixBlocks</a>, and return if it isn't touching the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="986e"></span>986E</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="986f"></span>986F</td>
+<td class="instruction">CALL <a href="9892.html">Destroy_Enemy</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9892.html">Destroy_Enemy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9872"></span>9872</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag, as that's enough for this time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9873"></span>9873</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="97CD.html">97CD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9837">Map</a></td>
+<td class="next">
+Next: <a href="9874.html">9874</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/38967.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

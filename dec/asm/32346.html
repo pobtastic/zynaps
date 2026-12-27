@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Data at 32346</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Data at 32346. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Data at 32346" />
+<meta property="og:description" content="Zynaps: Data at 32346. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/32346.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/32346.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Data at 32346",
+"name": "Zynaps: Data at 32346",
+"description": "Zynaps: Data at 32346. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/32346.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 32346"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/32346.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30753.html">30753</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32346">Map</a></td>
+<td class="next">
+Next: <a href="32394.html">32394</a>
+</td>
+</tr>
+</table>
+<div class="description">32346: Sound Effects</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Eight bytes for each sound effect, played by <a href="45836.html">Play_Sound</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Byte</th>
+<th colspan="1" rowspan="1">Contents</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="left" colspan="1" rowspan="1">First pitch</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">1</td>
+<td class="left" colspan="1" rowspan="1">Change to the first pitch on every frame</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="left" colspan="1" rowspan="1">Second pitch</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">3</td>
+<td class="left" colspan="1" rowspan="1">Change to the second pitch on every frame</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="left" colspan="1" rowspan="1">Added to both changes after each section</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">5</td>
+<td class="left" colspan="1" rowspan="1">Number of sections</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">6</td>
+<td class="left" colspan="1" rowspan="1">Flags</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">7</td>
+<td class="left" colspan="1" rowspan="1">Frames per section, for the first pitch (bits 0-3) and the second</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="32346"></span>
+<div class="comments">
+<div class="paragraph">
+Sound 1: an enemy fires.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/enemy-shot.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/enemy-shot.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Data_SoundEffects</td>
+<td class="address-1"><span id="32346"></span>32346</td>
+<td class="instruction">DEFB 128,254,1,1,0,3,135,3</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="32354"></span>
+<div class="comments">
+<div class="paragraph">
+Sound 2: the laser fires.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/laser.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/laser.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32354"></span>32354</td>
+<td class="instruction">DEFB 16,2,0,0,0,5,7,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="32362"></span>
+<div class="comments">
+<div class="paragraph">
+Sound 3: a bomb bounces.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/bomb-bounce.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/bomb-bounce.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32362"></span>32362</td>
+<td class="instruction">DEFB 144,2,0,0,0,1,7,6</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="32370"></span>
+<div class="comments">
+<div class="paragraph">
+Sound 4: a power-up appears.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/power-up-appears.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/power-up-appears.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32370"></span>32370</td>
+<td class="instruction">DEFB 80,251,0,0,0,6,103,5</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="32378"></span>
+<div class="comments">
+<div class="paragraph">
+Sound 5: the power-up selection changes.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/select-power-up.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/select-power-up.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32378"></span>32378</td>
+<td class="instruction">DEFB 112,8,80,250,0,5,20,19</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="32386"></span>
+<div class="comments">
+<div class="paragraph">
+Sound 6: the player gets a power-up.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/get-power-up.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/get-power-up.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32386"></span>32386</td>
+<td class="instruction">DEFB 112,8,80,250,0,8,21,19</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30753.html">30753</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32346">Map</a></td>
+<td class="next">
+Next: <a href="32394.html">32394</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/7E5A.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

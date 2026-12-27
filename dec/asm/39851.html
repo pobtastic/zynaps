@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 39851</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 39851. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 39851" />
+<meta property="og:description" content="Zynaps: Routine at 39851. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/39851.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/39851.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 39851",
+"name": "Zynaps: Routine at 39851",
+"description": "Zynaps: Routine at 39851. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/39851.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 39851"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/39851.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39797.html">39797</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39851">Map</a></td>
+<td class="next">
+Next: <a href="39939.html">39939</a>
+</td>
+</tr>
+</table>
+<div class="description">39851: Create Big Explosion</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="39515.html">Object_UpdateShip</a> and <a href="41022.html">Object_UpdateLargeEnemy</a>.
+</div>
+<div class="paragraph">
+Turns all five enemies into explosions around an object, when the ship or a large enemy is destroyed.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Pointer to the object</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Create_BigExplosion</td>
+<td class="address-2"><span id="39851"></span>39851</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="7">Fetch the object's position, less one column and one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39852"></span>39852</td>
+<td class="instruction">LD C,(IY+4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39855"></span>39855</td>
+<td class="instruction">DEC C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39856"></span>39856</td>
+<td class="instruction">LD E,(IY+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39859"></span>39859</td>
+<td class="instruction">LD D,(IY+6)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39862"></span>39862</td>
+<td class="instruction">DEC D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39863"></span>39863</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39864"></span>39864</td>
+<td class="instruction">PUSH IY</td>
+<td class="comment-1" rowspan="3">Stash the object pointer on the stack, point <span class="register">IY</span> at <a href="62316.html#62360">Object_Enemies</a> and set a counter for 5 enemies.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39866"></span>39866</td>
+<td class="instruction">LD B,5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39868"></span>39868</td>
+<td class="instruction">LD IY,62360</td>
+</tr>
+<tr>
+<td class="asm-label">Create_BigExplosion_Loop</td>
+<td class="address-2"><span id="39872"></span>39872</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="4">Get a random number from <a href="34116.html">Get_RandomNumber</a>, keeping the counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39873"></span>39873</td>
+<td class="instruction">CALL <a href="34116.html">Get_RandomNumber</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39876"></span>39876</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39877"></span>39877</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39878"></span>39878</td>
+<td class="instruction">AND %00000011</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39880"></span>39880</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="2">Place the explosion up to three columns across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39881"></span>39881</td>
+<td class="instruction">LD (IY+4),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39884"></span>39884</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="5">Use different bits of the random number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39885"></span>39885</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39886"></span>39886</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39887"></span>39887</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39888"></span>39888</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39889"></span>39889</td>
+<td class="instruction">AND %00000011</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39891"></span>39891</td>
+<td class="instruction">LD H,A</td>
+<td class="comment-1" rowspan="6">Place the explosion up to three rows down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39892"></span>39892</td>
+<td class="instruction">XOR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39893"></span>39893</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39894"></span>39894</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39895"></span>39895</td>
+<td class="instruction">LD (IY+5),L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39898"></span>39898</td>
+<td class="instruction">LD (IY+6),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39901"></span>39901</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="2">Don't turn it into a power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39902"></span>39902</td>
+<td class="instruction">LD (IY+38),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39906"></span>39906</td>
+<td class="instruction">SET 7,(IY+8)</td>
+<td class="comment-1" rowspan="1">Make it active.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39910"></span>39910</td>
+<td class="instruction">CALL <a href="41619.html">Start_Explosion</a></td>
+<td class="comment-1" rowspan="1">Call <a href="41619.html">Start_Explosion</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39913"></span>39913</td>
+<td class="instruction">CALL <a href="39443.html">Limit_VerticalPosition</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39443.html">Limit_VerticalPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39916"></span>39916</td>
+<td class="instruction">CALL <a href="34116.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34116.html">Get_RandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39919"></span>39919</td>
+<td class="instruction">AND %00000011</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39921"></span>39921</td>
+<td class="instruction">LD (IY+39),A</td>
+<td class="comment-1" rowspan="1">Use it for a delay, so that they don't all start together.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39924"></span>39924</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="4">Move to the next enemy, and loop back to <a href="39851.html#39872">Create_BigExplosion_Loop</a> until they're all explosions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39925"></span>39925</td>
+<td class="instruction">LD DE,44</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39928"></span>39928</td>
+<td class="instruction">ADD IY,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39930"></span>39930</td>
+<td class="instruction">DJNZ <a href="39851.html#39872">Create_BigExplosion_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39932"></span>39932</td>
+<td class="instruction">POP IY</td>
+<td class="comment-1" rowspan="1">Restore the object pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39934"></span>39934</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="32882.html">EnemiesAvailable</a>, as they're all being used.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39935"></span>39935</td>
+<td class="instruction">LD (32882),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39938"></span>39938</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39797.html">39797</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39851">Map</a></td>
+<td class="next">
+Next: <a href="39939.html">39939</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/9BAB.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

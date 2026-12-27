@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Game status buffer entry at 7F7E</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Game status buffer entry at 7F7E. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Game status buffer entry at 7F7E" />
+<meta property="og:description" content="Zynaps: Game status buffer entry at 7F7E. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/7F7E.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/7F7E.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Game status buffer entry at 7F7E",
+"name": "Zynaps: Game status buffer entry at 7F7E",
+"description": "Zynaps: Game status buffer entry at 7F7E. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/7F7E.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at 7F7E"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/7F7E.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7F7D.html">7F7D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7f7e">Map</a></td>
+<td class="next">
+Next: <a href="7F8A.html">7F8A</a>
+</td>
+</tr>
+</table>
+<div class="description">7F7E: Noise Patterns</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Makes a noise without stopping the game. Three routines switch the speaker on and off as they work, but only on interrupts where the bit shifted out of their pattern is set.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7f7e"></span>
+<div class="comments">
+<div class="paragraph">
+Used by <a href="85CA.html">Draw_PlayingArea</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Noise_Rows_Speaker</td>
+<td class="address-1"><span id="7f7e"></span>7F7E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">The speaker bit.</td>
+</tr>
+<tr>
+<td class="asm-label">Noise_Rows_Mask</td>
+<td class="address-1"><span id="7f7f"></span>7F7F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">The mask for this interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label">Noise_Rows_Pattern</td>
+<td class="address-1"><span id="7f80"></span>7F80</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">The pattern.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7f82"></span>
+<div class="comments">
+<div class="paragraph">
+Used by <a href="8F9B.html">Place_Sprites</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Noise_Sprites_Speaker</td>
+<td class="address-1"><span id="7f82"></span>7F82</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">The speaker bit.</td>
+</tr>
+<tr>
+<td class="asm-label">Noise_Sprites_Mask</td>
+<td class="address-1"><span id="7f83"></span>7F83</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">The mask for this interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label">Noise_Sprites_Pattern</td>
+<td class="address-1"><span id="7f84"></span>7F84</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">The pattern.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7f86"></span>
+<div class="comments">
+<div class="paragraph">
+Used by <a href="9463.html">Update_Objects</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Noise_Objects_Speaker</td>
+<td class="address-1"><span id="7f86"></span>7F86</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">The speaker bit.</td>
+</tr>
+<tr>
+<td class="asm-label">Noise_Objects_Mask</td>
+<td class="address-1"><span id="7f87"></span>7F87</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">The mask for this interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label">Noise_Objects_Pattern</td>
+<td class="address-1"><span id="7f88"></span>7F88</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">The pattern.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7F7D.html">7F7D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7f7e">Map</a></td>
+<td class="next">
+Next: <a href="7F8A.html">7F8A</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/32638.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

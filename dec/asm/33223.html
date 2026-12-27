@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Data at 33223</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Data at 33223. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Data at 33223" />
+<meta property="og:description" content="Zynaps: Data at 33223. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/33223.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/33223.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Data at 33223",
+"name": "Zynaps: Data at 33223",
+"description": "Zynaps: Data at 33223. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/33223.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 33223"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/33223.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33222.html">33222</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33223">Map</a></td>
+<td class="next">
+Next: <a href="33239.html">33239</a>
+</td>
+</tr>
+</table>
+<div class="description">33223: Jump Table: Tasks</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The routines for the bits in *<a href="33221.html">WaitingTasks</a>, from bit 7 down to bit 0.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">JumpTable_Tasks</td>
+<td class="address-1"><span id="33223"></span>33223</td>
+<td class="instruction">DEFW <a href="44198.html">Task_PrepareEnemyGraphics</a></td>
+<td class="comment-1" rowspan="1">Bit 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33225"></span>33225</td>
+<td class="instruction">DEFW <a href="44075.html">Task_None</a></td>
+<td class="comment-1" rowspan="1">Bit 6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33227"></span>33227</td>
+<td class="instruction">DEFW <a href="44075.html">Task_None</a></td>
+<td class="comment-1" rowspan="1">Bit 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33229"></span>33229</td>
+<td class="instruction">DEFW <a href="44075.html">Task_None</a></td>
+<td class="comment-1" rowspan="1">Bit 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33231"></span>33231</td>
+<td class="instruction">DEFW <a href="44075.html">Task_None</a></td>
+<td class="comment-1" rowspan="1">Bit 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33233"></span>33233</td>
+<td class="instruction">DEFW <a href="44076.html">Task_ShowPowerUp</a></td>
+<td class="comment-1" rowspan="1">Bit 2: show the selected power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33235"></span>33235</td>
+<td class="instruction">DEFW <a href="44154.html">Task_UpdateScore</a></td>
+<td class="comment-1" rowspan="1">Bit 1: update the score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33237"></span>33237</td>
+<td class="instruction">DEFW <a href="44143.html">Task_PlaySound</a></td>
+<td class="comment-1" rowspan="1">Bit 0: play a sound effect.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33222.html">33222</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33223">Map</a></td>
+<td class="next">
+Next: <a href="33239.html">33239</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/81C7.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Game status buffer entry at 81D7</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Game status buffer entry at 81D7. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Game status buffer entry at 81D7" />
+<meta property="og:description" content="Zynaps: Game status buffer entry at 81D7. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/81D7.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/81D7.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Game status buffer entry at 81D7",
+"name": "Zynaps: Game status buffer entry at 81D7",
+"description": "Zynaps: Game status buffer entry at 81D7. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/81D7.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at 81D7"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/81D7.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="81C7.html">81C7</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#81d7">Map</a></td>
+<td class="next">
+Next: <a href="81FA.html">81FA</a>
+</td>
+</tr>
+</table>
+<div class="description">81D7: Level State</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+How far the current player has got through their level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LevelState</td>
+<td class="address-1"><span id="81d7"></span>81D7</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="81d8"></span>
+<div class="comments">
+<div class="paragraph">
+Points to the next command in the level's script.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LevelScript_Pointer</td>
+<td class="address-1"><span id="81d8"></span>81D8</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="81da"></span>
+<div class="comments">
+<div class="paragraph">
+Bit 5 is set while the landscape is scrolling.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LevelFlags</td>
+<td class="address-1"><span id="81da"></span>81DA</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="81db"></span>
+<div class="comments">
+<div class="paragraph">
+How many columns of the landscape have scrolled past.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LandscapeDistance</td>
+<td class="address-1"><span id="81db"></span>81DB</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="81dd"></span>
+<div class="comments">
+<div class="paragraph">
+Which landscape to draw.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LandscapeNumber</td>
+<td class="address-1"><span id="81dd"></span>81DD</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="81de"></span>
+<div class="comments">
+<div class="paragraph">
+Added to the chance of an enemy firing, so that some levels are harder.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LevelDifficulty</td>
+<td class="address-1"><span id="81de"></span>81DE</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="81df"></span>
+<div class="comments">
+<div class="paragraph">
+Points to the top of the level script's stack.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LevelScriptStack_Pointer</td>
+<td class="address-1"><span id="81df"></span>81DF</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="81e1"></span>
+<div class="comments">
+<div class="paragraph">
+Counts up to the delay before the next command in the level's script.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LevelScript_Delay</td>
+<td class="address-1"><span id="81e1"></span>81E1</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="81e2"></span>
+<div class="comments">
+<div class="paragraph">
+The flags from the last script command which had a result.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LevelScript_Flags</td>
+<td class="address-1"><span id="81e2"></span>81E2</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="81e3"></span>
+<div class="comments">
+<div class="paragraph">
+Set to FF by the level script to start the landscape scrolling.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ScrollStartFlag</td>
+<td class="address-1"><span id="81e3"></span>81E3</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="81e4"></span>
+<div class="comments">
+<div class="paragraph">
+Counts down while part of the level's script is repeated.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LevelScript_RepeatCounter</td>
+<td class="address-1"><span id="81e4"></span>81E4</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81e6"></span>81E6</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81ee"></span>81EE</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81f6"></span>81F6</td>
+<td class="instruction">DEFB $00,$00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="81C7.html">81C7</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#81d7">Map</a></td>
+<td class="next">
+Next: <a href="81FA.html">81FA</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/33239.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

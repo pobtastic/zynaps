@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Data at 33279</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Data at 33279. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Data at 33279" />
+<meta property="og:description" content="Zynaps: Data at 33279. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/33279.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/33279.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Data at 33279",
+"name": "Zynaps: Data at 33279",
+"description": "Zynaps: Data at 33279. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/33279.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 33279"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/33279.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33274.html">33274</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33279">Map</a></td>
+<td class="next">
+Next: <a href="33315.html">33315</a>
+</td>
+</tr>
+</table>
+<div class="description">33279: Jump Table: Level Script Commands</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The routine for each command in the level scripts.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">JumpTable_LevelScriptCommands</td>
+<td class="address-1"><span id="33279"></span>33279</td>
+<td class="instruction">DEFW <a href="44583.html">ScriptCommand_Wait</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33281"></span>33281</td>
+<td class="instruction">DEFW <a href="44584.html">ScriptCommand_StartScrolling</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33283"></span>33283</td>
+<td class="instruction">DEFW <a href="44590.html">ScriptCommand_StopScrolling</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33285"></span>33285</td>
+<td class="instruction">DEFW <a href="44596.html">ScriptCommand_ShowStars</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33287"></span>33287</td>
+<td class="instruction">DEFW <a href="44602.html">ScriptCommand_HideStars</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33289"></span>33289</td>
+<td class="instruction">DEFW <a href="44608.html">ScriptCommand_CompleteLevel</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33291"></span>33291</td>
+<td class="instruction">DEFW <a href="44628.html">ScriptCommand_Nothing</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33293"></span>33293</td>
+<td class="instruction">DEFW <a href="44629.html">ScriptCommand_SetVariable</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33295"></span>33295</td>
+<td class="instruction">DEFW <a href="44640.html">ScriptCommand_CopyVariable</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33297"></span>33297</td>
+<td class="instruction">DEFW <a href="44653.html">ScriptCommand_DecreaseVariable</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33299"></span>33299</td>
+<td class="instruction">DEFW <a href="44676.html">ScriptCommand_IncreaseVariable</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33301"></span>33301</td>
+<td class="instruction">DEFW <a href="44699.html">ScriptCommand_TestVariable</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33303"></span>33303</td>
+<td class="instruction">DEFW <a href="44716.html">ScriptCommand_AddToVariable</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33305"></span>33305</td>
+<td class="instruction">DEFW <a href="44739.html">ScriptCommand_Return</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33307"></span>33307</td>
+<td class="instruction">DEFW <a href="44754.html">ScriptCommand_SaveRestartPoint</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33309"></span>33309</td>
+<td class="instruction">DEFW <a href="44771.html">ScriptCommand_FreezeLandscape</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33311"></span>33311</td>
+<td class="instruction">DEFW <a href="44822.html">ScriptCommand_RemoveFirstEnemy</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33313"></span>33313</td>
+<td class="instruction">DEFW <a href="44838.html">ScriptCommand_TestEnemies</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33274.html">33274</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33279">Map</a></td>
+<td class="next">
+Next: <a href="33315.html">33315</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/81FF.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

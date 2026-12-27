@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Game status buffer entry at 63020</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Game status buffer entry at 63020. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Game status buffer entry at 63020" />
+<meta property="og:description" content="Zynaps: Game status buffer entry at 63020. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/63020.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/63020.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Game status buffer entry at 63020",
+"name": "Zynaps: Game status buffer entry at 63020",
+"description": "Zynaps: Game status buffer entry at 63020. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/63020.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at 63020"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/63020.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62316.html">62316</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63020">Map</a></td>
+<td class="next">
+Next: <a href="63488.html">63488</a>
+</td>
+</tr>
+</table>
+<div class="description">63020: Sprite Drawing Entries</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+One entry for each character row that an object might cover, filled in by <a href="36802.html">Place_Sprite</a> and drawn by <a href="34250.html">Draw_PlayingArea</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Offset</th>
+<th colspan="1" rowspan="1">Contents</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="left" colspan="1" rowspan="1">Address of the next entry for this object (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="left" colspan="1" rowspan="1">Address of <a href="34250.html#34307">Draw_Sprite</a>, which draws it (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="left" colspan="1" rowspan="1">Address of the graphics (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">6</td>
+<td class="left" colspan="1" rowspan="1">Colour and width (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">8</td>
+<td class="left" colspan="1" rowspan="1">Screen column and size of each column (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">10</td>
+<td class="left" colspan="1" rowspan="1">Address of the next sprite on the same row (two bytes)</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SpriteDrawingEntries</td>
+<td class="address-1"><span id="63020"></span>63020</td>
+<td class="instruction">DEFW <a href="63020.html#63032">63032</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63032"></span>63032</td>
+<td class="instruction">DEFW <a href="63020.html#63044">63044</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63044"></span>63044</td>
+<td class="instruction">DEFW <a href="63020.html#63056">63056</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63056"></span>63056</td>
+<td class="instruction">DEFW <a href="63020.html#63068">63068</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63068"></span>63068</td>
+<td class="instruction">DEFW <a href="63020.html#63080">63080</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63080"></span>63080</td>
+<td class="instruction">DEFW <a href="63020.html#63236">63236</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63092"></span>63092</td>
+<td class="instruction">DEFW <a href="63020.html#63104">63104</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63104"></span>63104</td>
+<td class="instruction">DEFW <a href="63020.html#63116">63116</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63116"></span>63116</td>
+<td class="instruction">DEFW <a href="63020.html#63236">63236</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63128"></span>63128</td>
+<td class="instruction">DEFW <a href="63020.html#63140">63140</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63140"></span>63140</td>
+<td class="instruction">DEFW <a href="63020.html#63152">63152</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63152"></span>63152</td>
+<td class="instruction">DEFW <a href="63020.html#63236">63236</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63164"></span>63164</td>
+<td class="instruction">DEFW <a href="63020.html#63176">63176</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63176"></span>63176</td>
+<td class="instruction">DEFW <a href="63020.html#63188">63188</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63188"></span>63188</td>
+<td class="instruction">DEFW <a href="63020.html#63236">63236</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63200"></span>63200</td>
+<td class="instruction">DEFW <a href="63020.html#63212">63212</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63212"></span>63212</td>
+<td class="instruction">DEFW <a href="63020.html#63224">63224</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63224"></span>63224</td>
+<td class="instruction">DEFW <a href="63020.html#63236">63236</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63236"></span>63236</td>
+<td class="instruction">DEFW <a href="63020.html#63248">63248</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63248"></span>63248</td>
+<td class="instruction">DEFW <a href="63020.html#63260">63260</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63260"></span>63260</td>
+<td class="instruction">DEFW <a href="63020.html#63272">63272</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63272"></span>63272</td>
+<td class="instruction">DEFW <a href="63020.html#63284">63284</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63284"></span>63284</td>
+<td class="instruction">DEFW <a href="63020.html#63296">63296</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63296"></span>63296</td>
+<td class="instruction">DEFW <a href="63020.html#63308">63308</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63308"></span>63308</td>
+<td class="instruction">DEFW <a href="63020.html#63320">63320</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63320"></span>63320</td>
+<td class="instruction">DEFW <a href="63020.html#63332">63332</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63332"></span>63332</td>
+<td class="instruction">DEFW <a href="63020.html#63344">63344</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63344"></span>63344</td>
+<td class="instruction">DEFW <a href="63020.html#63356">63356</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63356"></span>63356</td>
+<td class="instruction">DEFW <a href="63020.html#63368">63368</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63368"></span>63368</td>
+<td class="instruction">DEFW <a href="63020.html#63380">63380</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63380"></span>63380</td>
+<td class="instruction">DEFW <a href="63020.html#63392">63392</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63392"></span>63392</td>
+<td class="instruction">DEFW <a href="63020.html#63404">63404</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63404"></span>63404</td>
+<td class="instruction">DEFW <a href="63020.html#63416">63416</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63416"></span>63416</td>
+<td class="instruction">DEFW <a href="63020.html#63428">63428</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63428"></span>63428</td>
+<td class="instruction">DEFW <a href="63020.html#63440">63440</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63440"></span>63440</td>
+<td class="instruction">DEFW <a href="63020.html#63452">63452</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63452"></span>63452</td>
+<td class="instruction">DEFW <a href="63020.html#63464">63464</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63464"></span>63464</td>
+<td class="instruction">DEFW <a href="63020.html#63476">63476</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63476"></span>63476</td>
+<td class="instruction">DEFW <a href="63488.html">LandscapeRuns</a>,34307,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62316.html">62316</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63020">Map</a></td>
+<td class="next">
+Next: <a href="63488.html">63488</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/F62C.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

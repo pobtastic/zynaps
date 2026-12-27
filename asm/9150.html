@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 9150</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 9150. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 9150" />
+<meta property="og:description" content="Zynaps: Routine at 9150. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/9150.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/9150.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 9150",
+"name": "Zynaps: Routine at 9150",
+"description": "Zynaps: Routine at 9150. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/9150.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 9150"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/9150.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="90CB.html">90CB</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9150">Map</a></td>
+<td class="next">
+Next: <a href="91C6.html">91C6</a>
+</td>
+</tr>
+</table>
+<div class="description">9150: Test Collisions</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="A9ED.html">Interrupt_Playing</a>.
+</div>
+<div class="paragraph">
+Finds which enemies are touching the ship, its laser shots and the special weapons, using the positions marked by <a href="90CB.html">Mark_EnemyPositions</a>. Two objects are touching if they share both a column and a row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Collisions</td>
+<td class="address-2"><span id="9150"></span>9150</td>
+<td class="instruction">LD ($91C3),SP</td>
+<td class="comment-1" rowspan="1">Store the stack pointer in the instruction which restores it at <a href="9150.html#91c2">Test_Collisions_Finish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9154"></span>9154</td>
+<td class="instruction">LD IY,$F36C</td>
+<td class="comment-1" rowspan="1">Start with <a href="F36C.html">Object_Ship</a> (the ship).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9158"></span>9158</td>
+<td class="instruction">LD DE,$018C</td>
+<td class="comment-1" rowspan="2">Set the distance from the ship to the first laser shot, and clear the enemies hit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="915b"></span>915B</td>
+<td class="instruction">LD C,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="915d"></span>915D</td>
+<td class="instruction">LD B,$08</td>
+<td class="comment-1" rowspan="1">Set a counter for 08 objects.</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Collisions_Loop</td>
+<td class="address-2"><span id="915f"></span>915F</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="4">Fetch the object's sprite and its width.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9160"></span>9160</td>
+<td class="instruction">LD SP,IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9162"></span>9162</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9164"></span>9164</td>
+<td class="instruction">LD B,(IX+$0B)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9167"></span>9167</td>
+<td class="instruction">LD A,(IY+$07)</td>
+<td class="comment-1" rowspan="4">Take one from the width unless this is a laser shot.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="916a"></span>916A</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="916c"></span>916C</td>
+<td class="instruction">JR Z,<a href="9150.html#916f">Test_Collisions_Columns</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="916e"></span>916E</td>
+<td class="instruction">DEC B</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="916f"></span>
+<div class="comments">
+<div class="paragraph">
+Look at every column which this object covers, to see what else is there.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Collisions_Columns</td>
+<td class="address-2"><span id="916f"></span>916F</td>
+<td class="instruction">INC SP</td>
+<td class="comment-1" rowspan="4">Fetch the horizontal and vertical positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9170"></span>9170</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9171"></span>9171</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9172"></span>9172</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9173"></span>9173</td>
+<td class="instruction">AND %11000000</td>
+<td class="comment-1" rowspan="1">Keep only bits 6-7, for the part of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9175"></span>9175</td>
+<td class="instruction">OR H</td>
+<td class="comment-1" rowspan="7">Point the stack pointer at the position in <a href="FC00.html">EnemyColumns</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9176"></span>9176</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9177"></span>9177</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9178"></span>9178</td>
+<td class="instruction">LD H,$FC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="917a"></span>917A</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="917b"></span>917B</td>
+<td class="instruction">XOR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="917c"></span>917C</td>
+<td class="instruction">LD SP,HL</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Collisions_ColumnLoop</td>
+<td class="address-2"><span id="917d"></span>917D</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="7">Collect the bits from all of the columns which this object covers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="917e"></span>917E</td>
+<td class="instruction">OR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="917f"></span>917F</td>
+<td class="instruction">OR H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9180"></span>9180</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9181"></span>9181</td>
+<td class="instruction">OR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9182"></span>9182</td>
+<td class="instruction">OR H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9183"></span>9183</td>
+<td class="instruction">DJNZ <a href="9150.html#917d">Test_Collisions_ColumnLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9185"></span>
+<div class="comments">
+<div class="paragraph">
+Now look at every row in the same way, as an enemy has to share both.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9185"></span>9185</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="3">Keep the result, and set a counter from the height of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9186"></span>9186</td>
+<td class="instruction">LD B,(IX+$08)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9189"></span>9189</td>
+<td class="instruction">DEC B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="918a"></span>918A</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">Fetch the vertical position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="918b"></span>918B</td>
+<td class="instruction">AND %11100000</td>
+<td class="comment-1" rowspan="1">Keep only bits 5-7, for the line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="918d"></span>918D</td>
+<td class="instruction">OR D</td>
+<td class="comment-1" rowspan="8">Point the stack pointer at the position in <a href="FD00.html">EnemyRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="918e"></span>918E</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="918f"></span>918F</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9190"></span>9190</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9191"></span>9191</td>
+<td class="instruction">LD H,$FD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9193"></span>9193</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9194"></span>9194</td>
+<td class="instruction">XOR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9195"></span>9195</td>
+<td class="instruction">LD SP,HL</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Collisions_RowLoop</td>
+<td class="address-2"><span id="9196"></span>9196</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="13">Collect the bits from all of the rows which this object covers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9197"></span>9197</td>
+<td class="instruction">OR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9198"></span>9198</td>
+<td class="instruction">OR H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9199"></span>9199</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="919a"></span>919A</td>
+<td class="instruction">OR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="919b"></span>919B</td>
+<td class="instruction">OR H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="919c"></span>919C</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="919d"></span>919D</td>
+<td class="instruction">OR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="919e"></span>919E</td>
+<td class="instruction">OR H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="919f"></span>919F</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a0"></span>91A0</td>
+<td class="instruction">OR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a1"></span>91A1</td>
+<td class="instruction">OR H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a2"></span>91A2</td>
+<td class="instruction">DJNZ <a href="9150.html#9196">Test_Collisions_RowLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a4"></span>91A4</td>
+<td class="instruction">AND C</td>
+<td class="comment-1" rowspan="2">Store only the enemies which are in both.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a5"></span>91A5</td>
+<td class="instruction">LD (IY+$0D),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="91a8"></span>
+<div class="comments">
+<div class="paragraph">
+The enemies hit by the ship and its laser shots only count if the object is active. The special weapons aren't added to the total.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a8"></span>91A8</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="3">Add this object's enemies to the total.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a9"></span>91A9</td>
+<td class="instruction">OR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91aa"></span>91AA</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91ab"></span>91AB</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="6">Keep the new total, unless this is a special weapon or isn't active.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91ac"></span>91AC</td>
+<td class="instruction">CP $04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91ae"></span>91AE</td>
+<td class="instruction">JR C,<a href="9150.html#91b7">Test_Collisions_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91b0"></span>91B0</td>
+<td class="instruction">BIT 7,(IY+$08)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91b4"></span>91B4</td>
+<td class="instruction">JR Z,<a href="9150.html#91b7">Test_Collisions_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91b6"></span>91B6</td>
+<td class="instruction">LD C,L</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="91b7"></span>
+<div class="comments">
+<div class="paragraph">
+This object is finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Collisions_Next</td>
+<td class="address-2"><span id="91b7"></span>91B7</td>
+<td class="instruction">ADD IY,DE</td>
+<td class="comment-1" rowspan="3">Move to the next object, which is always the next one in memory after the first time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91b9"></span>91B9</td>
+<td class="instruction">LD DE,$002C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91bc"></span>91BC</td>
+<td class="instruction">DJNZ <a href="9150.html#915f">Test_Collisions_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91be"></span>91BE</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="2">Write the total to *<a href="80BB.html">EnemiesHit</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91bf"></span>91BF</td>
+<td class="instruction">LD ($80BB),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="91c2"></span>
+<div class="comments">
+<div class="paragraph">
+All of the player's objects have been checked.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Collisions_Finish</td>
+<td class="address-1"><span id="91c2"></span>91C2</td>
+<td class="instruction">LD SP,$0000</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer. The value is written here at the start of the routine.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91c5"></span>91C5</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="90CB.html">90CB</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9150">Map</a></td>
+<td class="next">
+Next: <a href="91C6.html">91C6</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/37200.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

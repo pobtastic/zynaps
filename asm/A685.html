@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at A685</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at A685. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at A685" />
+<meta property="og:description" content="Zynaps: Routine at A685. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/A685.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/A685.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at A685",
+"name": "Zynaps: Routine at A685",
+"description": "Zynaps: Routine at A685. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/A685.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at A685"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/A685.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A65B.html">A65B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a685">Map</a></td>
+<td class="next">
+Next: <a href="A6AE.html">A6AE</a>
+</td>
+</tr>
+</table>
+<div class="description">A685: Prepare Text Screen</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="A5D1.html">Define_Keys</a>, <a href="A7F7.html">Enter_HighScore</a> and <a href="AF49.html">Prepare_Landscape</a>.
+</div>
+<div class="paragraph">
+Clears the screen, and sets up the colours for a screen of text.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Prepare_TextScreen</td>
+<td class="address-2"><span id="a685"></span>A685</td>
+<td class="instruction">CALL <a href="858B.html">Clear_Screen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="858B.html">Clear_Screen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a688"></span>A688</td>
+<td class="instruction">CALL <a href="A5A7.html">Clear_TextColours</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A5A7.html">Clear_TextColours</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a68b"></span>A68B</td>
+<td class="instruction">LD DE,$FC20</td>
+<td class="comment-1" rowspan="2">Point *<a href="80AE.html">TextColours_Pointer</a> at <a href="FC00.html">FC20</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a68e"></span>A68E</td>
+<td class="instruction">LD ($80AE),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a692"></span>A692</td>
+<td class="instruction">LD HL,$82A7</td>
+<td class="comment-1" rowspan="3">Call <a href="A5B0.html#a5b3">Make_TextColours_FromPattern</a> with the pattern at <a href="8261.html#82a7">Data_TextColours_Title</a>, for the first 30 lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a695"></span>A695</td>
+<td class="instruction">LD B,$30</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a697"></span>A697</td>
+<td class="instruction">CALL <a href="A5B0.html#a5b3">Make_TextColours_FromPattern</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a69a"></span>A69A</td>
+<td class="instruction">LD DE,$FC50</td>
+<td class="comment-1" rowspan="4">Call <a href="A5B0.html#a5b3">Make_TextColours_FromPattern</a> with the pattern at <a href="8261.html#82ce">Data_TextColours_Main</a>, for the next 78 lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a69d"></span>A69D</td>
+<td class="instruction">LD HL,$82CE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6a0"></span>A6A0</td>
+<td class="instruction">LD B,$78</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6a2"></span>A6A2</td>
+<td class="instruction">CALL <a href="A5B0.html#a5b3">Make_TextColours_FromPattern</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6a5"></span>A6A5</td>
+<td class="instruction">LD A,$A8</td>
+<td class="comment-1" rowspan="2">Write A8 to *<a href="80B0.html">TextColours_Height</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6a7"></span>A6A7</td>
+<td class="instruction">LD ($80B0),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6aa"></span>A6AA</td>
+<td class="instruction">CALL <a href="A58D.html">Start_ColouringText</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A58D.html">Start_ColouringText</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6ad"></span>A6AD</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A65B.html">A65B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a685">Map</a></td>
+<td class="next">
+Next: <a href="A6AE.html">A6AE</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/42629.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

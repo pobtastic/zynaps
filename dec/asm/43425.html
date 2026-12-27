@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 43425</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 43425. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 43425" />
+<meta property="og:description" content="Zynaps: Routine at 43425. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/43425.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/43425.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 43425",
+"name": "Zynaps: Routine at 43425",
+"description": "Zynaps: Routine at 43425. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/43425.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 43425"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/43425.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="43405.html">43405</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#43425">Map</a></td>
+<td class="next">
+Next: <a href="43492.html">43492</a>
+</td>
+</tr>
+</table>
+<div class="description">43425: Update Scroll Position</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="43501.html">Interrupt_Playing</a>.
+</div>
+<div class="paragraph">
+Moves the landscape two pixels to the left if it's scrolling.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43425"></span>
+<div class="comments">
+<div class="paragraph">
+The level script can only start the scrolling at the end of a group of four interrupts, when a new column is due.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_ScrollPosition</td>
+<td class="address-2"><span id="43425"></span>43425</td>
+<td class="instruction">LD A,(32613)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="43425.html#43445">Update_ScrollPosition_TestShip</a> unless *<a href="32613.html">FrameStep</a> is 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43428"></span>43428</td>
+<td class="instruction">CP 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43430"></span>43430</td>
+<td class="instruction">JR NZ,<a href="43425.html#43445">Update_ScrollPosition_TestShip</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43432"></span>43432</td>
+<td class="instruction">LD HL,33251</td>
+<td class="comment-1" rowspan="4">Jump to <a href="43425.html#43445">Update_ScrollPosition_TestShip</a> unless *<a href="33239.html#33251">ScrollStartFlag</a> is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43435"></span>43435</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43436"></span>43436</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43437"></span>43437</td>
+<td class="instruction">JR NZ,<a href="43425.html#43445">Update_ScrollPosition_TestShip</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43439"></span>43439</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Clear it, as it's about to be dealt with.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43440"></span>43440</td>
+<td class="instruction">LD HL,33242</td>
+<td class="comment-1" rowspan="2">Set bit 5 of *<a href="33239.html#33242">LevelFlags</a>, to start the scrolling.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43443"></span>43443</td>
+<td class="instruction">SET 5,(HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43445"></span>
+<div class="comments">
+<div class="paragraph">
+The landscape can't scroll while the ship is exploding.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_ScrollPosition_TestShip</td>
+<td class="address-2"><span id="43445"></span>43445</td>
+<td class="instruction">LD A,(32635)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="43425.html#43457">Update_ScrollPosition_TestScrolling</a> if *<a href="32635.html">ShipExplosionTimer</a> shows that the ship is in one piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43448"></span>43448</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43449"></span>43449</td>
+<td class="instruction">JR Z,<a href="43425.html#43457">Update_ScrollPosition_TestScrolling</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43451"></span>43451</td>
+<td class="instruction">LD HL,33242</td>
+<td class="comment-1" rowspan="2">Reset bit 5 of *<a href="33239.html#33242">LevelFlags</a>, to stop the scrolling.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43454"></span>43454</td>
+<td class="instruction">RES 5,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43456"></span>43456</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43457"></span>
+<div class="comments">
+<div class="paragraph">
+If the scrolling has been stopped, it still has to finish the column it's on.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_ScrollPosition_TestScrolling</td>
+<td class="address-2"><span id="43457"></span>43457</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Clear *<a href="32620.html">LandscapeMovedFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43458"></span>43458</td>
+<td class="instruction">LD (32620),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43461"></span>43461</td>
+<td class="instruction">LD HL,33242</td>
+<td class="comment-1" rowspan="3">Jump to <a href="43425.html#43474">Update_ScrollPosition_Move</a> if the landscape is scrolling.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43464"></span>43464</td>
+<td class="instruction">BIT 5,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43466"></span>43466</td>
+<td class="instruction">JR NZ,<a href="43425.html#43474">Update_ScrollPosition_Move</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43468"></span>43468</td>
+<td class="instruction">LD A,(32618)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="32618.html">ScrollPosition</a> shows that the column is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43471"></span>43471</td>
+<td class="instruction">CP 192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43473"></span>43473</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43474"></span>
+<div class="comments">
+<div class="paragraph">
+The four positions are used in turn, two pixels apart.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_ScrollPosition_Move</td>
+<td class="address-2"><span id="43474"></span>43474</td>
+<td class="instruction">LD HL,32619</td>
+<td class="comment-1" rowspan="7">Move *<a href="32618.html">ScrollPosition</a> to the next position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43477"></span>43477</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43478"></span>43478</td>
+<td class="instruction">XOR %00011000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43480"></span>43480</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43481"></span>43481</td>
+<td class="instruction">LD HL,32618</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43484"></span>43484</td>
+<td class="instruction">XOR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43485"></span>43485</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43486"></span>43486</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="2">Set *<a href="32620.html">LandscapeMovedFlag</a>, as the landscape has moved.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43488"></span>43488</td>
+<td class="instruction">LD (32620),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43491"></span>43491</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="43405.html">43405</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#43425">Map</a></td>
+<td class="next">
+Next: <a href="43492.html">43492</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/A9A1.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

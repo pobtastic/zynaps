@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 39515</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 39515. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 39515" />
+<meta property="og:description" content="Zynaps: Routine at 39515. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/39515.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/39515.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 39515",
+"name": "Zynaps: Routine at 39515",
+"description": "Zynaps: Routine at 39515. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/39515.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 39515"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/39515.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39500.html">39500</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39515">Map</a></td>
+<td class="next">
+Next: <a href="39797.html">39797</a>
+</td>
+</tr>
+</table>
+<div class="description">39515: Object: Ship</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Moves the ship, fires its weapons and destroys it if it hits something.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Pointer to the ship</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateShip</td>
+<td class="address-2"><span id="39515"></span>39515</td>
+<td class="instruction">LD A,(32635)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="39515.html#39764">Object_UpdateShip_Exploding</a> if *<a href="32635.html">ShipExplosionTimer</a> shows that it's already been destroyed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39518"></span>39518</td>
+<td class="instruction">CP 255</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39520"></span>39520</td>
+<td class="instruction">JP NZ,<a href="39515.html#39764">Object_UpdateShip_Exploding</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39523"></span>39523</td>
+<td class="instruction">LD IX,(32665)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the current player's data.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39527"></span>39527</td>
+<td class="instruction">LD A,(32611)</td>
+<td class="comment-1" rowspan="6">Take one from *<a href="32998.html">PowerDownTimer</a> on one interrupt in eight, and call <a href="39939.html">Reduce_Power</a> if it's run out.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39530"></span>39530</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39531"></span>39531</td>
+<td class="instruction">JR NC,<a href="39515.html#39540">Object_UpdateShip_Controls</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39533"></span>39533</td>
+<td class="instruction">LD HL,32998</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39536"></span>39536</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39537"></span>39537</td>
+<td class="instruction">CALL Z,<a href="39939.html">Reduce_Power</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39540"></span>
+<div class="comments">
+<div class="paragraph">
+The ship's power has been dealt with, so move it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateShip_Controls</td>
+<td class="address-2"><span id="39540"></span>39540</td>
+<td class="instruction">CALL <a href="42678.html">Read_Controls</a></td>
+<td class="comment-1" rowspan="1">Call <a href="42678.html">Read_Controls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39543"></span>39543</td>
+<td class="instruction">LD A,(33158)</td>
+<td class="comment-1" rowspan="2">Fetch the controls from *<a href="33158.html">DirectionControls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39546"></span>39546</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39547"></span>39547</td>
+<td class="instruction">AND %00000011</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1, for left and right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39549"></span>39549</td>
+<td class="instruction">JR NZ,<a href="39515.html#39566">Object_UpdateShip_NoSlowing</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39515.html#39566">Object_UpdateShip_NoSlowing</a> if either of them is being pressed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39551"></span>
+<div class="comments">
+<div class="paragraph">
+The player isn't pressing left or right, so slow the ship down by pushing it the other way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39551"></span>39551</td>
+<td class="instruction">LD C,2</td>
+<td class="comment-1" rowspan="4">Push to the left if the ship is moving right, or to the right if it's moving left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39553"></span>39553</td>
+<td class="instruction">BIT 7,(IY+15)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39557"></span>39557</td>
+<td class="instruction">JR Z,<a href="39515.html#39560">Object_UpdateShip_TestStopped</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39559"></span>39559</td>
+<td class="instruction">DEC C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39560"></span>
+<div class="comments">
+<div class="paragraph">
+The ship should only be slowed down if it's moving.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateShip_TestStopped</td>
+<td class="address-2"><span id="39560"></span>39560</td>
+<td class="instruction">LD A,(IY+14)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="39515.html#39568">Object_UpdateShip_Vertical</a> unless the ship has stopped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39563"></span>39563</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39564"></span>39564</td>
+<td class="instruction">JR NZ,<a href="39515.html#39568">Object_UpdateShip_Vertical</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39566"></span>
+<div class="comments">
+<div class="paragraph">
+The player is steering, or the ship isn't moving.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateShip_NoSlowing</td>
+<td class="address-2"><span id="39566"></span>39566</td>
+<td class="instruction">LD C,0</td>
+<td class="comment-1" rowspan="1">Don't push the ship.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39568"></span>
+<div class="comments">
+<div class="paragraph">
+The horizontal controls are ready, so look at the vertical ones.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateShip_Vertical</td>
+<td class="address-2"><span id="39568"></span>39568</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Add this to the controls.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39569"></span>39569</td>
+<td class="instruction">OR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39570"></span>39570</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39571"></span>39571</td>
+<td class="instruction">LD H,(IY+6)</td>
+<td class="comment-1" rowspan="2">Fetch the vertical position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39574"></span>39574</td>
+<td class="instruction">LD L,(IY+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39577"></span>39577</td>
+<td class="instruction">AND %00001100</td>
+<td class="comment-1" rowspan="1">Keep only bits 2-3, for up and down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39579"></span>39579</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="2">Jump to <a href="39515.html#39599">Object_UpdateShip_SetVertical</a> with no vertical speed if neither of them is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39581"></span>39581</td>
+<td class="instruction">JR Z,<a href="39515.html#39599">Object_UpdateShip_SetVertical</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39583"></span>
+<div class="comments">
+<div class="paragraph">
+Work out the vertical speed. Also work out the furthest the ship can go in its current row, in case it's about to hit the landscape.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39583"></span>39583</td>
+<td class="instruction">LD A,(IX+11)</td>
+<td class="comment-1" rowspan="2">Fetch the player's speed, less 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39586"></span>39586</td>
+<td class="instruction">SUB 32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39588"></span>39588</td>
+<td class="instruction">LD L,224</td>
+<td class="comment-1" rowspan="3">Jump to <a href="39515.html#39599">Object_UpdateShip_SetVertical</a> with the bottom of the row if down is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39590"></span>39590</td>
+<td class="instruction">BIT 2,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39592"></span>39592</td>
+<td class="instruction">JR NZ,<a href="39515.html#39599">Object_UpdateShip_SetVertical</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39594"></span>39594</td>
+<td class="instruction">LD L,0</td>
+<td class="comment-1" rowspan="3">Use the top of the row, and make the speed go upwards.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39596"></span>39596</td>
+<td class="instruction">DEC D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39597"></span>39597</td>
+<td class="instruction">NEG</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39599"></span>
+<div class="comments">
+<div class="paragraph">
+The ship doesn't build up speed vertically, so this replaces the old value.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateShip_SetVertical</td>
+<td class="address-2"><span id="39599"></span>39599</td>
+<td class="instruction">LD (IY+18),A</td>
+<td class="comment-1" rowspan="2">Store the vertical speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39602"></span>39602</td>
+<td class="instruction">LD (IY+19),D</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39605"></span>
+<div class="comments">
+<div class="paragraph">
+Don't let the horizontal speed go over the limit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39605"></span>39605</td>
+<td class="instruction">LD A,(IX+11)</td>
+<td class="comment-1" rowspan="3">Set the limit to the player's speed plus 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39608"></span>39608</td>
+<td class="instruction">ADD A,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39610"></span>39610</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39611"></span>39611</td>
+<td class="instruction">LD A,(IY+14)</td>
+<td class="comment-1" rowspan="6">Fetch the horizontal speed as a positive number, and which direction it's in.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39614"></span>39614</td>
+<td class="instruction">LD C,1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39616"></span>39616</td>
+<td class="instruction">BIT 7,(IY+15)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39620"></span>39620</td>
+<td class="instruction">JR Z,<a href="39515.html#39625">Object_UpdateShip_TestLimit</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39622"></span>39622</td>
+<td class="instruction">INC C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39623"></span>39623</td>
+<td class="instruction">NEG</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39625"></span>
+<div class="comments">
+<div class="paragraph">
+The ship can always slow down, but it can't go any faster than its limit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateShip_TestLimit</td>
+<td class="address-2"><span id="39625"></span>39625</td>
+<td class="instruction">CP D</td>
+<td class="comment-1" rowspan="3">Forget the direction if the ship isn't at the limit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39626"></span>39626</td>
+<td class="instruction">JR NC,<a href="39515.html#39630">Object_UpdateShip_Move</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39628"></span>39628</td>
+<td class="instruction">LD C,0</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39630"></span>
+<div class="comments">
+<div class="paragraph">
+The controls now only have the directions in which the ship can go.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateShip_Move</td>
+<td class="address-2"><span id="39630"></span>39630</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Remove that direction from the controls.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39631"></span>39631</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39632"></span>39632</td>
+<td class="instruction">AND E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39633"></span>39633</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="4">Move the controls to the bits used by <a href="38185.html">Movement_Accelerate</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39634"></span>39634</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39635"></span>39635</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39636"></span>39636</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39637"></span>39637</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Call <a href="38185.html">Movement_Accelerate</a>, keeping the furthest vertical position on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39638"></span>39638</td>
+<td class="instruction">CALL <a href="38185.html">Movement_Accelerate</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39641"></span>39641</td>
+<td class="instruction">CALL <a href="39443.html">Limit_VerticalPosition</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39443.html">Limit_VerticalPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39644"></span>39644</td>
+<td class="instruction">CALL <a href="39471.html">Limit_HorizontalPosition</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39471.html">Limit_HorizontalPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39647"></span>39647</td>
+<td class="instruction">CALL <a href="39381.html">Test_Landscape_SixBlocks</a></td>
+<td class="comment-1" rowspan="3">Call <a href="39381.html">Test_Landscape_SixBlocks</a>, and restore the furthest vertical position from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39650"></span>39650</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39651"></span>39651</td>
+<td class="instruction">JR NC,<a href="39515.html#39659">Object_UpdateShip_Trail</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39653"></span>39653</td>
+<td class="instruction">LD (IY+5),L</td>
+<td class="comment-1" rowspan="2">Use it if the ship is touching the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39656"></span>39656</td>
+<td class="instruction">LD (IY+6),H</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39659"></span>
+<div class="comments">
+<div class="paragraph">
+The ship has moved as far as it can.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateShip_Trail</td>
+<td class="address-2"><span id="39659"></span>39659</td>
+<td class="instruction">LD A,(IY+14)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="39515.html#39695">Object_UpdateShip_Colour</a> if the ship isn't moving.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39662"></span>39662</td>
+<td class="instruction">OR (IY+18)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39665"></span>39665</td>
+<td class="instruction">JR Z,<a href="39515.html#39695">Object_UpdateShip_Colour</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39667"></span>
+<div class="comments">
+<div class="paragraph">
+Add the new position to the trail, which the corner markers follow.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39667"></span>39667</td>
+<td class="instruction">LD HL,32959</td>
+<td class="comment-1" rowspan="4">Move *<a href="32959.html">ShipTrail_Position</a> to the next entry (going back to the start after 8 entries).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39670"></span>39670</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39671"></span>39671</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39672"></span>39672</td>
+<td class="instruction">RES 3,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39674"></span>39674</td>
+<td class="instruction">LD HL,32960</td>
+<td class="comment-1" rowspan="7">Point <span class="register">DE</span> at the entry in <a href="32960.html">ShipTrail</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39677"></span>39677</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39678"></span>39678</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39679"></span>39679</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39680"></span>39680</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39682"></span>39682</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39683"></span>39683</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39684"></span>39684</td>
+<td class="instruction">LD HL,62319</td>
+<td class="comment-1" rowspan="5">Copy the ship's position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39687"></span>39687</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39689"></span>39689</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39691"></span>39691</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39693"></span>39693</td>
+<td class="instruction">LDI</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39695"></span>
+<div class="comments">
+<div class="paragraph">
+Holding fire makes the ship flash, to show that it will use the next power-up it touches rather than moving on the selection.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateShip_Colour</td>
+<td class="address-2"><span id="39695"></span>39695</td>
+<td class="instruction">LD A,(33156)</td>
+<td class="comment-1" rowspan="4">Use INK:BLACK, PAPER:YELLOW (BRIGHT) and jump to <a href="39515.html#39712">Object_UpdateShip_SetColour</a> if *<a href="33156.html">FireTimer</a> is less than 8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39698"></span>39698</td>
+<td class="instruction">CP 8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39700"></span>39700</td>
+<td class="instruction">LD A,112</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39702"></span>39702</td>
+<td class="instruction">JR C,<a href="39515.html#39712">Object_UpdateShip_SetColour</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39704"></span>39704</td>
+<td class="instruction">LD A,(32633)</td>
+<td class="comment-1" rowspan="5">Otherwise, use the changing colour from *<a href="32633.html">EmblemColour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39707"></span>39707</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39708"></span>39708</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39709"></span>39709</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39710"></span>39710</td>
+<td class="instruction">ADD A,64</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39712"></span>
+<div class="comments">
+<div class="paragraph">
+The colour has been chosen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateShip_SetColour</td>
+<td class="address-2"><span id="39712"></span>39712</td>
+<td class="instruction">LD (IY+37),A</td>
+<td class="comment-1" rowspan="1">Store the ship's colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39715"></span>39715</td>
+<td class="instruction">LD IX,(32665)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="39515.html#39732">Object_UpdateShip_Laser</a> if the player doesn't have a special weapon.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39719"></span>39719</td>
+<td class="instruction">LD A,(IX+8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39722"></span>39722</td>
+<td class="instruction">SUB 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39724"></span>39724</td>
+<td class="instruction">JR C,<a href="39515.html#39732">Object_UpdateShip_Laser</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39726"></span>39726</td>
+<td class="instruction">LD HL,33002</td>
+<td class="comment-1" rowspan="2">Call <a href="37346.html">Run_RoutineFromTable</a> to run its routine from <a href="33002.html">JumpTable_FireSpecialWeapon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39729"></span>39729</td>
+<td class="instruction">CALL <a href="37346.html">Run_RoutineFromTable</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39732"></span>
+<div class="comments">
+<div class="paragraph">
+The laser fires when fire is pressed, and again when it's released.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateShip_Laser</td>
+<td class="address-2"><span id="39732"></span>39732</td>
+<td class="instruction">LD A,(33157)</td>
+<td class="comment-1" rowspan="3">Call <a href="39965.html">Fire_Laser</a> if *<a href="33157.html">FireChangedFlag</a> is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39735"></span>39735</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39736"></span>39736</td>
+<td class="instruction">CALL Z,<a href="39965.html">Fire_Laser</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39739"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#invulnerable">Invulnerable</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateShip_TestHit</td>
+<td class="address-1"><span id="39739"></span>39739</td>
+<td class="instruction">CALL <a href="39381.html">Test_Landscape_SixBlocks</a></td>
+<td class="comment-1" rowspan="2">Call <a href="39381.html">Test_Landscape_SixBlocks</a>, and jump to <a href="39515.html#39756">Object_UpdateShip_TestSafe</a> if the ship has hit the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39742"></span>39742</td>
+<td class="instruction">JR C,<a href="39515.html#39756">Object_UpdateShip_TestSafe</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39744"></span>39744</td>
+<td class="instruction">LD A,(32957)</td>
+<td class="comment-1" rowspan="6">Return unless the ship is touching an enemy, or one of their shots. Explosions and power-ups don't count.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39747"></span>39747</td>
+<td class="instruction">LD HL,32958</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39750"></span>39750</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39751"></span>39751</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39752"></span>39752</td>
+<td class="instruction">AND (IY+13)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39755"></span>39755</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39756"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing in the game changes this byte, so the ship is always destroyed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateShip_TestSafe</td>
+<td class="address-2"><span id="39756"></span>39756</td>
+<td class="instruction">LD A,(65495)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="65495.html">SafeShipFlag</a> isn't zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39759"></span>39759</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39760"></span>39760</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39761"></span>39761</td>
+<td class="instruction">JP <a href="39515.html#39775">Object_UpdateShip_Destroy</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39515.html#39775">Object_UpdateShip_Destroy</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39764"></span>
+<div class="comments">
+<div class="paragraph">
+The ship has already been destroyed, so wait for the explosion to finish.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateShip_Exploding</td>
+<td class="address-2"><span id="39764"></span>39764</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="3">Take one from *<a href="32635.html">ShipExplosionTimer</a>, and return unless it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39765"></span>39765</td>
+<td class="instruction">LD (32635),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39768"></span>39768</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39769"></span>39769</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="32636.html">StopRequest</a>, as the ship was destroyed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39771"></span>39771</td>
+<td class="instruction">LD (32636),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39774"></span>39774</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39775"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#immunity">Immunity</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateShip_Destroy</td>
+<td class="address-2"><span id="39775"></span>39775</td>
+<td class="instruction">LD A,22</td>
+<td class="comment-1" rowspan="2">Write 22 to *<a href="32635.html">ShipExplosionTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39777"></span>39777</td>
+<td class="instruction">LD (32635),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39780"></span>39780</td>
+<td class="instruction">LD B,16</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the flags of <a href="62316.html">Object_Ship</a>, and set a counter for 16 objects.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39782"></span>39782</td>
+<td class="instruction">LD HL,62324</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39785"></span>39785</td>
+<td class="instruction">LD DE,44</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateShip_RemoveLoop</td>
+<td class="address-2"><span id="39788"></span>39788</td>
+<td class="instruction">RES 7,(HL)</td>
+<td class="comment-1" rowspan="3">Make the object inactive, and loop back to <a href="39515.html#39788">Object_UpdateShip_RemoveLoop</a> until they're all gone.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39790"></span>39790</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39791"></span>39791</td>
+<td class="instruction">DJNZ <a href="39515.html#39788">Object_UpdateShip_RemoveLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39793"></span>39793</td>
+<td class="instruction">CALL <a href="39851.html">Create_BigExplosion</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39851.html">Create_BigExplosion</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39796"></span>39796</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39500.html">39500</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39515">Map</a></td>
+<td class="next">
+Next: <a href="39797.html">39797</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/9A5B.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

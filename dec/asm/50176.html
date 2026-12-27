@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Data at 50176</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Data at 50176. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Data at 50176" />
+<meta property="og:description" content="Zynaps: Data at 50176. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/50176.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/50176.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Data at 50176",
+"name": "Zynaps: Data at 50176",
+"description": "Zynaps: Data at 50176. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/50176.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 50176"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/50176.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48128.html">48128</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#50176">Map</a></td>
+<td class="next">
+Next: <a href="50912.html">50912</a>
+</td>
+</tr>
+</table>
+<div class="description">50176: Graphics: Enemies</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The tiles for each enemy, which <a href="46847.html">Initialise_Data</a> moves to <a href="25600.html">EnemyTileBuffer</a>. They go down each column in turn. There's one for each entry in <a href="27237.html">Data_EnemyTypes</a>, shown here in its own colour.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Enemies</td>
+<td class="address-1"><span id="50176"></span>50176</td>
+<td class="instruction">DEFB 0,15,3,249,27,71,79,71</td>
+<td class="comment-1" rowspan="4"><img alt="enemy-0" src="../../images/udgs/enemy-0.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50184"></span>50184</td>
+<td class="instruction">DEFB 35,32,25,67,7,159,204,96</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50192"></span>50192</td>
+<td class="instruction">DEFB 6,147,227,231,246,238,220,188</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50200"></span>50200</td>
+<td class="instruction">DEFB 120,240,226,199,142,5,35,23</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50208"></span>50208</td>
+<td class="instruction">DEFB 1,3,3,7,0,7,0,7</td>
+<td class="comment-1" rowspan="4"><img alt="enemy-1" src="../../images/udgs/enemy-1.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50216"></span>50216</td>
+<td class="instruction">DEFB 7,7,2,13,29,61,61,61</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50224"></span>50224</td>
+<td class="instruction">DEFB 0,128,128,64,0,64,0,64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50232"></span>50232</td>
+<td class="instruction">DEFB 64,64,128,96,112,120,120,120</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50240"></span>50240</td>
+<td class="instruction">DEFB 15,62,79,67,131,3,255,31</td>
+<td class="comment-1" rowspan="4"><img alt="enemy-2" src="../../images/udgs/enemy-2.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50248"></span>50248</td>
+<td class="instruction">DEFB 224,126,24,3,1,0,31,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50256"></span>50256</td>
+<td class="instruction">DEFB 224,56,156,206,238,231,231,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50264"></span>50264</td>
+<td class="instruction">DEFB 14,92,24,192,204,62,231,254</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50272"></span>50272</td>
+<td class="instruction">DEFB 3,31,0,0,0,3,55,243</td>
+<td class="comment-1" rowspan="4"><img alt="enemy-3" src="../../images/udgs/enemy-3.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50280"></span>50280</td>
+<td class="instruction">DEFB 225,54,3,0,0,0,31,3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50288"></span>50288</td>
+<td class="instruction">DEFB 231,222,62,32,94,63,189,57</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50296"></span>50296</td>
+<td class="instruction">DEFB 24,56,177,94,32,62,222,231</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50304"></span>50304</td>
+<td class="instruction">DEFB 1,187,7,15,31,60,120,255</td>
+<td class="comment-1" rowspan="4"><img alt="enemy-4" src="../../images/udgs/enemy-4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50312"></span>50312</td>
+<td class="instruction">DEFB 136,68,35,16,8,4,186,1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50320"></span>50320</td>
+<td class="instruction">DEFB 192,192,224,224,51,43,27,219</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50328"></span>50328</td>
+<td class="instruction">DEFB 19,40,35,208,16,32,64,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50336"></span>50336</td>
+<td class="instruction">DEFB 23,0,1,3,7,18,45,255</td>
+<td class="comment-1" rowspan="4"><img alt="enemy-5" src="../../images/udgs/enemy-5.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50344"></span>50344</td>
+<td class="instruction">DEFB 192,45,16,5,2,1,0,23</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50352"></span>50352</td>
+<td class="instruction">DEFB 126,170,254,224,158,123,189,253</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50360"></span>50360</td>
+<td class="instruction">DEFB 37,129,115,30,128,82,168,126</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50368"></span>50368</td>
+<td class="instruction">DEFB 0,1,0,1,1,4,61,253</td>
+<td class="comment-1" rowspan="4"><img alt="enemy-6" src="../../images/udgs/enemy-6.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50376"></span>50376</td>
+<td class="instruction">DEFB 225,57,4,1,1,0,1,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50384"></span>50384</td>
+<td class="instruction">DEFB 224,16,224,246,23,231,247,119</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50392"></span>50392</td>
+<td class="instruction">DEFB 23,182,224,17,246,224,16,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50400"></span>50400</td>
+<td class="instruction">DEFB 0,0,60,127,15,246,199,199</td>
+<td class="comment-1" rowspan="4"><img alt="enemy-7" src="../../images/udgs/enemy-7.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50408"></span>50408</td>
+<td class="instruction">DEFB 199,198,198,12,123,30,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50416"></span>50416</td>
+<td class="instruction">DEFB 56,116,114,50,128,190,123,121</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50424"></span>50424</td>
+<td class="instruction">DEFB 121,121,178,128,50,242,196,120</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50432"></span>50432</td>
+<td class="instruction">DEFB 0,1,7,27,49,97,3,255</td>
+<td class="comment-1" rowspan="4"><img alt="enemy-8" src="../../images/udgs/enemy-8.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50440"></span>50440</td>
+<td class="instruction">DEFB 247,120,2,12,29,27,11,1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50448"></span>50448</td>
+<td class="instruction">DEFB 120,254,254,183,219,219,91,146</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50456"></span>50456</td>
+<td class="instruction">DEFB 6,28,160,14,237,209,150,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50464"></span>50464</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,21,117</td>
+<td class="comment-1" rowspan="4"><img alt="enemy-9" src="../../images/udgs/enemy-9.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50472"></span>50472</td>
+<td class="instruction">DEFB 245,96,21,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50480"></span>50480</td>
+<td class="instruction">DEFB 0,0,0,14,14,30,223,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50488"></span>50488</td>
+<td class="instruction">DEFB 223,32,213,30,14,14,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50496"></span>50496</td>
+<td class="instruction">DEFB 0,33,57,29,30,223,111,31</td>
+<td class="comment-1" rowspan="4"><img alt="enemy-10" src="../../images/udgs/enemy-10.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50504"></span>50504</td>
+<td class="instruction">DEFB 91,63,62,119,71,23,6,4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50512"></span>50512</td>
+<td class="instruction">DEFB 128,128,164,220,56,248,100,176</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50520"></span>50520</td>
+<td class="instruction">DEFB 220,62,240,136,112,112,152,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50528"></span>50528</td>
+<td class="instruction">DEFB 3,12,16,97,127,223,242,214</td>
+<td class="comment-1" rowspan="4"><img alt="enemy-11" src="../../images/udgs/enemy-11.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50536"></span>50536</td>
+<td class="instruction">DEFB 240,192,64,76,98,34,62,13</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50544"></span>50544</td>
+<td class="instruction">DEFB 192,248,252,252,254,118,54,33</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50552"></span>50552</td>
+<td class="instruction">DEFB 33,32,194,2,20,4,112,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50560"></span>50560</td>
+<td class="instruction">DEFB 15,29,16,14,90,221,209,141</td>
+<td class="comment-1" rowspan="4"><img alt="enemy-12" src="../../images/udgs/enemy-12.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50568"></span>50568</td>
+<td class="instruction">DEFB 94,31,218,206,192,104,29,14</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50576"></span>50576</td>
+<td class="instruction">DEFB 112,120,104,0,238,239,245,214</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50584"></span>50584</td>
+<td class="instruction">DEFB 224,6,110,234,204,0,48,224</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50592"></span>50592</td>
+<td class="instruction">DEFB 0,6,31,59,24,100,112,44</td>
+<td class="comment-1" rowspan="4"><img alt="enemy-13" src="../../images/udgs/enemy-13.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50600"></span>50600</td>
+<td class="instruction">DEFB 14,5,3,23,96,79,207,111</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50608"></span>50608</td>
+<td class="instruction">DEFB 0,208,248,108,152,38,14,52</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50616"></span>50616</td>
+<td class="instruction">DEFB 112,160,64,104,6,211,210,214</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50624"></span>50624</td>
+<td class="instruction">DEFB 1,3,0,3,48,107,3,107</td>
+<td class="comment-1" rowspan="4"><img alt="enemy-14" src="../../images/udgs/enemy-14.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50632"></span>50632</td>
+<td class="instruction">DEFB 3,107,107,104,3,87,215,215</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50640"></span>50640</td>
+<td class="instruction">DEFB 128,64,0,64,12,90,64,90</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50648"></span>50648</td>
+<td class="instruction">DEFB 64,90,90,26,64,170,173,173</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50656"></span>50656</td>
+<td class="instruction">DEFB 0,4,0,1,11,1,12,4</td>
+<td class="comment-1" rowspan="4"><img alt="enemy-15" src="../../images/udgs/enemy-15.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50664"></span>50664</td>
+<td class="instruction">DEFB 0,2,0,5,13,27,0,119</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50672"></span>50672</td>
+<td class="instruction">DEFB 128,48,160,192,232,192,144,56</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50680"></span>50680</td>
+<td class="instruction">DEFB 144,32,128,144,200,204,0,231</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50688"></span>
+<div class="comments">
+<div class="paragraph">
+There isn't an enemy here, only a pattern of crosses which is never used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50688"></span>50688</td>
+<td class="instruction">DEFB 0,66,36,24,24,36,66,0</td>
+<td class="comment-1" rowspan="4"><img alt="enemy-unused" src="../../images/udgs/enemy-unused.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50696"></span>50696</td>
+<td class="instruction">DEFB 0,66,36,24,24,36,66,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50704"></span>50704</td>
+<td class="instruction">DEFB 0,66,36,24,24,36,66,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50712"></span>50712</td>
+<td class="instruction">DEFB 0,66,36,24,24,36,66,0</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="50720"></span>
+<div class="comments">
+<div class="paragraph">
+The wide enemies.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50720"></span>50720</td>
+<td class="instruction">DEFB 0,60,127,158,158,157,61,254</td>
+<td class="comment-1" rowspan="6"><img alt="enemy-16" src="../../images/udgs/enemy-16.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50728"></span>50728</td>
+<td class="instruction">DEFB 112,0,0,0,9,59,9,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50736"></span>50736</td>
+<td class="instruction">DEFB 0,0,127,255,128,127,190,222</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50744"></span>50744</td>
+<td class="instruction">DEFB 110,50,23,24,3,127,124,3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50752"></span>50752</td>
+<td class="instruction">DEFB 26,48,109,29,253,29,229,24</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50760"></span>50760</td>
+<td class="instruction">DEFB 13,32,24,10,192,240,48,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50768"></span>50768</td>
+<td class="instruction">DEFB 0,0,0,0,30,49,99,67</td>
+<td class="comment-1" rowspan="6"><img alt="enemy-17" src="../../images/udgs/enemy-17.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50776"></span>50776</td>
+<td class="instruction">DEFB 135,142,127,60,0,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50784"></span>50784</td>
+<td class="instruction">DEFB 3,31,0,0,0,3,55,243</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50792"></span>50792</td>
+<td class="instruction">DEFB 225,54,3,0,0,0,31,3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50800"></span>50800</td>
+<td class="instruction">DEFB 240,124,251,252,72,182,219,219</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50808"></span>50808</td>
+<td class="instruction">DEFB 155,64,182,72,252,251,124,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50816"></span>50816</td>
+<td class="instruction">DEFB 0,0,3,14,63,96,31,254</td>
+<td class="comment-1" rowspan="6"><img alt="enemy-18" src="../../images/udgs/enemy-18.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50824"></span>50824</td>
+<td class="instruction">DEFB 255,31,96,62,14,3,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50832"></span>50832</td>
+<td class="instruction">DEFB 0,0,129,192,37,91,42,42</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50840"></span>50840</td>
+<td class="instruction">DEFB 32,104,91,37,192,129,0,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50848"></span>50848</td>
+<td class="instruction">DEFB 60,254,246,224,30,127,255,253</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50856"></span>50856</td>
+<td class="instruction">DEFB 253,225,115,30,224,242,230,60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50864"></span>50864</td>
+<td class="instruction">DEFB 0,1,0,1,1,4,61,253</td>
+<td class="comment-1" rowspan="6"><img alt="enemy-19" src="../../images/udgs/enemy-19.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50872"></span>50872</td>
+<td class="instruction">DEFB 225,57,4,1,1,0,1,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50880"></span>50880</td>
+<td class="instruction">DEFB 3,31,1,0,0,3,55,243</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50888"></span>50888</td>
+<td class="instruction">DEFB 225,54,3,0,0,1,31,3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50896"></span>50896</td>
+<td class="instruction">DEFB 60,254,246,224,30,127,255,253</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="50904"></span>50904</td>
+<td class="instruction">DEFB 253,225,115,30,224,242,230,60</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48128.html">48128</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#50176">Map</a></td>
+<td class="next">
+Next: <a href="50912.html">50912</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/C400.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

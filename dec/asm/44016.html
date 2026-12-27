@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 44016</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 44016. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 44016" />
+<meta property="og:description" content="Zynaps: Routine at 44016. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/44016.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/44016.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 44016",
+"name": "Zynaps: Routine at 44016",
+"description": "Zynaps: Routine at 44016. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/44016.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 44016"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/44016.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="43989.html">43989</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44016">Map</a></td>
+<td class="next">
+Next: <a href="44039.html">44039</a>
+</td>
+</tr>
+</table>
+<div class="description">44016: Stop Sound</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="43989.html">Test_PauseAndStop</a> and <a href="45463.html">Pause_Game</a>.
+</div>
+<div class="paragraph">
+Stops the current sound effect, and waits for <a href="45836.html">Play_Sound</a> to notice.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Stop_Sound</td>
+<td class="address-2"><span id="44016"></span>44016</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Call <a href="45808.html">Request_Sound</a> with no sound.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44017"></span>44017</td>
+<td class="instruction">CALL <a href="45808.html">Request_Sound</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44020"></span>
+<div class="comments">
+<div class="paragraph">
+This is called from an interrupt, so another one has to be allowed to happen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44020"></span>44020</td>
+<td class="instruction">LD DE,(65022)</td>
+<td class="comment-1" rowspan="3">Keep the current interrupt routine, and use <a href="43492.html">Interrupt_Waiting</a> for now.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44024"></span>44024</td>
+<td class="instruction">LD HL,43492</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44027"></span>44027</td>
+<td class="instruction">LD (65022),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44030"></span>44030</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="4">Wait for two frames.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44031"></span>44031</td>
+<td class="instruction">HALT</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44032"></span>44032</td>
+<td class="instruction">HALT</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44033"></span>44033</td>
+<td class="instruction">DI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44034"></span>44034</td>
+<td class="instruction">LD (65022),DE</td>
+<td class="comment-1" rowspan="1">Put the interrupt routine back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44038"></span>44038</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="43989.html">43989</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44016">Map</a></td>
+<td class="next">
+Next: <a href="44039.html">44039</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/ABF0.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

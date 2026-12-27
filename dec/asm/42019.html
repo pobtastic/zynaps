@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 42019</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 42019. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 42019" />
+<meta property="og:description" content="Zynaps: Routine at 42019. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/42019.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/42019.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 42019",
+"name": "Zynaps: Routine at 42019",
+"description": "Zynaps: Routine at 42019. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/42019.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 42019"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/42019.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41985.html">41985</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42019">Map</a></td>
+<td class="next">
+Next: <a href="42044.html">42044</a>
+</td>
+</tr>
+</table>
+<div class="description">42019: Print Message</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="41985.html">Print_Text</a>, <a href="42449.html">Define_Keys</a>, <a href="42531.html">Print_KeyName</a>, <a href="42893.html">Choose_TwoPlayers</a>, <a href="42999.html">Enter_HighScore</a>, <a href="44873.html">Prepare_Landscape</a>, <a href="45205.html">Show_TitleScreen</a> and <a href="45257.html">Show_HighScores</a>.
+</div>
+<div class="paragraph">
+Prints one of the messages from <a href="33377.html#33518">Messaging_Logo</a>.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Message number</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Message</td>
+<td class="address-2"><span id="42019"></span>42019</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="4">Stash <span class="register">AF</span>, <span class="register">HL</span>, <span class="register">DE</span> and <span class="register">BC</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42020"></span>42020</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42021"></span>42021</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42022"></span>42022</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42023"></span>
+<div class="comments">
+<div class="paragraph">
+The messages are different lengths, so find the right one by counting the terminators before it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42023"></span>42023</td>
+<td class="instruction">LD HL,33517</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the terminator before the first message.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42026"></span>42026</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="2">Set a counter for the number of terminators to find.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42027"></span>42027</td>
+<td class="instruction">INC E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42028"></span>42028</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="2">Search for 255, with a length which is too long to run out.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42030"></span>42030</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Message_Loop</td>
+<td class="address-2"><span id="42031"></span>42031</td>
+<td class="instruction">CPIR</td>
+<td class="comment-1" rowspan="1">Move past the next terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42033"></span>42033</td>
+<td class="instruction">DEC E</td>
+<td class="comment-1" rowspan="2">Decrease the counter and loop back to <a href="42019.html#42031">Print_Message_Loop</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42034"></span>42034</td>
+<td class="instruction">JR NZ,<a href="42019.html#42031">Print_Message_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42036"></span>42036</td>
+<td class="instruction">CALL <a href="41985.html">Print_Text</a></td>
+<td class="comment-1" rowspan="1">Call <a href="41985.html">Print_Text</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42039"></span>42039</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="4">Restore <span class="register">BC</span>, <span class="register">DE</span>, <span class="register">HL</span> and <span class="register">AF</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42040"></span>42040</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42041"></span>42041</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42042"></span>42042</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42043"></span>42043</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41985.html">41985</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42019">Map</a></td>
+<td class="next">
+Next: <a href="42044.html">42044</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/A423.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at A4AE</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at A4AE. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at A4AE" />
+<meta property="og:description" content="Zynaps: Routine at A4AE. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/A4AE.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/A4AE.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at A4AE",
+"name": "Zynaps: Routine at A4AE",
+"description": "Zynaps: Routine at A4AE. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/A4AE.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at A4AE"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/A4AE.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A489.html">A489</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a4ae">Map</a></td>
+<td class="next">
+Next: <a href="A4DA.html">A4DA</a>
+</td>
+</tr>
+</table>
+<div class="description">A4AE: Print Player Score</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="AC7A.html">Task_UpdateScore</a> and <a href="B023.html">Start_Life</a>.
+</div>
+<div class="paragraph">
+Prints a player's score at the top of the screen, brighter if it's their turn.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Player number</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_PlayerScore</td>
+<td class="address-2"><span id="a4ae"></span>A4AE</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="2">Stash the player number on the stack, and keep a copy in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4af"></span>A4AF</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4b0"></span>A4B0</td>
+<td class="instruction">LD HL,$7F9C</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at <a href="7F9C.html">Player1_Data</a> and <span class="register">DE</span> at 5802 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4b3"></span>A4B3</td>
+<td class="instruction">LD DE,$5802</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4b6"></span>A4B6</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A4AE.html#a4bf">Print_PlayerScore_SetColour</a> if this is player 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4b7"></span>A4B7</td>
+<td class="instruction">JR Z,<a href="A4AE.html#a4bf">Print_PlayerScore_SetColour</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4b9"></span>A4B9</td>
+<td class="instruction">LD HL,$7FCC</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at <a href="7FCC.html">Player2_Data</a> and <span class="register">DE</span> at 5816 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4bc"></span>A4BC</td>
+<td class="instruction">LD DE,$5816</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a4bf"></span>
+<div class="comments">
+<div class="paragraph">
+The score is brighter for the player whose turn it is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_PlayerScore_SetColour</td>
+<td class="address-2"><span id="a4bf"></span>A4BF</td>
+<td class="instruction">LD A,($7F98)</td>
+<td class="comment-1" rowspan="2">Compare the player number with *<a href="7F98.html">CurrentPlayer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4c2"></span>A4C2</td>
+<td class="instruction">CP C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4c3"></span>A4C3</td>
+<td class="instruction">LD A,$47</td>
+<td class="comment-1" rowspan="2">Use INK:WHITE, PAPER:BLACK (BRIGHT) and jump to <a href="A4AE.html#a4c9">Print_PlayerScore_Print</a> if it's this player's turn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4c5"></span>A4C5</td>
+<td class="instruction">JR Z,<a href="A4AE.html#a4c9">Print_PlayerScore_Print</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4c7"></span>A4C7</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="1">Use INK:CYAN, PAPER:BLACK for the other player.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a4c9"></span>
+<div class="comments">
+<div class="paragraph">
+The colour for the digits is passed in the shadow register.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_PlayerScore_Print</td>
+<td class="address-2"><span id="a4c9"></span>A4C9</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="1">Switch to the shadow <span class="register">AF</span> register, which passes on the colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4ca"></span>A4CA</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Write INK:BLUE, PAPER:BLACK to *<a href="80AC.html">PrintColour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4cc"></span>A4CC</td>
+<td class="instruction">LD ($80AC),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4cf"></span>A4CF</td>
+<td class="instruction">LD C,$20</td>
+<td class="comment-1" rowspan="1">Use spaces in place of leading zeros.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4d1"></span>A4D1</td>
+<td class="instruction">LD ($80AA),DE</td>
+<td class="comment-1" rowspan="1">Write the print position to *<a href="80AA.html">PrintPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4d5"></span>A4D5</td>
+<td class="instruction">CALL <a href="A43C.html#a43e">Print_Score_WithPadding</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A43C.html#a43e">Print_Score_WithPadding</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4d8"></span>A4D8</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the player number from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4d9"></span>A4D9</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A489.html">A489</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a4ae">Map</a></td>
+<td class="next">
+Next: <a href="A4DA.html">A4DA</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/42158.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

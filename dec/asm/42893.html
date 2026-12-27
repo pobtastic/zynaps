@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 42893</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 42893. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 42893" />
+<meta property="og:description" content="Zynaps: Routine at 42893. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/42893.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/42893.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 42893",
+"name": "Zynaps: Routine at 42893",
+"description": "Zynaps: Routine at 42893. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/42893.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 42893"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/42893.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42888.html">42888</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42893">Map</a></td>
+<td class="next">
+Next: <a href="42999.html">42999</a>
+</td>
+</tr>
+</table>
+<div class="description">42893: Choose Two Players</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="42863.html">Handle_TitleScreenKeys</a>.
+</div>
+<div class="paragraph">
+Sets up a two player game, from the title screen. The choice is shown with some moving colours.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Choose_TwoPlayers</td>
+<td class="address-2"><span id="42893"></span>42893</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="2">Stash <span class="register">AF</span> on the stack, and use two players.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42894"></span>42894</td>
+<td class="instruction">LD A,2</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42896"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="42888.html">Choose_OnePlayer</a>.
+</div>
+<div class="paragraph">
+The rest is the same for one or two players.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_NumberOfPlayers</td>
+<td class="address-2"><span id="42896"></span>42896</td>
+<td class="instruction">LD (32667),A</td>
+<td class="comment-1" rowspan="1">Write the number of players to *<a href="32667.html">NumberOfPlayers</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42899"></span>42899</td>
+<td class="instruction">CALL <a href="34187.html">Clear_Screen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34187.html">Clear_Screen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42902"></span>42902</td>
+<td class="instruction">CALL <a href="42407.html">Clear_TextColours</a></td>
+<td class="comment-1" rowspan="1">Call <a href="42407.html">Clear_TextColours</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42905"></span>42905</td>
+<td class="instruction">LD HL,33447</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the pattern at <a href="33377.html#33447">Data_TextColours_Title</a>, and *<a href="32942.html">TextColours_Pointer</a> at <a href="64512.html">64544</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42908"></span>42908</td>
+<td class="instruction">LD DE,64544</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42911"></span>42911</td>
+<td class="instruction">LD (32942),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42915"></span>42915</td>
+<td class="instruction">LD B,48</td>
+<td class="comment-1" rowspan="2">Call <a href="42416.html#42419">Make_TextColours_FromPattern</a> for the first 48 lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42917"></span>42917</td>
+<td class="instruction">CALL <a href="42416.html#42419">Make_TextColours_FromPattern</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42920"></span>42920</td>
+<td class="instruction">LD HL,33495</td>
+<td class="comment-1" rowspan="4">Call <a href="42416.html#42419">Make_TextColours_FromPattern</a> with the pattern at <a href="33377.html#33495">Data_TextColours_Selected</a>, for the next 64 lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42923"></span>42923</td>
+<td class="instruction">LD DE,64592</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42926"></span>42926</td>
+<td class="instruction">LD B,64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42928"></span>42928</td>
+<td class="instruction">CALL <a href="42416.html#42419">Make_TextColours_FromPattern</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42931"></span>42931</td>
+<td class="instruction">LD A,112</td>
+<td class="comment-1" rowspan="2">Write 112 to *<a href="32944.html">TextColours_Height</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42933"></span>42933</td>
+<td class="instruction">LD (32944),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42936"></span>42936</td>
+<td class="instruction">CALL <a href="42381.html">Start_ColouringText</a></td>
+<td class="comment-1" rowspan="1">Call <a href="42381.html">Start_ColouringText</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42939"></span>42939</td>
+<td class="instruction">LD HL,33504</td>
+<td class="comment-1" rowspan="2">Point *<a href="32945.html">ColourPattern_Pointer</a> at <a href="33377.html#33504">Data_TextColours_Moving</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42942"></span>42942</td>
+<td class="instruction">LD (32945),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42945"></span>42945</td>
+<td class="instruction">LD DE,64616</td>
+<td class="comment-1" rowspan="4">Point <span class="register">DE</span> at the lines for "1 PLAYER", and jump to <a href="42893.html#42957">Set_NumberOfPlayers_Print</a> if there's one player.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42948"></span>42948</td>
+<td class="instruction">LD A,(32667)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42951"></span>42951</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42952"></span>42952</td>
+<td class="instruction">JR Z,<a href="42893.html#42957">Set_NumberOfPlayers_Print</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42954"></span>42954</td>
+<td class="instruction">LD DE,64648</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the lines for "2 PLAYERS" instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42957"></span>
+<div class="comments">
+<div class="paragraph">
+The colours will move behind the choice which the player made.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_NumberOfPlayers_Print</td>
+<td class="address-2"><span id="42957"></span>42957</td>
+<td class="instruction">LD A,19</td>
+<td class="comment-1" rowspan="2">Call <a href="42019.html">Print_Message</a> with message 19 ("SELECTIONS").</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42959"></span>42959</td>
+<td class="instruction">CALL <a href="42019.html">Print_Message</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42962"></span>42962</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">Set a counter to repeat the movement 8 times.</td>
+</tr>
+<tr>
+<td class="asm-label">Set_NumberOfPlayers_RepeatLoop</td>
+<td class="address-2"><span id="42964"></span>42964</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Stash the counter and the colours pointer on the stack, and set a counter for 16 lines of movement.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42965"></span>42965</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42966"></span>42966</td>
+<td class="instruction">LD B,16</td>
+</tr>
+<tr>
+<td class="asm-label">Set_NumberOfPlayers_MoveLoop</td>
+<td class="address-2"><span id="42968"></span>42968</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="2">Wait for two frames.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42969"></span>42969</td>
+<td class="instruction">HALT</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42970"></span>42970</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the counter and the colours pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42971"></span>42971</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42972"></span>42972</td>
+<td class="instruction">LD B,16</td>
+<td class="comment-1" rowspan="2">Call <a href="42416.html">Make_TextColours</a> for 16 lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42974"></span>42974</td>
+<td class="instruction">CALL <a href="42416.html">Make_TextColours</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42977"></span>42977</td>
+<td class="instruction">LD B,16</td>
+<td class="comment-1" rowspan="2">Call <a href="42416.html">Make_TextColours</a> for another 16 lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42979"></span>42979</td>
+<td class="instruction">CALL <a href="42416.html">Make_TextColours</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42982"></span>42982</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="4">Restore them from the stack, move up a line and loop back to <a href="42893.html#42968">Set_NumberOfPlayers_MoveLoop</a> until the movement is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42983"></span>42983</td>
+<td class="instruction">DEC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42984"></span>42984</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42985"></span>42985</td>
+<td class="instruction">DJNZ <a href="42893.html#42968">Set_NumberOfPlayers_MoveLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42987"></span>42987</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="3">Restore the colours pointer and the counter from the stack, and loop back to <a href="42893.html#42964">Set_NumberOfPlayers_RepeatLoop</a> until it's been repeated enough times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42988"></span>42988</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42989"></span>42989</td>
+<td class="instruction">DJNZ <a href="42893.html#42964">Set_NumberOfPlayers_RepeatLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42991"></span>42991</td>
+<td class="instruction">CALL <a href="42389.html">Finish_ColouringText</a></td>
+<td class="comment-1" rowspan="1">Call <a href="42389.html">Finish_ColouringText</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42994"></span>42994</td>
+<td class="instruction">CALL <a href="34187.html">Clear_Screen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34187.html">Clear_Screen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42997"></span>42997</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore <span class="register">AF</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42998"></span>42998</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42888.html">42888</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42893">Map</a></td>
+<td class="next">
+Next: <a href="42999.html">42999</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/A78D.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

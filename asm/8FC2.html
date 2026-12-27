@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 8FC2</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 8FC2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 8FC2" />
+<meta property="og:description" content="Zynaps: Routine at 8FC2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/8FC2.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/8FC2.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 8FC2",
+"name": "Zynaps: Routine at 8FC2",
+"description": "Zynaps: Routine at 8FC2. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/8FC2.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 8FC2"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/8FC2.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8F9B.html">8F9B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8fc2">Map</a></td>
+<td class="next">
+Next: <a href="90B5.html">90B5</a>
+</td>
+</tr>
+</table>
+<div class="description">8FC2: Place Sprite</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="8F9B.html">Place_Sprites</a>.
+</div>
+<div class="paragraph">
+Adds an object to every row that it touches in <a href="F12C.html">PlayingAreaRows</a>, after cutting off anything beyond the edges of the screen.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Pointer to the object</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprite</td>
+<td class="address-2"><span id="8fc2"></span>8FC2</td>
+<td class="instruction">PUSH IY</td>
+<td class="comment-1" rowspan="1">Stash the object pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fc4"></span>8FC4</td>
+<td class="instruction">LD ($90A5),SP</td>
+<td class="comment-1" rowspan="1">Store the stack pointer in the instruction which restores it at <a href="8FC2.html#90a4">Place_Sprite_Finish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fc8"></span>8FC8</td>
+<td class="instruction">LD L,(IY+$00)</td>
+<td class="comment-1" rowspan="3">Point the stack pointer at the object's sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fcb"></span>8FCB</td>
+<td class="instruction">LD H,(IY+$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fce"></span>8FCE</td>
+<td class="instruction">LD SP,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fcf"></span>8FCF</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="3">Fetch the address of the graphics, the distance between frames and the frame number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fd0"></span>8FD0</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fd1"></span>8FD1</td>
+<td class="instruction">LD B,(IY+$02)</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprite_FrameLoop</td>
+<td class="address-2"><span id="8fd4"></span>8FD4</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="2">Move to the next frame, and loop back to <a href="8FC2.html#8fd4">Place_Sprite_FrameLoop</a> until it's the right one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fd5"></span>8FD5</td>
+<td class="instruction">DJNZ <a href="8FC2.html#8fd4">Place_Sprite_FrameLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fd7"></span>8FD7</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Fetch the distance between the pixel positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fd8"></span>8FD8</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fd9"></span>8FD9</td>
+<td class="instruction">LD A,(IY+$03)</td>
+<td class="comment-1" rowspan="4">Fetch the pixel within the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fdc"></span>8FDC</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fdd"></span>8FDD</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fde"></span>8FDE</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fdf"></span>8FDF</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Keep only the positions that this sprite has.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fe0"></span>8FE0</td>
+<td class="instruction">AND B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fe1"></span>8FE1</td>
+<td class="instruction">JR Z,<a href="8FC2.html#8fe7">Place_Sprite_TestLeft</a></td>
+<td class="comment-1" rowspan="2">Jump to <a href="8FC2.html#8fe7">Place_Sprite_TestLeft</a> if it's the first position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fe3"></span>8FE3</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprite_PositionLoop</td>
+<td class="address-2"><span id="8fe4"></span>8FE4</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="2">Move to the next position, and loop back to <a href="8FC2.html#8fe4">Place_Sprite_PositionLoop</a> until it's the right one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fe5"></span>8FE5</td>
+<td class="instruction">DJNZ <a href="8FC2.html#8fe4">Place_Sprite_PositionLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8fe7"></span>
+<div class="comments">
+<div class="paragraph">
+Columns are counted from 10, so that objects can be partly off the left-hand edge.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprite_TestLeft</td>
+<td class="address-2"><span id="8fe7"></span>8FE7</td>
+<td class="instruction">LD A,(IY+$04)</td>
+<td class="comment-1" rowspan="2">Work out the screen column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fea"></span>8FEA</td>
+<td class="instruction">SUB $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fec"></span>8FEC</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="3">Fetch the size of each column and the width.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fed"></span>8FED</td>
+<td class="instruction">LD C,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fee"></span>8FEE</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ff0"></span>8FF0</td>
+<td class="instruction">JP P,<a href="8FC2.html#9004">Place_Sprite_TestRight</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8FC2.html#9004">Place_Sprite_TestRight</a> unless the left-hand side is off the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ff3"></span>8FF3</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8FC2.html#90aa">Place_Sprite_OffScreen</a> if all of it is off the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ff5"></span>8FF5</td>
+<td class="instruction">CP C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ff6"></span>8FF6</td>
+<td class="instruction">JP NC,<a href="8FC2.html#90aa">Place_Sprite_OffScreen</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ff9"></span>8FF9</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Set a counter for the columns which can't be seen.</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprite_LeftLoop</td>
+<td class="address-2"><span id="8ffa"></span>8FFA</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="2">Skip a column of the graphics, and loop back to <a href="8FC2.html#8ffa">Place_Sprite_LeftLoop</a> until the first one which can be seen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ffb"></span>8FFB</td>
+<td class="instruction">DJNZ <a href="8FC2.html#8ffa">Place_Sprite_LeftLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ffd"></span>8FFD</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="3">Take the hidden columns off the width.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8fff"></span>8FFF</td>
+<td class="instruction">ADD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9000"></span>9000</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9001"></span>9001</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Start at the left-hand edge and jump to <a href="8FC2.html#9013">Place_Sprite_OnScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9002"></span>9002</td>
+<td class="instruction">JR <a href="8FC2.html#9013">Place_Sprite_OnScreen</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9004"></span>
+<div class="comments">
+<div class="paragraph">
+See if it goes past the right-hand edge.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprite_TestRight</td>
+<td class="address-2"><span id="9004"></span>9004</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="4">Jump to <a href="8FC2.html#9012">Place_Sprite_SetColumn</a> if all of it is on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9005"></span>9005</td>
+<td class="instruction">ADD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9006"></span>9006</td>
+<td class="instruction">SUB $20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9008"></span>9008</td>
+<td class="instruction">JR C,<a href="8FC2.html#9012">Place_Sprite_SetColumn</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="900a"></span>900A</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8FC2.html#90aa">Place_Sprite_OffScreen</a> if all of it is off the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="900b"></span>900B</td>
+<td class="instruction">JP NC,<a href="8FC2.html#90aa">Place_Sprite_OffScreen</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="900e"></span>900E</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="3">Take the hidden columns off the width.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9010"></span>9010</td>
+<td class="instruction">ADD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9011"></span>9011</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9012"></span>
+<div class="comments">
+<div class="paragraph">
+The left-hand side is on the screen, so the sprite starts in its own column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprite_SetColumn</td>
+<td class="address-2"><span id="9012"></span>9012</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Fetch the screen column.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9013"></span>
+<div class="comments">
+<div class="paragraph">
+At least some of the sprite can be seen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprite_OnScreen</td>
+<td class="address-2"><span id="9013"></span>9013</td>
+<td class="instruction">SET 5,(IY+$08)</td>
+<td class="comment-1" rowspan="1">Mark the object as being on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9017"></span>9017</td>
+<td class="instruction">LD B,C</td>
+<td class="comment-1" rowspan="3">Store the width, the size of each column and the screen column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9018"></span>9018</td>
+<td class="instruction">LD D,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9019"></span>9019</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="901a"></span>901A</td>
+<td class="instruction">LD A,(IY+$05)</td>
+<td class="comment-1" rowspan="11">Move the graphics down by the line within the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="901d"></span>901D</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="901e"></span>901E</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="901f"></span>901F</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9020"></span>9020</td>
+<td class="instruction">AND %00000111</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9022"></span>9022</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9023"></span>9023</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9024"></span>9024</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9025"></span>9025</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9026"></span>9026</td>
+<td class="instruction">JR NC,<a href="8FC2.html#9029">Place_Sprite_0</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9028"></span>9028</td>
+<td class="instruction">DEC H</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprite_0</td>
+<td class="address-2"><span id="9029"></span>9029</td>
+<td class="instruction">LD A,(IY+$06)</td>
+<td class="comment-1" rowspan="9">Work out the low byte of the screen address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="902c"></span>902C</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="902d"></span>902D</td>
+<td class="instruction">ADD A,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="902f"></span>902F</td>
+<td class="instruction">AND %00000111</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9031"></span>9031</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9032"></span>9032</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9033"></span>9033</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9034"></span>9034</td>
+<td class="instruction">OR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9035"></span>9035</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9036"></span>9036</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Fetch the row again and the object's colour, then switch to the shadow registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9037"></span>9037</td>
+<td class="instruction">LD C,(IY+$25)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="903a"></span>903A</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="903b"></span>903B</td>
+<td class="instruction">LD L,(IY+$09)</td>
+<td class="comment-1" rowspan="3">Point the stack pointer at the object's entries in <a href="F62C.html">SpriteDrawingEntries</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="903e"></span>903E</td>
+<td class="instruction">LD H,(IY+$0A)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9041"></span>9041</td>
+<td class="instruction">LD SP,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9042"></span>9042</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="9">Point <span class="register">HL</span> at the number of sprites for the row in <a href="F12C.html">PlayingAreaRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9043"></span>9043</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9044"></span>9044</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9045"></span>9045</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9046"></span>9046</td>
+<td class="instruction">LD H,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9048"></span>9048</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9049"></span>9049</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="904a"></span>904A</td>
+<td class="instruction">LD DE,$F141</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="904d"></span>904D</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="904e"></span>904E</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="3">Fetch the byte which says which of the sprite's rows to draw, and set the distance to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="904f"></span>904F</td>
+<td class="instruction">LD A,(IY+$0B)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9052"></span>9052</td>
+<td class="instruction">LD BC,$001F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9055"></span>9055</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8FC2.html#90a4">Place_Sprite_Finish</a> if there aren't any.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9056"></span>9056</td>
+<td class="instruction">JR Z,<a href="8FC2.html#90a4">Place_Sprite_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9058"></span>9058</td>
+<td class="instruction">JP M,<a href="8FC2.html#9067">Place_Sprite_FirstEntry</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8FC2.html#9067">Place_Sprite_FirstEntry</a> if the first one is drawn.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="905b"></span>
+<div class="comments">
+<div class="paragraph">
+Rows which aren't drawn still have an entry, so move past those.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprite_SkipRow</td>
+<td class="address-2"><span id="905b"></span>905B</td>
+<td class="instruction">POP IY</td>
+<td class="comment-1" rowspan="2">Move to the next entry.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="905d"></span>905D</td>
+<td class="instruction">LD SP,IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="905f"></span>905F</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="3">Move to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9060"></span>9060</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9061"></span>9061</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9062"></span>9062</td>
+<td class="instruction">SLA A</td>
+<td class="comment-1" rowspan="2">Loop back to <a href="8FC2.html#905b">Place_Sprite_SkipRow</a> until there's a row which should be drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9064"></span>9064</td>
+<td class="instruction">JP P,<a href="8FC2.html#905b">Place_Sprite_SkipRow</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9067"></span>
+<div class="comments">
+<div class="paragraph">
+The entries are written backwards, so start from the end.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprite_FirstEntry</td>
+<td class="address-2"><span id="9067"></span>9067</td>
+<td class="instruction">LD IY,$000C</td>
+<td class="comment-1" rowspan="3">Point the stack pointer at the end of the entry.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="906b"></span>906B</td>
+<td class="instruction">ADD IY,SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="906d"></span>906D</td>
+<td class="instruction">LD SP,IY</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprite_RowLoop</td>
+<td class="address-2"><span id="906f"></span>906F</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="2">Add one to the number of sprites on this row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9070"></span>9070</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9071"></span>9071</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="5">Write the address of the sprite which was already first on this row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9072"></span>9072</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9073"></span>9073</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9074"></span>9074</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9075"></span>9075</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9076"></span>9076</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="4">Write the position, the width and colour, and the address of the graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9077"></span>9077</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9078"></span>9078</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9079"></span>9079</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="907a"></span>907A</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Move the screen address to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="907b"></span>907B</td>
+<td class="instruction">ADD A,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="907d"></span>907D</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="907e"></span>907E</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="5">Move the graphics to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="907f"></span>907F</td>
+<td class="instruction">ADD A,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9081"></span>9081</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9082"></span>9082</td>
+<td class="instruction">JR NC,<a href="8FC2.html#9085">Place_Sprite_LinkEntry</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9084"></span>9084</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9085"></span>
+<div class="comments">
+<div class="paragraph">
+The entry is filled in, so add it to the list for this row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprite_LinkEntry</td>
+<td class="address-2"><span id="9085"></span>9085</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="7">Skip the address of the drawing code, and jump to <a href="8FC2.html#9095">Place_Sprite_NextRow</a> if the entry isn't needed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9086"></span>9086</td>
+<td class="instruction">DEC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9087"></span>9087</td>
+<td class="instruction">DEC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9088"></span>9088</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9089"></span>9089</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="908a"></span>908A</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="908c"></span>908C</td>
+<td class="instruction">JR NC,<a href="8FC2.html#9095">Place_Sprite_NextRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="908e"></span>908E</td>
+<td class="instruction">LD ($9093),HL</td>
+<td class="comment-1" rowspan="1">Store the address of the row in the next instruction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9091"></span>9091</td>
+<td class="instruction">LD ($0000),SP</td>
+<td class="comment-1" rowspan="1">Make this the first sprite on the row.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9095"></span>
+<div class="comments">
+<div class="paragraph">
+The next entry is the one for the row underneath.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprite_NextRow</td>
+<td class="address-2"><span id="9095"></span>9095</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">Move to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9096"></span>9096</td>
+<td class="instruction">DEC SP</td>
+<td class="comment-1" rowspan="3">Fetch the address of the next entry.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9097"></span>9097</td>
+<td class="instruction">DEC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9098"></span>9098</td>
+<td class="instruction">POP IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="909a"></span>909A</td>
+<td class="instruction">LD SP,$000C</td>
+<td class="comment-1" rowspan="3">Point the stack pointer at the end of it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="909d"></span>909D</td>
+<td class="instruction">ADD IY,SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="909f"></span>909F</td>
+<td class="instruction">LD SP,IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90a1"></span>90A1</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8FC2.html#906f">Place_Sprite_RowLoop</a> until all of the rows are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90a2"></span>90A2</td>
+<td class="instruction">JR NZ,<a href="8FC2.html#906f">Place_Sprite_RowLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="90a4"></span>
+<div class="comments">
+<div class="paragraph">
+The sprite has been added to all of its rows.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprite_Finish</td>
+<td class="address-2"><span id="90a4"></span>90A4</td>
+<td class="instruction">LD SP,$0000</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer. The value is written here near the start of the routine.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90a7"></span>90A7</td>
+<td class="instruction">POP IY</td>
+<td class="comment-1" rowspan="1">Restore the object pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90a9"></span>90A9</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="90aa"></span>
+<div class="comments">
+<div class="paragraph">
+The object can't be seen at all.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Sprite_OffScreen</td>
+<td class="address-2"><span id="90aa"></span>90AA</td>
+<td class="instruction">RES 5,(IY+$08)</td>
+<td class="comment-1" rowspan="1">Mark the object as being off the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90ae"></span>90AE</td>
+<td class="instruction">LD SP,($90A5)</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer from the instruction at <a href="8FC2.html#90a4">Place_Sprite_Finish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90b2"></span>90B2</td>
+<td class="instruction">POP IY</td>
+<td class="comment-1" rowspan="1">Restore the object pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90b4"></span>90B4</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8F9B.html">8F9B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8fc2">Map</a></td>
+<td class="next">
+Next: <a href="90B5.html">90B5</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/36802.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

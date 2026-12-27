@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 34070</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 34070. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 34070" />
+<meta property="og:description" content="Zynaps: Routine at 34070. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/34070.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/34070.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 34070",
+"name": "Zynaps: Routine at 34070",
+"description": "Zynaps: Routine at 34070. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/34070.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 34070"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/34070.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33377.html">33377</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34070">Map</a></td>
+<td class="next">
+Next: <a href="34116.html">34116</a>
+</td>
+</tr>
+</table>
+<div class="description">34070: Set Up Interrupts</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="44976.html">Initialise_Game</a>.
+</div>
+<div class="paragraph">
+Points the interrupts at <a href="43492.html">Interrupt_Waiting</a>, and seeds the random number generator.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_Interrupts</td>
+<td class="address-2"><span id="34070"></span>34070</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts while they're being changed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34071"></span>34071</td>
+<td class="instruction">LD A,254</td>
+<td class="comment-1" rowspan="2">Set the interrupt page to 254.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34073"></span>34073</td>
+<td class="instruction">LD I,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34075"></span>34075</td>
+<td class="instruction">IM 2</td>
+<td class="comment-1" rowspan="1">Switch to interrupt mode 2.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34077"></span>
+<div class="comments">
+<div class="paragraph">
+Every entry in the vector table is the same byte, so whatever is on the data bus, the interrupt always goes to <a href="65021.html">Interrupt_Jump</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34077"></span>34077</td>
+<td class="instruction">LD HL,65024</td>
+<td class="comment-1" rowspan="2">Fill the vector table at <a href="65024.html">InterruptVectorTable</a> with 253.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34080"></span>34080</td>
+<td class="instruction">LD A,253</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_Interrupts_Loop</td>
+<td class="address-2"><span id="34082"></span>34082</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="3">Repeat until 256 bytes have been written.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34083"></span>34083</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34084"></span>34084</td>
+<td class="instruction">JR NZ,<a href="34070.html#34082">SetUp_Interrupts_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34086"></span>34086</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="2">Write the last byte of the vector table.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34087"></span>34087</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34088"></span>34088</td>
+<td class="instruction">LD A,195</td>
+<td class="comment-1" rowspan="2">Write the opcode for a jump instruction to *<a href="65021.html">Interrupt_Jump</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34090"></span>34090</td>
+<td class="instruction">LD (65021),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34093"></span>34093</td>
+<td class="instruction">LD HL,43492</td>
+<td class="comment-1" rowspan="2">Point the jump to <a href="43492.html">Interrupt_Waiting</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34096"></span>34096</td>
+<td class="instruction">LD (65022),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34099"></span>
+<div class="comments">
+<div class="paragraph">
+Combine the first five bytes of the ROM with the refresh register, which is different each time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34099"></span>34099</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the start of the ROM, <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/0.html">START</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34102"></span>34102</td>
+<td class="instruction">LD DE,32625</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="32625.html">RandomNumberSeeds</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34105"></span>34105</td>
+<td class="instruction">LD B,5</td>
+<td class="comment-1" rowspan="1">Set a counter for 5 seeds.</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_Seeds_Loop</td>
+<td class="address-2"><span id="34107"></span>34107</td>
+<td class="instruction">LD A,R</td>
+<td class="comment-1" rowspan="3">Write the refresh register combined with the ROM byte to the seed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34109"></span>34109</td>
+<td class="instruction">XOR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34110"></span>34110</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34111"></span>34111</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="2">Move to the next ROM byte and the next seed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34112"></span>34112</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34113"></span>34113</td>
+<td class="instruction">DJNZ <a href="34070.html#34107">SetUp_Seeds_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter and loop back to <a href="34070.html#34107">SetUp_Seeds_Loop</a> until all of the seeds are set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34115"></span>34115</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33377.html">33377</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34070">Map</a></td>
+<td class="next">
+Next: <a href="34116.html">34116</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/8516.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

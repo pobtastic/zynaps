@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 43795</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 43795. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 43795" />
+<meta property="og:description" content="Zynaps: Routine at 43795. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/43795.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/43795.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 43795",
+"name": "Zynaps: Routine at 43795",
+"description": "Zynaps: Routine at 43795. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/43795.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 43795"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/43795.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="43501.html">43501</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#43795">Map</a></td>
+<td class="next">
+Next: <a href="43989.html">43989</a>
+</td>
+</tr>
+</table>
+<div class="description">43795: Animate Status Panel</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="43501.html">Interrupt_Playing</a>.
+</div>
+<div class="paragraph">
+Updates everything on the status panel which moves or flashes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43795"></span>
+<div class="comments">
+<div class="paragraph">
+Change the PAPER behind the selected power-up on every fourth interrupt.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Animate_StatusPanel</td>
+<td class="address-2"><span id="43795"></span>43795</td>
+<td class="instruction">LD A,(32610)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="32610.html">InterruptCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43798"></span>43798</td>
+<td class="instruction">AND %00000011</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43800"></span>43800</td>
+<td class="instruction">LD C,1</td>
+<td class="comment-1" rowspan="3">Add 1 to the colour on every fourth interrupt, or 0 on the others.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43802"></span>43802</td>
+<td class="instruction">JR Z,<a href="43795.html#43805">Animate_StatusPanel_PowerUp</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43804"></span>43804</td>
+<td class="instruction">DEC C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43805"></span>
+<div class="comments">
+<div class="paragraph">
+The PAPER is the only part of the colour which changes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Animate_StatusPanel_PowerUp</td>
+<td class="address-2"><span id="43805"></span>43805</td>
+<td class="instruction">LD HL,23238</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at 23238 (attribute buffer), and set a counter for two columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43808"></span>43808</td>
+<td class="instruction">LD B,2</td>
+</tr>
+<tr>
+<td class="asm-label">Animate_StatusPanel_PowerUpLoop</td>
+<td class="address-2"><span id="43810"></span>43810</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Change the colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43811"></span>43811</td>
+<td class="instruction">ADD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43812"></span>43812</td>
+<td class="instruction">AND %11000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2 and 6-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43814"></span>43814</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="3">Write it back, and loop back to <a href="43795.html#43810">Animate_StatusPanel_PowerUpLoop</a> until both columns are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43815"></span>43815</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43816"></span>43816</td>
+<td class="instruction">DJNZ <a href="43795.html#43810">Animate_StatusPanel_PowerUpLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43818"></span>
+<div class="comments">
+<div class="paragraph">
+Show the ship's speed as a row of up to four blocks.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43818"></span>43818</td>
+<td class="instruction">LD IX,(32665)</td>
+<td class="comment-1" rowspan="2">Fetch the current player's speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43822"></span>43822</td>
+<td class="instruction">LD A,(IX+11)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43825"></span>43825</td>
+<td class="instruction">AND %11100000</td>
+<td class="comment-1" rowspan="1">Keep only bits 5-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43827"></span>43827</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="5">Turn it into a number from 1 to 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43828"></span>43828</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43829"></span>43829</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43830"></span>43830</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43831"></span>43831</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43832"></span>43832</td>
+<td class="instruction">LD HL,257</td>
+<td class="comment-1" rowspan="3">Clear all four blocks at 23278 (attribute buffer), by writing INK:BLUE, PAPER:BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43835"></span>43835</td>
+<td class="instruction">LD (23278),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43838"></span>43838</td>
+<td class="instruction">LD (23280),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43841"></span>43841</td>
+<td class="instruction">LD HL,23278</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the first block.</td>
+</tr>
+<tr>
+<td class="asm-label">Animate_StatusPanel_SpeedLoop</td>
+<td class="address-2"><span id="43844"></span>43844</td>
+<td class="instruction">LD (HL),49</td>
+<td class="comment-1" rowspan="3">Write INK:BLUE, PAPER:YELLOW, and loop back to <a href="43795.html#43844">Animate_StatusPanel_SpeedLoop</a> until the speed is shown.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43846"></span>43846</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43847"></span>43847</td>
+<td class="instruction">DJNZ <a href="43795.html#43844">Animate_StatusPanel_SpeedLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43849"></span>
+<div class="comments">
+<div class="paragraph">
+Show how long is left until the ship loses some power, as two blocks on each side.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43849"></span>43849</td>
+<td class="instruction">LD DE,12593</td>
+<td class="comment-1" rowspan="1">Start with INK:BLUE, PAPER:YELLOW for both blocks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43852"></span>43852</td>
+<td class="instruction">LD A,(32998)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="43795.html#43867">Animate_StatusPanel_Timer</a> if *<a href="32998.html">PowerDownTimer</a> is at least 64.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43855"></span>43855</td>
+<td class="instruction">CP 64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43857"></span>43857</td>
+<td class="instruction">JR NC,<a href="43795.html#43867">Animate_StatusPanel_Timer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43859"></span>43859</td>
+<td class="instruction">LD D,1</td>
+<td class="comment-1" rowspan="1">Change the second block to INK:BLUE, PAPER:BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43861"></span>43861</td>
+<td class="instruction">CP 32</td>
+<td class="comment-1" rowspan="2">Jump to <a href="43795.html#43867">Animate_StatusPanel_Timer</a> if the timer is at least 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43863"></span>43863</td>
+<td class="instruction">JR NC,<a href="43795.html#43867">Animate_StatusPanel_Timer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43865"></span>43865</td>
+<td class="instruction">LD E,1</td>
+<td class="comment-1" rowspan="1">Change the first block to INK:BLUE, PAPER:BLACK.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43867"></span>
+<div class="comments">
+<div class="paragraph">
+The blocks on both sides of the panel show the same thing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Animate_StatusPanel_Timer</td>
+<td class="address-2"><span id="43867"></span>43867</td>
+<td class="instruction">LD (23233),DE</td>
+<td class="comment-1" rowspan="2">Write the colours to 23233 (attribute buffer) and 23261 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43871"></span>43871</td>
+<td class="instruction">LD (23261),DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43875"></span>
+<div class="comments">
+<div class="paragraph">
+The emblems move to their next frame on every other interrupt.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43875"></span>43875</td>
+<td class="instruction">LD A,(32610)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="32610.html">InterruptCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43878"></span>43878</td>
+<td class="instruction">AND %00000001</td>
+<td class="comment-1" rowspan="1">Keep only bit 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43880"></span>43880</td>
+<td class="instruction">LD HL,32632</td>
+<td class="comment-1" rowspan="2">Add it to *<a href="32632.html">EmblemFrame</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43883"></span>43883</td>
+<td class="instruction">ADD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43884"></span>43884</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3, as there are 16 frames.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43886"></span>43886</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="2">Write the new frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43887"></span>43887</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43888"></span>43888</td>
+<td class="instruction">LD HL,32633</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at <a href="32633.html">EmblemColour</a>, and fetch *<a href="32610.html">InterruptCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43891"></span>43891</td>
+<td class="instruction">LD A,(32610)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43894"></span>43894</td>
+<td class="instruction">AND %00000001</td>
+<td class="comment-1" rowspan="1">Keep only bit 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43896"></span>43896</td>
+<td class="instruction">JR Z,<a href="43795.html#43921">Animate_StatusPanel_Emblems</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43795.html#43921">Animate_StatusPanel_Emblems</a> if the colour doesn't change this time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43898"></span>43898</td>
+<td class="instruction">LD A,(32634)</td>
+<td class="comment-1" rowspan="3">Change the colour, using *<a href="32634.html">EmblemColour_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43901"></span>43901</td>
+<td class="instruction">ADD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43902"></span>43902</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43903"></span>43903</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, for the INK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43905"></span>43905</td>
+<td class="instruction">CP 7</td>
+<td class="comment-1" rowspan="4">Jump to <a href="43795.html#43921">Animate_StatusPanel_Emblems</a> unless it's reached BLUE or WHITE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43907"></span>43907</td>
+<td class="instruction">JR Z,<a href="43795.html#43913">Animate_StatusPanel_TurnColour</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43909"></span>43909</td>
+<td class="instruction">CP 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43911"></span>43911</td>
+<td class="instruction">JR NZ,<a href="43795.html#43921">Animate_StatusPanel_Emblems</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43913"></span>
+<div class="comments">
+<div class="paragraph">
+The colours go up to white and back down to blue, so that they fade in and out.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Animate_StatusPanel_TurnColour</td>
+<td class="address-2"><span id="43913"></span>43913</td>
+<td class="instruction">LD A,(32634)</td>
+<td class="comment-1" rowspan="3">Reverse the direction of *<a href="32634.html">EmblemColour_Direction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43916"></span>43916</td>
+<td class="instruction">NEG</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43918"></span>43918</td>
+<td class="instruction">LD (32634),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43921"></span>
+<div class="comments">
+<div class="paragraph">
+Both of the emblems have the same colour and frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Animate_StatusPanel_Emblems</td>
+<td class="address-2"><span id="43921"></span>43921</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="5">Call <a href="43198.html">Draw_Emblem</a> to draw the left-hand emblem at 23169 (attribute buffer), keeping the colour and frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43922"></span>43922</td>
+<td class="instruction">LD HL,23169</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43925"></span>43925</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43926"></span>43926</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43927"></span>43927</td>
+<td class="instruction">CALL <a href="43198.html">Draw_Emblem</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43930"></span>43930</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="4">Call <a href="43198.html">Draw_Emblem</a> to draw the right-hand emblem at 23197 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43931"></span>43931</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43932"></span>43932</td>
+<td class="instruction">LD HL,23197</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43935"></span>43935</td>
+<td class="instruction">CALL <a href="43198.html">Draw_Emblem</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43938"></span>
+<div class="comments">
+<div class="paragraph">
+The middle of the panel only changes on every other interrupt.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43938"></span>43938</td>
+<td class="instruction">LD A,(32610)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="32610.html">InterruptCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43941"></span>43941</td>
+<td class="instruction">AND %00000001</td>
+<td class="comment-1" rowspan="1">Keep only bit 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43943"></span>43943</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if this isn't the right interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43944"></span>43944</td>
+<td class="instruction">LD HL,23211</td>
+<td class="comment-1" rowspan="4">Point <span class="register">HL</span> at 23211 (attribute buffer) and <span class="register">DE</span> at 23243 (attribute buffer), with a counter for 10 columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43947"></span>43947</td>
+<td class="instruction">LD DE,23243</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43950"></span>43950</td>
+<td class="instruction">LD B,10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43952"></span>43952</td>
+<td class="instruction">XOR A</td>
+</tr>
+<tr>
+<td class="asm-label">Animate_StatusPanel_ClearLoop</td>
+<td class="address-2"><span id="43953"></span>43953</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="5">Clear the column, and loop back to <a href="43795.html#43953">Animate_StatusPanel_ClearLoop</a> until they're all clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43954"></span>43954</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43955"></span>43955</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43956"></span>43956</td>
+<td class="instruction">INC E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43957"></span>43957</td>
+<td class="instruction">DJNZ <a href="43795.html#43953">Animate_StatusPanel_ClearLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43959"></span>43959</td>
+<td class="instruction">LD HL,32631</td>
+<td class="comment-1" rowspan="4">Return if *<a href="32631.html">PanelPulseTimer</a> is zero, as there isn't a pulse to show.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43962"></span>43962</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43963"></span>43963</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43964"></span>43964</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43965"></span>43965</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Take 1 from the timer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43966"></span>43966</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43967"></span>43967</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="2">Use it for the distance from the middle, and the colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43968"></span>43968</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43969"></span>43969</td>
+<td class="instruction">LD H,90</td>
+<td class="comment-1" rowspan="8">Colour both rows on the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43971"></span>43971</td>
+<td class="instruction">LD DE,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43974"></span>43974</td>
+<td class="instruction">LD A,175</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43976"></span>43976</td>
+<td class="instruction">ADD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43977"></span>43977</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43978"></span>43978</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43979"></span>43979</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43980"></span>43980</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43981"></span>43981</td>
+<td class="instruction">SUB C</td>
+<td class="comment-1" rowspan="7">Colour both rows on the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43982"></span>43982</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43983"></span>43983</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43984"></span>43984</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43985"></span>43985</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43986"></span>43986</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43987"></span>43987</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43988"></span>43988</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="43501.html">43501</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#43795">Map</a></td>
+<td class="next">
+Next: <a href="43989.html">43989</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/AB13.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

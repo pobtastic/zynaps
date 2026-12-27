@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 40296</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 40296. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 40296" />
+<meta property="og:description" content="Zynaps: Routine at 40296. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/40296.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/40296.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 40296",
+"name": "Zynaps: Routine at 40296",
+"description": "Zynaps: Routine at 40296. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/40296.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 40296"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/40296.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="40285.html">40285</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#40296">Map</a></td>
+<td class="next">
+Next: <a href="40357.html">40357</a>
+</td>
+</tr>
+</table>
+<div class="description">40296: Collect Power-Up: Bombs</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Gives the player bombs, or a second one at once if they already have them.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Pointer to the current player's data</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CollectPowerUp_Bombs</td>
+<td class="address-2"><span id="40296"></span>40296</td>
+<td class="instruction">LD A,(IX+8)</td>
+<td class="comment-1" rowspan="4">Set the strength to 1 if the player already has bombs.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40299"></span>40299</td>
+<td class="instruction">CP 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40301"></span>40301</td>
+<td class="instruction">JR NZ,<a href="40296.html#40307">CollectPowerUp_Bombs_Set</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40303"></span>40303</td>
+<td class="instruction">LD (IX+9),1</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40307"></span>
+<div class="comments">
+<div class="paragraph">
+Any other special weapon is replaced.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CollectPowerUp_Bombs_Set</td>
+<td class="address-2"><span id="40307"></span>40307</td>
+<td class="instruction">LD (IX+8),2</td>
+<td class="comment-1" rowspan="1">Set the special weapon to 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40311"></span>40311</td>
+<td class="instruction">LD HL,62984</td>
+<td class="comment-1" rowspan="2">Make <a href="62316.html#62976">Object_CornerMarkers</a> (the corner markers) inactive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40314"></span>40314</td>
+<td class="instruction">RES 7,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40316"></span>40316</td>
+<td class="instruction">LD IX,62932</td>
+<td class="comment-1" rowspan="2">Set up the bomb at <a href="62316.html#62932">Object_SpecialWeapon_First</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40320"></span>40320</td>
+<td class="instruction">CALL <a href="40296.html#40327">CollectPowerUp_Bombs_SetUp</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40323"></span>40323</td>
+<td class="instruction">LD IX,62888</td>
+<td class="comment-1" rowspan="1">Set up the bomb at <a href="62316.html#62888">Object_SpecialWeapon_Second</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40327"></span>
+<div class="comments">
+<div class="paragraph">
+This is used for both of the bombs.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CollectPowerUp_Bombs_SetUp</td>
+<td class="address-2"><span id="40327"></span>40327</td>
+<td class="instruction">RES 7,(IX+8)</td>
+<td class="comment-1" rowspan="1">Make the bomb inactive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40331"></span>40331</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="3">Don't accelerate horizontally.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40332"></span>40332</td>
+<td class="instruction">LD (IX+16),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40335"></span>40335</td>
+<td class="instruction">LD (IX+17),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40338"></span>40338</td>
+<td class="instruction">LD (IX+20),16</td>
+<td class="comment-1" rowspan="2">Accelerate downwards by 16 on every turn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40342"></span>40342</td>
+<td class="instruction">LD (IX+21),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40345"></span>40345</td>
+<td class="instruction">LD (IX+14),64</td>
+<td class="comment-1" rowspan="2">Move two pixels to the right on every turn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40349"></span>40349</td>
+<td class="instruction">LD (IX+15),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40352"></span>40352</td>
+<td class="instruction">LD (IX+7),9</td>
+<td class="comment-1" rowspan="1">Set the object type to 9.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40356"></span>40356</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="40285.html">40285</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#40296">Map</a></td>
+<td class="next">
+Next: <a href="40357.html">40357</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/9D68.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

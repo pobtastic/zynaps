@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 39797</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 39797. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 39797" />
+<meta property="og:description" content="Zynaps: Routine at 39797. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/39797.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/39797.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 39797",
+"name": "Zynaps: Routine at 39797",
+"description": "Zynaps: Routine at 39797. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/39797.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 39797"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/39797.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39515.html">39515</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39797">Map</a></td>
+<td class="next">
+Next: <a href="39851.html">39851</a>
+</td>
+</tr>
+</table>
+<div class="description">39797: Set Difficulty</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="44154.html">Task_UpdateScore</a> and <a href="45091.html">Start_Life</a>.
+</div>
+<div class="paragraph">
+Makes the enemies fire more often when the player has more laser power, speed and weapons.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Difficulty</td>
+<td class="address-2"><span id="39797"></span>39797</td>
+<td class="instruction">LD C,255</td>
+<td class="comment-1" rowspan="2">Start with no firing column, and no change to how the enemies fire.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39799"></span>39799</td>
+<td class="instruction">LD B,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39801"></span>39801</td>
+<td class="instruction">LD IX,(32665)</td>
+<td class="comment-1" rowspan="3">Add the current player's laser power to their special weapon.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39805"></span>39805</td>
+<td class="instruction">LD A,(IX+10)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39808"></span>39808</td>
+<td class="instruction">ADD A,(IX+8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39811"></span>39811</td>
+<td class="instruction">CP 4</td>
+<td class="comment-1" rowspan="3">Use firing column 48 if the total is at least 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39813"></span>39813</td>
+<td class="instruction">JR C,<a href="39797.html#39817">Set_Difficulty_TestSeven</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39815"></span>39815</td>
+<td class="instruction">LD C,48</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39817"></span>
+<div class="comments">
+<div class="paragraph">
+Very powerful players also get enemies which fire in a different way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Difficulty_TestSeven</td>
+<td class="address-2"><span id="39817"></span>39817</td>
+<td class="instruction">CP 7</td>
+<td class="comment-1" rowspan="3">Change how the enemies fire if the total is at least 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39819"></span>39819</td>
+<td class="instruction">JR C,<a href="39797.html#39823">Set_Difficulty_AddSpeed</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39821"></span>39821</td>
+<td class="instruction">LD B,8</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39823"></span>
+<div class="comments">
+<div class="paragraph">
+The speed counts as well, but only for how often the enemies fire.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Difficulty_AddSpeed</td>
+<td class="address-2"><span id="39823"></span>39823</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="8">Add the player's speed to the total, and multiply it by 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39824"></span>39824</td>
+<td class="instruction">LD A,(IX+11)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39827"></span>39827</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39828"></span>39828</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39829"></span>39829</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39830"></span>39830</td>
+<td class="instruction">ADD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39831"></span>39831</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39832"></span>39832</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39833"></span>39833</td>
+<td class="instruction">AND %11110000</td>
+<td class="comment-1" rowspan="1">Keep only bits 4-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39835"></span>39835</td>
+<td class="instruction">LD HL,33246</td>
+<td class="comment-1" rowspan="3">Add *<a href="33239.html#33246">LevelDifficulty</a>, and write the result to *<a href="33000.html">EnemyFireChance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39838"></span>39838</td>
+<td class="instruction">ADD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39839"></span>39839</td>
+<td class="instruction">LD (33000),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39842"></span>39842</td>
+<td class="instruction">LD HL,32999</td>
+<td class="comment-1" rowspan="2">Write the firing column to *<a href="32999.html">EnemyFireColumn</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39845"></span>39845</td>
+<td class="instruction">LD (HL),C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39846"></span>39846</td>
+<td class="instruction">LD HL,33001</td>
+<td class="comment-1" rowspan="2">Write the change to *<a href="33001.html">EnemyTypeAdjustment</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39849"></span>39849</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39850"></span>39850</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39515.html">39515</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39797">Map</a></td>
+<td class="next">
+Next: <a href="39851.html">39851</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/9B75.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

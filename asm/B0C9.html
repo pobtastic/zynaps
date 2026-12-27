@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at B0C9</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at B0C9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at B0C9" />
+<meta property="og:description" content="Zynaps: Routine at B0C9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/B0C9.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/B0C9.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at B0C9",
+"name": "Zynaps: Routine at B0C9",
+"description": "Zynaps: Routine at B0C9. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/B0C9.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B0C9"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/B0C9.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B095.html">B095</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b0c9">Map</a></td>
+<td class="next">
+Next: <a href="B0FE.html">B0FE</a>
+</td>
+</tr>
+</table>
+<div class="description">B0C9: Show High Scores</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="B200.html">Main_Loop</a>.
+</div>
+<div class="paragraph">
+Shows the five best scores for ten seconds, or until fire is pressed.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Carry flag set if the player wants to start a game</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Show_HighScores</td>
+<td class="address-2"><span id="b0c9"></span>B0C9</td>
+<td class="instruction">CALL <a href="858B.html">Clear_Screen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="858B.html">Clear_Screen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0cc"></span>B0CC</td>
+<td class="instruction">LD A,$16</td>
+<td class="comment-1" rowspan="2">Call <a href="A423.html">Print_Message</a> with message 16 (the background).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0ce"></span>B0CE</td>
+<td class="instruction">CALL <a href="A423.html">Print_Message</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0d1"></span>B0D1</td>
+<td class="instruction">LD A,$46</td>
+<td class="comment-1" rowspan="2">Write INK:YELLOW, PAPER:BLACK (BRIGHT) to *<a href="80AC.html">PrintColour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0d3"></span>B0D3</td>
+<td class="instruction">LD ($80AC),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0d6"></span>B0D6</td>
+<td class="instruction">LD HL,$8261</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="8261.html">Messaging_HighScores</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0d9"></span>B0D9</td>
+<td class="instruction">LD B,$05</td>
+<td class="comment-1" rowspan="1">Set a counter for 05 scores.</td>
+</tr>
+<tr>
+<td class="asm-label">Show_HighScores_Loop</td>
+<td class="address-2"><span id="b0db"></span>B0DB</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0dc"></span>B0DC</td>
+<td class="instruction">CALL <a href="A401.html">Print_Text</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A401.html">Print_Text</a> to print the player's initials.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0df"></span>B0DF</td>
+<td class="instruction">LD DE,$000A</td>
+<td class="comment-1" rowspan="2">Move past the initials to the score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0e2"></span>B0E2</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0e3"></span>B0E3</td>
+<td class="instruction">LD A,$46</td>
+<td class="comment-1" rowspan="2">Use INK:YELLOW, PAPER:BLACK (BRIGHT) for the score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0e5"></span>B0E5</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0e6"></span>B0E6</td>
+<td class="instruction">LD C,$2E</td>
+<td class="comment-1" rowspan="2">Call <a href="A43C.html#a43e">Print_Score_WithPadding</a>, with a full stop in place of each leading zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0e8"></span>B0E8</td>
+<td class="instruction">CALL <a href="A43C.html#a43e">Print_Score_WithPadding</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0eb"></span>B0EB</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the counter from the stack, and loop back to <a href="B0C9.html#b0db">Show_HighScores_Loop</a> until all of the scores are printed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0ec"></span>B0EC</td>
+<td class="instruction">DJNZ <a href="B0C9.html#b0db">Show_HighScores_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b0ee"></span>
+<div class="comments">
+<div class="paragraph">
+Leave the scores on the screen for ten seconds, unless fire is pressed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0ee"></span>B0EE</td>
+<td class="instruction">LD BC,$01F4</td>
+<td class="comment-1" rowspan="1">Set a counter for 01F4 frames.</td>
+</tr>
+<tr>
+<td class="asm-label">Show_HighScores_WaitLoop</td>
+<td class="address-2"><span id="b0f1"></span>B0F1</td>
+<td class="instruction">HALT</td>
+<td class="comment-1" rowspan="1">Wait for the next frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0f2"></span>B0F2</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Call <a href="A748.html">Test_Fire</a>, keeping the counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0f3"></span>B0F3</td>
+<td class="instruction">CALL <a href="A748.html">Test_Fire</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0f6"></span>B0F6</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0f7"></span>B0F7</td>
+<td class="instruction">RET C</td>
+<td class="comment-1" rowspan="1">Return if fire is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0f8"></span>B0F8</td>
+<td class="instruction">DEC BC</td>
+<td class="comment-1" rowspan="4">Decrease the counter and loop back to <a href="B0C9.html#b0f1">Show_HighScores_WaitLoop</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0f9"></span>B0F9</td>
+<td class="instruction">LD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0fa"></span>B0FA</td>
+<td class="instruction">OR B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0fb"></span>B0FB</td>
+<td class="instruction">JR NZ,<a href="B0C9.html#b0f1">Show_HighScores_WaitLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0fd"></span>B0FD</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B095.html">B095</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b0c9">Map</a></td>
+<td class="next">
+Next: <a href="B0FE.html">B0FE</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/45257.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

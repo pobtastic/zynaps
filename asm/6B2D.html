@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Data at 6B2D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Data at 6B2D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Data at 6B2D" />
+<meta property="og:description" content="Zynaps: Data at 6B2D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/6B2D.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/6B2D.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Data at 6B2D",
+"name": "Zynaps: Data at 6B2D",
+"description": "Zynaps: Data at 6B2D. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/6B2D.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 6B2D"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/6B2D.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6B15.html">6B15</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6b2d">Map</a></td>
+<td class="next">
+Next: <a href="6B8D.html">6B8D</a>
+</td>
+</tr>
+</table>
+<div class="description">6B2D: Level Data</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The starting state of each of the twelve levels, eight bytes each. <a href="B062.html">Load_Level</a> copies one into the player's data when they start a level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Data_Levels</td>
+<td class="address-1"><span id="6b2d"></span>6B2D</td>
+<td class="instruction">DEFB $00,$8D,$6B,$FF,$40,$00,$01,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b35"></span>6B35</td>
+<td class="instruction">DEFB $00,$1A,$6C,$FF,$30,$00,$02,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b3d"></span>6B3D</td>
+<td class="instruction">DEFB $00,$97,$6C,$FF,$30,$00,$03,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b45"></span>6B45</td>
+<td class="instruction">DEFB $00,$18,$6D,$FF,$38,$00,$04,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b4d"></span>6B4D</td>
+<td class="instruction">DEFB $00,$50,$6E,$FF,$30,$00,$06,$03</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b55"></span>6B55</td>
+<td class="instruction">DEFB $00,$CA,$6F,$FF,$30,$00,$09,$0A</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b5d"></span>6B5D</td>
+<td class="instruction">DEFB $00,$68,$70,$FF,$30,$00,$0A,$14</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b65"></span>6B65</td>
+<td class="instruction">DEFB $00,$F6,$70,$FF,$40,$00,$0B,$0F</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b6d"></span>6B6D</td>
+<td class="instruction">DEFB $00,$81,$71,$FF,$10,$00,$0C,$0F</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b75"></span>6B75</td>
+<td class="instruction">DEFB $00,$C0,$6D,$FF,$30,$00,$02,$0F</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b7d"></span>6B7D</td>
+<td class="instruction">DEFB $00,$12,$72,$FF,$30,$00,$0E,$14</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6b85"></span>6B85</td>
+<td class="instruction">DEFB $00,$00,$6F,$FF,$30,$00,$08,$0F</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6B15.html">6B15</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6b2d">Map</a></td>
+<td class="next">
+Next: <a href="6B8D.html">6B8D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/27437.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

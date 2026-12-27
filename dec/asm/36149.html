@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 36149</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 36149. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 36149" />
+<meta property="og:description" content="Zynaps: Routine at 36149. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/36149.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/36149.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 36149",
+"name": "Zynaps: Routine at 36149",
+"description": "Zynaps: Routine at 36149. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/36149.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 36149"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/36149.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="35899.html">35899</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36149">Map</a></td>
+<td class="next">
+Next: <a href="36201.html">36201</a>
+</td>
+</tr>
+</table>
+<div class="description">36149: Start Landscape</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="44873.html">Prepare_Landscape</a>.
+</div>
+<div class="paragraph">
+Starts drawing the landscape from the beginning. The routine at <a href="36210.html">Draw_Landscape</a> has its own stack, so it can stop in the middle and carry on later.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_Landscape</td>
+<td class="address-2"><span id="36149"></span>36149</td>
+<td class="instruction">LD HL,65019</td>
+<td class="comment-1" rowspan="2">Point *<a href="32794.html">LandscapeStack_Pointer</a> at a new stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36152"></span>36152</td>
+<td class="instruction">LD (32794),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36155"></span>36155</td>
+<td class="instruction">LD HL,36210</td>
+<td class="comment-1" rowspan="2">Put <a href="36210.html">Draw_Landscape</a> on it, so that's where it will start.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36158"></span>36158</td>
+<td class="instruction">LD (65019),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36161"></span>36161</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Clear *<a href="32800.html">LandscapeDrawingFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36162"></span>36162</td>
+<td class="instruction">LD (32800),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36165"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="43501.html">Interrupt_Playing</a> and <a href="44873.html">Prepare_Landscape</a>.
+</div>
+<div class="paragraph">
+This is called regularly to draw a bit more of the landscape. It draws one block each time, until the piece is finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Continue_Landscape</td>
+<td class="address-2"><span id="36165"></span>36165</td>
+<td class="instruction">LD HL,32800</td>
+<td class="comment-1" rowspan="4">Jump to <a href="36149.html#36192">Continue_Landscape_SwitchStack</a> if a piece is already being drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36168"></span>36168</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36169"></span>36169</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36170"></span>36170</td>
+<td class="instruction">JR NZ,<a href="36149.html#36192">Continue_Landscape_SwitchStack</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36172"></span>36172</td>
+<td class="instruction">LD A,(32799)</td>
+<td class="comment-1" rowspan="4">Fetch *<a href="32799.html">ColumnsScrolled</a>, and return if fewer than 16 columns have scrolled since the last piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36175"></span>36175</td>
+<td class="instruction">SUB 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36177"></span>36177</td>
+<td class="instruction">RET C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36178"></span>36178</td>
+<td class="instruction">LD (32799),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36181"></span>36181</td>
+<td class="instruction">LD A,(32798)</td>
+<td class="comment-1" rowspan="3">Add 16 to *<a href="32798.html">LandscapeColumn</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36184"></span>36184</td>
+<td class="instruction">ADD A,16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36186"></span>36186</td>
+<td class="instruction">LD (32798),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36189"></span>36189</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="2">Set *<a href="32800.html">LandscapeDrawingFlag</a>, as a new piece is being drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36191"></span>36191</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36192"></span>
+<div class="comments">
+<div class="paragraph">
+The drawing code runs on its own stack, so that it can stop at any point.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Continue_Landscape_SwitchStack</td>
+<td class="address-2"><span id="36192"></span>36192</td>
+<td class="instruction">LD (32792),SP</td>
+<td class="comment-1" rowspan="1">Store the stack pointer in *<a href="32792.html">MainStack_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36196"></span>36196</td>
+<td class="instruction">LD SP,(32794)</td>
+<td class="comment-1" rowspan="1">Switch to the stack from *<a href="32794.html">LandscapeStack_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36200"></span>36200</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return to wherever <a href="36201.html">Pause_Landscape</a> was called.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="35899.html">35899</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36149">Map</a></td>
+<td class="next">
+Next: <a href="36201.html">36201</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/8D35.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

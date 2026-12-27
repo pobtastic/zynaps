@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 896D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 896D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 896D" />
+<meta property="og:description" content="Zynaps: Routine at 896D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/896D.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/896D.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 896D",
+"name": "Zynaps: Routine at 896D",
+"description": "Zynaps: Routine at 896D. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/896D.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 896D"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/896D.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="894D.html">894D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#896d">Map</a></td>
+<td class="next">
+Next: <a href="899E.html">899E</a>
+</td>
+</tr>
+</table>
+<div class="description">896D: Make New Column</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="A9ED.html">Interrupt_Playing</a> and <a href="AF49.html">Prepare_Landscape</a>.
+</div>
+<div class="paragraph">
+Makes the tiles for up to six rows of the new column, from the bottom upwards. The position is kept in the instructions themselves.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Make_NewColumn</td>
+<td class="address-2"><span id="896d"></span>896D</td>
+<td class="instruction">LD IX,$0000</td>
+<td class="comment-1" rowspan="1">Load the address of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8971"></span>8971</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="1">Load the address of the new column in the landscape map.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8974"></span>8974</td>
+<td class="instruction">LD BC,$0600</td>
+<td class="comment-1" rowspan="1">Set a counter for 06 rows, and load the number of rows left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8977"></span>8977</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Return if all of the rows are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8978"></span>8978</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8979"></span>8979</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label">Make_NewColumn_Loop</td>
+<td class="address-2"><span id="897a"></span>897A</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="3">Call <a href="899E.html">Add_TileToRow</a>, keeping the counters.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="897b"></span>897B</td>
+<td class="instruction">CALL <a href="899E.html">Add_TileToRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="897e"></span>897E</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="897f"></span>897F</td>
+<td class="instruction">LD DE,$FFE0</td>
+<td class="comment-1" rowspan="2">Move up to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8982"></span>8982</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8984"></span>8984</td>
+<td class="instruction">LD A,$80</td>
+<td class="comment-1" rowspan="3">Move up a row in the landscape map.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8986"></span>8986</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8987"></span>8987</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8988"></span>8988</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="896D.html#8999">Make_NewColumn_Finish</a> if that was the last row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8989"></span>8989</td>
+<td class="instruction">JR Z,<a href="896D.html#8999">Make_NewColumn_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="898b"></span>898B</td>
+<td class="instruction">BIT 0,C</td>
+<td class="comment-1" rowspan="3">Move to the page above after every second row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="898d"></span>898D</td>
+<td class="instruction">JR NZ,<a href="896D.html#8990">Make_NewColumn_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="898f"></span>898F</td>
+<td class="instruction">DEC H</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8990"></span>
+<div class="comments">
+<div class="paragraph">
+There are six rows in each part of the work.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Make_NewColumn_Next</td>
+<td class="address-2"><span id="8990"></span>8990</td>
+<td class="instruction">DJNZ <a href="896D.html#897a">Make_NewColumn_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter and loop back to <a href="896D.html#897a">Make_NewColumn_Loop</a> until all six rows are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8992"></span>8992</td>
+<td class="instruction">LD ($896F),IX</td>
+<td class="comment-1" rowspan="2">Store the position for the next time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8996"></span>8996</td>
+<td class="instruction">LD ($8972),HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8999"></span>
+<div class="comments">
+<div class="paragraph">
+Stop for now. The next call carries on from the number of rows which are left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Make_NewColumn_Finish</td>
+<td class="address-2"><span id="8999"></span>8999</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="2">Store the number of rows left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="899a"></span>899A</td>
+<td class="instruction">LD ($8975),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="899d"></span>899D</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="894D.html">894D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#896d">Map</a></td>
+<td class="next">
+Next: <a href="899E.html">899E</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/35181.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

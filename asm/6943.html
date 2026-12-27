@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Data at 6943</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Data at 6943. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Data at 6943" />
+<meta property="og:description" content="Zynaps: Data at 6943. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/6943.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/6943.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Data at 6943",
+"name": "Zynaps: Data at 6943",
+"description": "Zynaps: Data at 6943. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/6943.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 6943"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/6943.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6926.html">6926</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6943">Map</a></td>
+<td class="next">
+Next: <a href="6A65.html">6A65</a>
+</td>
+</tr>
+</table>
+<div class="description">6943: Enemy Waves</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The enemies which appear together. Each wave starts with three bytes: a bonus for destroying all of it (the points award in bits 0-5, with a power-up if either of bits 6-7 is set), the enemy type and the number of enemies. If bit 7 of the type is set, the next two bytes choose the movement pattern, but only the first is used. Otherwise, the pattern has the same number as the type. After that comes the delay between the enemies, followed by a pair of bytes for the position of each one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6943"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 00.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Data_EnemyWaves</td>
+<td class="address-1"><span id="6943"></span>6943</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Bonus: a power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6944"></span>6944</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Enemy type: 00 (see <a href="C400.html">Graphics_Enemies</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6945"></span>6945</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Number of enemies: 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6946"></span>6946</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6947"></span>6947</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Positions.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6949"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 01.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6949"></span>6949</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Bonus: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="694a"></span>694A</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Enemy type: 01 (see <a href="C400.html#c420">C420</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="694b"></span>694B</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Number of enemies: 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="694c"></span>694C</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="694d"></span>694D</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="3">Positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="694f"></span>694F</td>
+<td class="instruction">DEFB $18,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6951"></span>6951</td>
+<td class="instruction">DEFB $30,$00</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6953"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 02.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6953"></span>6953</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Bonus: 500 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6954"></span>6954</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Enemy type: 02 (see <a href="C400.html#c440">C440</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6955"></span>6955</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Number of enemies: 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6956"></span>6956</td>
+<td class="instruction">DEFB $0C</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6957"></span>6957</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="3">Positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6959"></span>6959</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="695b"></span>695B</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="695d"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 03.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="695d"></span>695D</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Bonus: a power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="695e"></span>695E</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Enemy type: 03 (see <a href="C400.html#c460">C460</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="695f"></span>695F</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Number of enemies: 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6960"></span>6960</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6961"></span>6961</td>
+<td class="instruction">DEFB $00,$10</td>
+<td class="comment-1" rowspan="4">Positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6963"></span>6963</td>
+<td class="instruction">DEFB $00,$70</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6965"></span>6965</td>
+<td class="instruction">DEFB $20,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6967"></span>6967</td>
+<td class="instruction">DEFB $20,$70</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6969"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 04.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6969"></span>6969</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Bonus: a power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="696a"></span>696A</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Enemy type: 04 (see <a href="C400.html#c480">C480</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="696b"></span>696B</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Number of enemies: 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="696c"></span>696C</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="696d"></span>696D</td>
+<td class="instruction">DEFB $B8,$00</td>
+<td class="comment-1" rowspan="3">Positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="696f"></span>696F</td>
+<td class="instruction">DEFB $B8,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6971"></span>6971</td>
+<td class="instruction">DEFB $B8,$00</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6973"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 05.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6973"></span>6973</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Bonus: a power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6974"></span>6974</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">Enemy type: 05 (see <a href="C400.html#c4a0">C4A0</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6975"></span>6975</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Number of enemies: 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6976"></span>6976</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6977"></span>6977</td>
+<td class="instruction">DEFB $00,$20</td>
+<td class="comment-1" rowspan="3">Positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6979"></span>6979</td>
+<td class="instruction">DEFB $00,$60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="697b"></span>697B</td>
+<td class="instruction">DEFB $00,$40</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="697d"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 06.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="697d"></span>697D</td>
+<td class="instruction">DEFB $41</td>
+<td class="comment-1" rowspan="1">Bonus: a power-up and 500 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="697e"></span>697E</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">Enemy type: 06 (see <a href="C400.html#c4c0">C4C0</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="697f"></span>697F</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">Number of enemies: 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6980"></span>6980</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6981"></span>6981</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="5">Positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6983"></span>6983</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6985"></span>6985</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6987"></span>6987</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6989"></span>6989</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="698b"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 07.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="698b"></span>698B</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Bonus: a power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="698c"></span>698C</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">Enemy type: 07 (see <a href="C400.html#c4e0">C4E0</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="698d"></span>698D</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Number of enemies: 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="698e"></span>698E</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="698f"></span>698F</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="4">Positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6991"></span>6991</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6993"></span>6993</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6995"></span>6995</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6997"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 08.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6997"></span>6997</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Bonus: a power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6998"></span>6998</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Enemy type: 08 (see <a href="C400.html#c500">C500</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6999"></span>6999</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Number of enemies: 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="699a"></span>699A</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="699b"></span>699B</td>
+<td class="instruction">DEFB $10,$00</td>
+<td class="comment-1" rowspan="4">Positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="699d"></span>699D</td>
+<td class="instruction">DEFB $00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="699f"></span>699F</td>
+<td class="instruction">DEFB $20,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69a1"></span>69A1</td>
+<td class="instruction">DEFB $30,$30</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="69a3"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 09.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69a3"></span>69A3</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Bonus: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69a4"></span>69A4</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1">Enemy type: 09 (see <a href="C400.html#c520">C520</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69a5"></span>69A5</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Number of enemies: 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69a6"></span>69A6</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69a7"></span>69A7</td>
+<td class="instruction">DEFB $00,$FF</td>
+<td class="comment-1" rowspan="3">Positions, where FF is a random height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69a9"></span>69A9</td>
+<td class="instruction">DEFB $00,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69ab"></span>69AB</td>
+<td class="instruction">DEFB $00,$FF</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="69ad"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 0A.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69ad"></span>69AD</td>
+<td class="instruction">DEFB $42</td>
+<td class="comment-1" rowspan="1">Bonus: a power-up and 1000 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69ae"></span>69AE</td>
+<td class="instruction">DEFB $0A</td>
+<td class="comment-1" rowspan="1">Enemy type: 0A (see <a href="C400.html#c540">C540</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69af"></span>69AF</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">Number of enemies: 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69b0"></span>69B0</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69b1"></span>69B1</td>
+<td class="instruction">DEFB $A0,$40</td>
+<td class="comment-1" rowspan="5">Positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69b3"></span>69B3</td>
+<td class="instruction">DEFB $A0,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69b5"></span>69B5</td>
+<td class="instruction">DEFB $A0,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69b7"></span>69B7</td>
+<td class="instruction">DEFB $A0,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69b9"></span>69B9</td>
+<td class="instruction">DEFB $A0,$40</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="69bb"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 0B.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69bb"></span>69BB</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Bonus: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69bc"></span>69BC</td>
+<td class="instruction">DEFB $0B</td>
+<td class="comment-1" rowspan="1">Enemy type: 0B (see <a href="C400.html#c560">C560</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69bd"></span>69BD</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Number of enemies: 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69be"></span>69BE</td>
+<td class="instruction">DEFB $0C</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69bf"></span>69BF</td>
+<td class="instruction">DEFB $00,$FF</td>
+<td class="comment-1" rowspan="3">Positions, where FF is a random height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69c1"></span>69C1</td>
+<td class="instruction">DEFB $00,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69c3"></span>69C3</td>
+<td class="instruction">DEFB $00,$FF</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="69c5"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 0C.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69c5"></span>69C5</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Bonus: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69c6"></span>69C6</td>
+<td class="instruction">DEFB $0C</td>
+<td class="comment-1" rowspan="1">Enemy type: 0C (see <a href="C400.html#c580">C580</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69c7"></span>69C7</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Number of enemies: 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69c8"></span>69C8</td>
+<td class="instruction">DEFB $0C</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69c9"></span>69C9</td>
+<td class="instruction">DEFB $00,$FF</td>
+<td class="comment-1" rowspan="2">Positions, where FF is a random height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69cb"></span>69CB</td>
+<td class="instruction">DEFB $00,$FF</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="69cd"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 0D.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69cd"></span>69CD</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Bonus: a power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69ce"></span>69CE</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1">Enemy type: 0D (see <a href="C400.html#c5a0">C5A0</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69cf"></span>69CF</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Number of enemies: 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69d0"></span>69D0</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69d1"></span>69D1</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Positions.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="69d3"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 0E, which none of the levels use.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69d3"></span>69D3</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Bonus: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69d4"></span>69D4</td>
+<td class="instruction">DEFB $0E</td>
+<td class="comment-1" rowspan="1">Enemy type: 0E (see <a href="C400.html#c5c0">C5C0</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69d5"></span>69D5</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Number of enemies: 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69d6"></span>69D6</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69d7"></span>69D7</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Positions.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="69d9"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 0F.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69d9"></span>69D9</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Bonus: a power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69da"></span>69DA</td>
+<td class="instruction">DEFB $0F</td>
+<td class="comment-1" rowspan="1">Enemy type: 0F (see <a href="C400.html#c5e0">C5E0</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69db"></span>69DB</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Number of enemies: 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69dc"></span>69DC</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69dd"></span>69DD</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Positions.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="69df"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 10.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69df"></span>69DF</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Bonus: a power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69e0"></span>69E0</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1">Enemy type: 10 (see <a href="C400.html#c620">C620</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69e1"></span>69E1</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Number of enemies: 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69e2"></span>69E2</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69e3"></span>69E3</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="4">Positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69e5"></span>69E5</td>
+<td class="instruction">DEFB $00,$18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69e7"></span>69E7</td>
+<td class="instruction">DEFB $00,$30</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69e9"></span>69E9</td>
+<td class="instruction">DEFB $00,$48</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="69eb"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 11.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69eb"></span>69EB</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Bonus: a power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69ec"></span>69EC</td>
+<td class="instruction">DEFB $91</td>
+<td class="comment-1" rowspan="1">Enemy type: 11 (see <a href="C400.html#c650">C650</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69ed"></span>69ED</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Number of enemies: 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69ee"></span>69EE</td>
+<td class="instruction">DEFB $0A,$0A</td>
+<td class="comment-1" rowspan="1">Movement pattern: 0A.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69f0"></span>69F0</td>
+<td class="instruction">DEFB $18</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69f1"></span>69F1</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="2">Positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69f3"></span>69F3</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="69f5"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 12.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69f5"></span>69F5</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Bonus: a power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69f6"></span>69F6</td>
+<td class="instruction">DEFB $12</td>
+<td class="comment-1" rowspan="1">Enemy type: 12 (see <a href="C400.html#c680">C680</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69f7"></span>69F7</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Number of enemies: 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69f8"></span>69F8</td>
+<td class="instruction">DEFB $0C</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69f9"></span>69F9</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="2">Positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69fb"></span>69FB</td>
+<td class="instruction">DEFB $20,$20</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="69fd"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 13.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69fd"></span>69FD</td>
+<td class="instruction">DEFB $41</td>
+<td class="comment-1" rowspan="1">Bonus: a power-up and 500 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69fe"></span>69FE</td>
+<td class="instruction">DEFB $13</td>
+<td class="comment-1" rowspan="1">Enemy type: 13 (see <a href="C400.html#c6b0">C6B0</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="69ff"></span>69FF</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Number of enemies: 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a00"></span>6A00</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a01"></span>6A01</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Positions.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6a03"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 14.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a03"></span>6A03</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Bonus: 2000 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a04"></span>6A04</td>
+<td class="instruction">DEFB $14</td>
+<td class="comment-1" rowspan="1">Enemy type: 14 (see <a href="C6E0.html">Graphics_LargeEnemy</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a05"></span>6A05</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Number of enemies: 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a06"></span>6A06</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a07"></span>6A07</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Positions.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6a09"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 15.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a09"></span>6A09</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Bonus: 2000 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a0a"></span>6A0A</td>
+<td class="instruction">DEFB $15</td>
+<td class="comment-1" rowspan="1">Enemy type: 15 (see <a href="BC00.html">Graphics_LandscapeTiles</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a0b"></span>6A0B</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Number of enemies: 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a0c"></span>6A0C</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a0d"></span>6A0D</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Positions.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6a0f"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 16.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a0f"></span>6A0F</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Bonus: a power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a10"></span>6A10</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Enemy type: 03 (see <a href="C400.html#c460">C460</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a11"></span>6A11</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Number of enemies: 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a12"></span>6A12</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a13"></span>6A13</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="4">Positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a15"></span>6A15</td>
+<td class="instruction">DEFB $00,$28</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a17"></span>6A17</td>
+<td class="instruction">DEFB $00,$58</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a19"></span>6A19</td>
+<td class="instruction">DEFB $00,$80</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6a1b"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 17.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a1b"></span>6A1B</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Bonus: a power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a1c"></span>6A1C</td>
+<td class="instruction">DEFB $84</td>
+<td class="comment-1" rowspan="1">Enemy type: 04 (see <a href="C400.html#c480">C480</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a1d"></span>6A1D</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Number of enemies: 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a1e"></span>6A1E</td>
+<td class="instruction">DEFB $16,$16</td>
+<td class="comment-1" rowspan="1">Movement pattern: 16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a20"></span>6A20</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a21"></span>6A21</td>
+<td class="instruction">DEFB $B8,$00</td>
+<td class="comment-1" rowspan="3">Positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a23"></span>6A23</td>
+<td class="instruction">DEFB $B8,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a25"></span>6A25</td>
+<td class="instruction">DEFB $B8,$00</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6a27"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 18.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a27"></span>6A27</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Bonus: a power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a28"></span>6A28</td>
+<td class="instruction">DEFB $85</td>
+<td class="comment-1" rowspan="1">Enemy type: 05 (see <a href="C400.html#c4a0">C4A0</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a29"></span>6A29</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Number of enemies: 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a2a"></span>6A2A</td>
+<td class="instruction">DEFB $17,$17</td>
+<td class="comment-1" rowspan="1">Movement pattern: 17.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a2c"></span>6A2C</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a2d"></span>6A2D</td>
+<td class="instruction">DEFB $00,$18</td>
+<td class="comment-1" rowspan="3">Positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a2f"></span>6A2F</td>
+<td class="instruction">DEFB $00,$68</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a31"></span>6A31</td>
+<td class="instruction">DEFB $00,$40</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6a33"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 19.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a33"></span>6A33</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Bonus: a power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a34"></span>6A34</td>
+<td class="instruction">DEFB $87</td>
+<td class="comment-1" rowspan="1">Enemy type: 07 (see <a href="C400.html#c4e0">C4E0</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a35"></span>6A35</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Number of enemies: 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a36"></span>6A36</td>
+<td class="instruction">DEFB $18,$18</td>
+<td class="comment-1" rowspan="1">Movement pattern: 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a38"></span>6A38</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a39"></span>6A39</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="4">Positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a3b"></span>6A3B</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a3d"></span>6A3D</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a3f"></span>6A3F</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6a41"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 1A, which none of the levels use.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a41"></span>6A41</td>
+<td class="instruction">DEFB $40</td>
+<td class="comment-1" rowspan="1">Bonus: a power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a42"></span>6A42</td>
+<td class="instruction">DEFB $88</td>
+<td class="comment-1" rowspan="1">Enemy type: 08 (see <a href="C400.html#c500">C500</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a43"></span>6A43</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Number of enemies: 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a44"></span>6A44</td>
+<td class="instruction">DEFB $19,$19</td>
+<td class="comment-1" rowspan="1">Movement pattern: 19.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a46"></span>6A46</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a47"></span>6A47</td>
+<td class="instruction">DEFB $10,$00</td>
+<td class="comment-1" rowspan="4">Positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a49"></span>6A49</td>
+<td class="instruction">DEFB $00,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a4b"></span>6A4B</td>
+<td class="instruction">DEFB $20,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a4d"></span>6A4D</td>
+<td class="instruction">DEFB $30,$00</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6a4f"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 1B.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a4f"></span>6A4F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Bonus: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a50"></span>6A50</td>
+<td class="instruction">DEFB $8C</td>
+<td class="comment-1" rowspan="1">Enemy type: 0C (see <a href="C400.html#c580">C580</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a51"></span>6A51</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Number of enemies: 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a52"></span>6A52</td>
+<td class="instruction">DEFB $1A,$1A</td>
+<td class="comment-1" rowspan="1">Movement pattern: 1A.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a54"></span>6A54</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a55"></span>6A55</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="4">Positions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a57"></span>6A57</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a59"></span>6A59</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a5b"></span>6A5B</td>
+<td class="instruction">DEFB $00,$00</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6a5d"></span>
+<div class="comments">
+<div class="paragraph">
+Wave 1C.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a5d"></span>6A5D</td>
+<td class="instruction">DEFB $42</td>
+<td class="comment-1" rowspan="1">Bonus: a power-up and 1000 points.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a5e"></span>6A5E</td>
+<td class="instruction">DEFB $95</td>
+<td class="comment-1" rowspan="1">Enemy type: 15 (see <a href="BC00.html">Graphics_LandscapeTiles</a>).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a5f"></span>6A5F</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Number of enemies: 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a60"></span>6A60</td>
+<td class="instruction">DEFB $1B,$1B</td>
+<td class="comment-1" rowspan="1">Movement pattern: 1B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a62"></span>6A62</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Delay between enemies: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6a63"></span>6A63</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Positions.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6926.html">6926</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6943">Map</a></td>
+<td class="next">
+Next: <a href="6A65.html">6A65</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/26947.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

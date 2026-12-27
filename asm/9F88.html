@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 9F88</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 9F88. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 9F88" />
+<meta property="og:description" content="Zynaps: Routine at 9F88. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/9F88.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/9F88.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 9F88",
+"name": "Zynaps: Routine at 9F88",
+"description": "Zynaps: Routine at 9F88. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/9F88.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 9F88"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/9F88.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9F13.html">9F13</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9f88">Map</a></td>
+<td class="next">
+Next: <a href="9FC8.html">9FC8</a>
+</td>
+</tr>
+</table>
+<div class="description">9F88: Object: Enemy</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Moves an enemy, lets it fire and destroys it when it's been hit enough times.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Pointer to the enemy</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateEnemy</td>
+<td class="address-2"><span id="9f88"></span>9F88</td>
+<td class="instruction">LD A,(IY+$04)</td>
+<td class="comment-1" rowspan="5">Jump to <a href="9F88.html#9f9b">Object_UpdateEnemy_Move</a> unless it's a long way off either side of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f8b"></span>9F8B</td>
+<td class="instruction">SUB $0C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f8d"></span>9F8D</td>
+<td class="instruction">JP M,<a href="9F88.html#9f94">Object_UpdateEnemy_Escaped</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f90"></span>9F90</td>
+<td class="instruction">CP $2C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f92"></span>9F92</td>
+<td class="instruction">JR C,<a href="9F88.html#9f9b">Object_UpdateEnemy_Move</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9f94"></span>
+<div class="comments">
+<div class="paragraph">
+The enemy has gone, so the player can't get the bonus for its wave.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateEnemy_Escaped</td>
+<td class="address-2"><span id="9f94"></span>9F94</td>
+<td class="instruction">CALL <a href="994A.html">Count_EscapedEnemy</a></td>
+<td class="comment-1" rowspan="1">Call <a href="994A.html">Count_EscapedEnemy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f97"></span>9F97</td>
+<td class="instruction">CALL <a href="992A.html">Remove_Enemy</a></td>
+<td class="comment-1" rowspan="1">Call <a href="992A.html">Remove_Enemy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f9a"></span>9F9A</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9f9b"></span>
+<div class="comments">
+<div class="paragraph">
+The enemy is still around.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateEnemy_Move</td>
+<td class="address-2"><span id="9f9b"></span>9F9B</td>
+<td class="instruction">CALL <a href="94CB.html">Move_Enemy</a></td>
+<td class="comment-1" rowspan="1">Call <a href="94CB.html">Move_Enemy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f9e"></span>9F9E</td>
+<td class="instruction">CALL <a href="9A13.html">Limit_VerticalPosition</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9A13.html">Limit_VerticalPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fa1"></span>9FA1</td>
+<td class="instruction">CALL <a href="A0EB.html">Fire_EnemyShot</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A0EB.html">Fire_EnemyShot</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fa4"></span>9FA4</td>
+<td class="instruction">LD A,(IY+$0D)</td>
+<td class="comment-1" rowspan="3">Return if this enemy can't be destroyed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fa7"></span>9FA7</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fa8"></span>9FA8</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fa9"></span>9FA9</td>
+<td class="instruction">LD C,(IY+$24)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="9F88.html#9fbb">Object_UpdateEnemy_Destroy</a> if it's been hit by a bomb or the seeker missile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fac"></span>9FAC</td>
+<td class="instruction">LD A,($80E5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9faf"></span>9FAF</td>
+<td class="instruction">AND C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fb0"></span>9FB0</td>
+<td class="instruction">JR NZ,<a href="9F88.html#9fbb">Object_UpdateEnemy_Destroy</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fb2"></span>9FB2</td>
+<td class="instruction">LD A,($80BB)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="80BB.html">EnemiesHit</a> shows that it hasn't been hit by anything else.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fb5"></span>9FB5</td>
+<td class="instruction">AND C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fb6"></span>9FB6</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fb7"></span>9FB7</td>
+<td class="instruction">DEC (IY+$0D)</td>
+<td class="comment-1" rowspan="2">Take one from the hits needed, and return if there are any left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fba"></span>9FBA</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9fbb"></span>
+<div class="comments">
+<div class="paragraph">
+The enemy has been hit enough times.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateEnemy_Destroy</td>
+<td class="address-2"><span id="9fbb"></span>9FBB</td>
+<td class="instruction">CALL <a href="994E.html">Count_DestroyedEnemy</a></td>
+<td class="comment-1" rowspan="1">Call <a href="994E.html">Count_DestroyedEnemy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fbe"></span>9FBE</td>
+<td class="instruction">CALL <a href="A293.html">Start_Explosion</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A293.html">Start_Explosion</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fc1"></span>9FC1</td>
+<td class="instruction">LD A,(IY+$0C)</td>
+<td class="comment-1" rowspan="2">Call <a href="A489.html">Add_Points</a> to add the points for this enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fc4"></span>9FC4</td>
+<td class="instruction">CALL <a href="A489.html">Add_Points</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9fc7"></span>9FC7</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9F13.html">9F13</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9f88">Map</a></td>
+<td class="next">
+Next: <a href="9FC8.html">9FC8</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/40840.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

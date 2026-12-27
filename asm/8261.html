@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Data at 8261</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Data at 8261. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Data at 8261" />
+<meta property="og:description" content="Zynaps: Data at 8261. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/8261.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/8261.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Data at 8261",
+"name": "Zynaps: Data at 8261",
+"description": "Zynaps: Data at 8261. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/8261.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 8261"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/8261.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8231.html">8231</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8261">Map</a></td>
+<td class="next">
+Next: <a href="8516.html">8516</a>
+</td>
+</tr>
+</table>
+<div class="description">8261: Messaging</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The high scores, followed by the text for the rest of the game. The text is shown as it looks when it's printed by <a href="A321.html">Print_Character</a>, which makes the ROM font bolder. On some screens, <a href="A512.html">Interrupt_ColourText</a> also gives each line of the picture its own colour.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8261"></span>
+<div class="comments">
+<div class="paragraph">
+Each high score starts with control codes for the position, followed by the initials and the score. The 1B and 08 print message 08, which is the line of full stops.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_HighScores</td>
+<td class="address-1"><span id="8261"></span>8261</td>
+<td class="instruction">DEFB $04,$06</td>
+<td class="comment-1" rowspan="1">Row: 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8263"></span>8263</td>
+<td class="instruction">DEFB $03,$08</td>
+<td class="comment-1" rowspan="1">Column: 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8265"></span>8265</td>
+<td class="instruction">DEFM "EGO"</td>
+<td class="comment-1" rowspan="1"><img alt="text-ego" src="../images/font/text-ego.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8268"></span>8268</td>
+<td class="instruction">DEFB $1B,$08</td>
+<td class="comment-1" rowspan="1">Print message 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="826a"></span>826A</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="826b"></span>826B</td>
+<td class="instruction">DEFB $00,$06,$80,$00</td>
+<td class="comment-1" rowspan="1">Score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="826f"></span>826F</td>
+<td class="instruction">DEFB $04,$09</td>
+<td class="comment-1" rowspan="1">Row: 09.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8271"></span>8271</td>
+<td class="instruction">DEFB $03,$08</td>
+<td class="comment-1" rowspan="1">Column: 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8273"></span>8273</td>
+<td class="instruction">DEFM "DFR"</td>
+<td class="comment-1" rowspan="1"><img alt="text-dfr" src="../images/font/text-dfr.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8276"></span>8276</td>
+<td class="instruction">DEFB $1B,$08</td>
+<td class="comment-1" rowspan="1">Print message 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8278"></span>8278</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8279"></span>8279</td>
+<td class="instruction">DEFB $00,$02,$50,$00</td>
+<td class="comment-1" rowspan="1">Score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="827d"></span>827D</td>
+<td class="instruction">DEFB $04,$0C</td>
+<td class="comment-1" rowspan="1">Row: 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="827f"></span>827F</td>
+<td class="instruction">DEFB $03,$08</td>
+<td class="comment-1" rowspan="1">Column: 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8281"></span>8281</td>
+<td class="instruction">DEFM "BAV"</td>
+<td class="comment-1" rowspan="1"><img alt="text-bav" src="../images/font/text-bav.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8284"></span>8284</td>
+<td class="instruction">DEFB $1B,$08</td>
+<td class="comment-1" rowspan="1">Print message 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8286"></span>8286</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8287"></span>8287</td>
+<td class="instruction">DEFB $00,$01,$00,$00</td>
+<td class="comment-1" rowspan="1">Score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="828b"></span>828B</td>
+<td class="instruction">DEFB $04,$0F</td>
+<td class="comment-1" rowspan="1">Row: 0F.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="828d"></span>828D</td>
+<td class="instruction">DEFB $03,$08</td>
+<td class="comment-1" rowspan="1">Column: 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="828f"></span>828F</td>
+<td class="instruction">DEFM "HNR"</td>
+<td class="comment-1" rowspan="1"><img alt="text-hnr" src="../images/font/text-hnr.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8292"></span>8292</td>
+<td class="instruction">DEFB $1B,$08</td>
+<td class="comment-1" rowspan="1">Print message 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8294"></span>8294</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8295"></span>8295</td>
+<td class="instruction">DEFB $00,$00,$50,$00</td>
+<td class="comment-1" rowspan="1">Score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8299"></span>8299</td>
+<td class="instruction">DEFB $04,$12</td>
+<td class="comment-1" rowspan="1">Row: 12.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="829b"></span>829B</td>
+<td class="instruction">DEFB $03,$08</td>
+<td class="comment-1" rowspan="1">Column: 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="829d"></span>829D</td>
+<td class="instruction">DEFM "BMR"</td>
+<td class="comment-1" rowspan="1"><img alt="text-bmr" src="../images/font/text-bmr.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82a0"></span>82A0</td>
+<td class="instruction">DEFB $1B,$08</td>
+<td class="comment-1" rowspan="1">Print message 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82a2"></span>82A2</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82a3"></span>82A3</td>
+<td class="instruction">DEFB $00,$00,$10,$00</td>
+<td class="comment-1" rowspan="1">Score.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="82a7"></span>
+<div class="comments">
+<div class="paragraph">
+The colours for the first rows of a screen of text, one for each line. A value of 80 or more means that the next colour is used for that many lines, after taking away 80. The patterns all repeat after their terminators.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Data_TextColours_Title</td>
+<td class="address-1"><span id="82a7"></span>82A7</td>
+<td class="instruction">DEFB $86,$00,$02,$42,$42,$06,$46,$46</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82af"></span>82AF</td>
+<td class="instruction">DEFB $46,$47,$47,$47,$47,$47,$47,$46</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82b7"></span>82B7</td>
+<td class="instruction">DEFB $46,$46,$06,$42,$06,$46,$46,$46</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82bf"></span>82BF</td>
+<td class="instruction">DEFB $47,$47,$47,$47,$88,$00,$07,$07</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82c7"></span>82C7</td>
+<td class="instruction">DEFB $45,$05,$44,$04,$04,$04</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82cd"></span>82CD</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="82ce"></span>
+<div class="comments">
+<div class="paragraph">
+The colours for the rest of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Data_TextColours_Main</td>
+<td class="address-1"><span id="82ce"></span>82CE</td>
+<td class="instruction">DEFB $07,$07,$46,$06,$06,$43,$42,$42</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82d6"></span>82D6</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="82d7"></span>
+<div class="comments">
+<div class="paragraph">
+The colours for the "SELECTIONS" screen, and for a key which has been defined.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Data_TextColours_Selected</td>
+<td class="address-1"><span id="82d7"></span>82D7</td>
+<td class="instruction">DEFB $07,$07,$45,$05,$43,$43,$03,$03</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82df"></span>82DF</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="82e0"></span>
+<div class="comments">
+<div class="paragraph">
+The colours which move behind the number of players.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Data_TextColours_Moving</td>
+<td class="address-1"><span id="82e0"></span>82E0</td>
+<td class="instruction">DEFB $42,$83,$06,$46,$46,$85,$47,$46</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82e8"></span>82E8</td>
+<td class="instruction">DEFB $46,$06,$06,$42,$00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="82ed"></span>
+<div class="comments">
+<div class="paragraph">
+The messages are numbered from 00, and are separated by terminators.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_FirstTerminator</td>
+<td class="address-1"><span id="82ed"></span>82ED</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="82ee"></span>
+<div class="comments">
+<div class="paragraph">
+Message 00: the Zynaps logo.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Logo</td>
+<td class="address-1"><span id="82ee"></span>82EE</td>
+<td class="instruction">DEFB $03,$0D</td>
+<td class="comment-1" rowspan="1">Column: 0D.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82f0"></span>82F0</td>
+<td class="instruction">DEFB $00,$42</td>
+<td class="comment-1" rowspan="1">COLOUR: INK:RED, PAPER:BLACK (BRIGHT).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82f2"></span>82F2</td>
+<td class="instruction">DEFB $80,$81,$82,$83</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82f6"></span>82F6</td>
+<td class="instruction">DEFB $05,$1B</td>
+<td class="comment-1" rowspan="1">Move across: 1B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82f8"></span>82F8</td>
+<td class="instruction">DEFB $00,$46</td>
+<td class="comment-1" rowspan="1">COLOUR: INK:YELLOW, PAPER:BLACK (BRIGHT).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82fa"></span>82FA</td>
+<td class="instruction">DEFB $84,$85,$86,$87,$88,$89,$8A,$8B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8302"></span>8302</td>
+<td class="instruction">DEFB $05,$18</td>
+<td class="comment-1" rowspan="1">Move across: 18.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8304"></span>8304</td>
+<td class="instruction">DEFB $00,$47</td>
+<td class="comment-1" rowspan="1">COLOUR: INK:WHITE, PAPER:BLACK (BRIGHT).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8306"></span>8306</td>
+<td class="instruction">DEFB $8C,$8D,$8E,$8F,$90,$91,$92</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="830d"></span>830D</td>
+<td class="instruction">DEFM " "</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="830e"></span>830E</td>
+<td class="instruction">DEFB $05,$19</td>
+<td class="comment-1" rowspan="1">Move across: 19.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8310"></span>8310</td>
+<td class="instruction">DEFB $00,$46</td>
+<td class="comment-1" rowspan="1">COLOUR: INK:YELLOW, PAPER:BLACK (BRIGHT).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8312"></span>8312</td>
+<td class="instruction">DEFB $93,$94</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8314"></span>8314</td>
+<td class="instruction">DEFM "  "</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8316"></span>8316</td>
+<td class="instruction">DEFB $95</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8317"></span>8317</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8318"></span>
+<div class="comments">
+<div class="paragraph">
+Message 01: the logo at the top of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_LogoAtTop</td>
+<td class="address-1"><span id="8318"></span>8318</td>
+<td class="instruction">DEFB $04,$00</td>
+<td class="comment-1" rowspan="1">Row: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="831a"></span>831A</td>
+<td class="instruction">DEFB $1B,$00</td>
+<td class="comment-1" rowspan="1">Print message 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="831c"></span>831C</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="831d"></span>
+<div class="comments">
+<div class="paragraph">
+Message 02: the Hewson logo.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_HewsonLogo</td>
+<td class="address-1"><span id="831d"></span>831D</td>
+<td class="instruction">DEFB $00,$05</td>
+<td class="comment-1" rowspan="1">COLOUR: INK:CYAN, PAPER:BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="831f"></span>831F</td>
+<td class="instruction">DEFB $03,$0C</td>
+<td class="comment-1" rowspan="1">Column: 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8321"></span>8321</td>
+<td class="instruction">DEFB $9E,$9F,$A0,$A1,$A2,$A3,$A4,$A5</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8329"></span>8329</td>
+<td class="instruction">DEFB $00,$47</td>
+<td class="comment-1" rowspan="1">COLOUR: INK:WHITE, PAPER:BLACK (BRIGHT).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="832b"></span>832B</td>
+<td class="instruction">DEFB $03,$0C</td>
+<td class="comment-1" rowspan="1">Column: 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="832d"></span>832D</td>
+<td class="instruction">DEFB $06,$01</td>
+<td class="comment-1" rowspan="1">Move down: 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="832f"></span>832F</td>
+<td class="instruction">DEFB $A6,$A7,$A8,$A9,$AA,$AB,$AC,$AD</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8337"></span>8337</td>
+<td class="instruction">DEFB $00,$47</td>
+<td class="comment-1" rowspan="1">COLOUR: INK:WHITE, PAPER:BLACK (BRIGHT).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8339"></span>8339</td>
+<td class="instruction">DEFB $03,$0C</td>
+<td class="comment-1" rowspan="1">Column: 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="833b"></span>833B</td>
+<td class="instruction">DEFB $06,$01</td>
+<td class="comment-1" rowspan="1">Move down: 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="833d"></span>833D</td>
+<td class="instruction">DEFB $AE,$AF,$B0,$B1,$B2,$B3,$B4,$B5</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8345"></span>8345</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8346"></span>
+<div class="comments">
+<div class="paragraph">
+Message 03: part of a chain, leaning to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_ChainLeft</td>
+<td class="address-1"><span id="8346"></span>8346</td>
+<td class="instruction">DEFB $96,$97</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8348"></span>8348</td>
+<td class="instruction">DEFB $05,$FE</td>
+<td class="comment-1" rowspan="1">Move across: FE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="834a"></span>834A</td>
+<td class="instruction">DEFB $06,$01</td>
+<td class="comment-1" rowspan="1">Move down: 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="834c"></span>834C</td>
+<td class="instruction">DEFB $98,$99</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="834e"></span>834E</td>
+<td class="instruction">DEFB $05,$FD</td>
+<td class="comment-1" rowspan="1">Move across: FD.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8350"></span>8350</td>
+<td class="instruction">DEFB $06,$01</td>
+<td class="comment-1" rowspan="1">Move down: 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8352"></span>8352</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8353"></span>
+<div class="comments">
+<div class="paragraph">
+Message 04: part of a chain, leaning to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_ChainRight</td>
+<td class="address-1"><span id="8353"></span>8353</td>
+<td class="instruction">DEFB $9A,$9B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8355"></span>8355</td>
+<td class="instruction">DEFB $05,$FE</td>
+<td class="comment-1" rowspan="1">Move across: FE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8357"></span>8357</td>
+<td class="instruction">DEFB $06,$01</td>
+<td class="comment-1" rowspan="1">Move down: 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8359"></span>8359</td>
+<td class="instruction">DEFB $9C,$9D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="835b"></span>835B</td>
+<td class="instruction">DEFM " "</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="835c"></span>835C</td>
+<td class="instruction">DEFB $05,$FE</td>
+<td class="comment-1" rowspan="1">Move across: FE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="835e"></span>835E</td>
+<td class="instruction">DEFB $06,$01</td>
+<td class="comment-1" rowspan="1">Move down: 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8360"></span>8360</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8361"></span>
+<div class="comments">
+<div class="paragraph">
+Message 05: a whole chain, leaning to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_WholeChainLeft</td>
+<td class="address-1"><span id="8361"></span>8361</td>
+<td class="instruction">DEFB $1B,$03</td>
+<td class="comment-1" rowspan="1">Print message 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8363"></span>8363</td>
+<td class="instruction">DEFB $1B,$03</td>
+<td class="comment-1" rowspan="1">Print message 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8365"></span>8365</td>
+<td class="instruction">DEFB $1B,$03</td>
+<td class="comment-1" rowspan="1">Print message 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8367"></span>8367</td>
+<td class="instruction">DEFB $1B,$03</td>
+<td class="comment-1" rowspan="1">Print message 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8369"></span>8369</td>
+<td class="instruction">DEFB $1B,$03</td>
+<td class="comment-1" rowspan="1">Print message 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="836b"></span>836B</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="836c"></span>
+<div class="comments">
+<div class="paragraph">
+Message 06: a whole chain, leaning to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_WholeChainRight</td>
+<td class="address-1"><span id="836c"></span>836C</td>
+<td class="instruction">DEFB $1B,$04</td>
+<td class="comment-1" rowspan="1">Print message 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="836e"></span>836E</td>
+<td class="instruction">DEFB $1B,$04</td>
+<td class="comment-1" rowspan="1">Print message 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8370"></span>8370</td>
+<td class="instruction">DEFB $1B,$04</td>
+<td class="comment-1" rowspan="1">Print message 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8372"></span>8372</td>
+<td class="instruction">DEFB $1B,$04</td>
+<td class="comment-1" rowspan="1">Print message 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8374"></span>8374</td>
+<td class="instruction">DEFB $1B,$04</td>
+<td class="comment-1" rowspan="1">Print message 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8376"></span>8376</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8377"></span>
+<div class="comments">
+<div class="paragraph">
+Message 07: the background for the title screen and high scores, with both logos and the chains.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Background</td>
+<td class="address-1"><span id="8377"></span>8377</td>
+<td class="instruction">DEFB $03,$0C</td>
+<td class="comment-1" rowspan="1">Column: 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8379"></span>8379</td>
+<td class="instruction">DEFB $04,$02</td>
+<td class="comment-1" rowspan="1">Row: 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="837b"></span>837B</td>
+<td class="instruction">DEFB $1B,$05</td>
+<td class="comment-1" rowspan="1">Print message 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="837d"></span>837D</td>
+<td class="instruction">DEFB $03,$12</td>
+<td class="comment-1" rowspan="1">Column: 12.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="837f"></span>837F</td>
+<td class="instruction">DEFB $04,$02</td>
+<td class="comment-1" rowspan="1">Row: 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8381"></span>8381</td>
+<td class="instruction">DEFB $1B,$06</td>
+<td class="comment-1" rowspan="1">Print message 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8383"></span>8383</td>
+<td class="instruction">DEFB $03,$08</td>
+<td class="comment-1" rowspan="1">Column: 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8385"></span>8385</td>
+<td class="instruction">DEFB $04,$0C</td>
+<td class="comment-1" rowspan="1">Row: 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8387"></span>8387</td>
+<td class="instruction">DEFB $1B,$06</td>
+<td class="comment-1" rowspan="1">Print message 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8389"></span>8389</td>
+<td class="instruction">DEFB $03,$16</td>
+<td class="comment-1" rowspan="1">Column: 16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="838b"></span>838B</td>
+<td class="instruction">DEFB $04,$0C</td>
+<td class="comment-1" rowspan="1">Row: 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="838d"></span>838D</td>
+<td class="instruction">DEFB $1B,$05</td>
+<td class="comment-1" rowspan="1">Print message 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="838f"></span>838F</td>
+<td class="instruction">DEFB $1B,$01</td>
+<td class="comment-1" rowspan="1">Print message 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8391"></span>8391</td>
+<td class="instruction">DEFB $04,$14</td>
+<td class="comment-1" rowspan="1">Row: 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8393"></span>8393</td>
+<td class="instruction">DEFB $1B,$00</td>
+<td class="comment-1" rowspan="1">Print message 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8395"></span>8395</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8396"></span>
+<div class="comments">
+<div class="paragraph">
+Message 08: the line of full stops for each high score.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_ScoreFullStops</td>
+<td class="address-1"><span id="8396"></span>8396</td>
+<td class="instruction">DEFB $00,$45</td>
+<td class="comment-1" rowspan="1">COLOUR: INK:CYAN, PAPER:BLACK (BRIGHT).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8398"></span>8398</td>
+<td class="instruction">DEFM "....."</td>
+<td class="comment-1" rowspan="1"><img alt="text-full-stops" src="../images/font/text-full-stops.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="839d"></span>839D</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="839e"></span>
+<div class="comments">
+<div class="paragraph">
+Message 09: the name of CAPS SHIFT.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_CapsShift</td>
+<td class="address-1"><span id="839e"></span>839E</td>
+<td class="instruction">DEFM "CS"</td>
+<td class="comment-1" rowspan="1"><img alt="text-cs" src="../images/font/text-cs.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83a0"></span>83A0</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="83a1"></span>
+<div class="comments">
+<div class="paragraph">
+Message 0A: the name of SYMBOL SHIFT.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_SymbolShift</td>
+<td class="address-1"><span id="83a1"></span>83A1</td>
+<td class="instruction">DEFM "SS"</td>
+<td class="comment-1" rowspan="1"><img alt="text-ss" src="../images/font/text-ss.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83a3"></span>83A3</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="83a4"></span>
+<div class="comments">
+<div class="paragraph">
+Message 0B: the name of SPACE.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Space</td>
+<td class="address-1"><span id="83a4"></span>83A4</td>
+<td class="instruction">DEFM "SP"</td>
+<td class="comment-1" rowspan="1"><img alt="text-sp" src="../images/font/text-sp.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83a6"></span>83A6</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="83a7"></span>
+<div class="comments">
+<div class="paragraph">
+Message 0C: the name of ENTER.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Enter</td>
+<td class="address-1"><span id="83a7"></span>83A7</td>
+<td class="instruction">DEFM "EN"</td>
+<td class="comment-1" rowspan="1"><img alt="text-en" src="../images/font/text-en.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83a9"></span>83A9</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="83aa"></span>
+<div class="comments">
+<div class="paragraph">
+Message 0D: the heading for defining the keys.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_KeyboardDefinition</td>
+<td class="address-1"><span id="83aa"></span>83AA</td>
+<td class="instruction">DEFB $04,$00</td>
+<td class="comment-1" rowspan="1">Row: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83ac"></span>83AC</td>
+<td class="instruction">DEFB $1B,$00</td>
+<td class="comment-1" rowspan="1">Print message 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83ae"></span>83AE</td>
+<td class="instruction">DEFB $03,$06</td>
+<td class="comment-1" rowspan="1">Column: 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83b0"></span>83B0</td>
+<td class="instruction">DEFB $04,$05</td>
+<td class="comment-1" rowspan="1">Row: 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83b2"></span>83B2</td>
+<td class="instruction">DEFM "KEYBOARD  DEFINITION"</td>
+<td class="comment-1" rowspan="1"><img alt="text-keyboard-definition" src="../images/font/text-keyboard-definition.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83c6"></span>83C6</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="83c7"></span>
+<div class="comments">
+<div class="paragraph">
+Message 0E: fire.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Fire</td>
+<td class="address-1"><span id="83c7"></span>83C7</td>
+<td class="instruction">DEFB $03,$09</td>
+<td class="comment-1" rowspan="1">Column: 09.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83c9"></span>83C9</td>
+<td class="instruction">DEFB $06,$03</td>
+<td class="comment-1" rowspan="1">Move down: 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83cb"></span>83CB</td>
+<td class="instruction">DEFM "FIRE"</td>
+<td class="comment-1" rowspan="1"><img alt="text-fire" src="../images/font/text-fire.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83cf"></span>83CF</td>
+<td class="instruction">DEFB $03,$16</td>
+<td class="comment-1" rowspan="1">Column: 16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83d1"></span>83D1</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="83d2"></span>
+<div class="comments">
+<div class="paragraph">
+Message 0F: up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Up</td>
+<td class="address-1"><span id="83d2"></span>83D2</td>
+<td class="instruction">DEFB $03,$09</td>
+<td class="comment-1" rowspan="1">Column: 09.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83d4"></span>83D4</td>
+<td class="instruction">DEFB $06,$03</td>
+<td class="comment-1" rowspan="1">Move down: 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83d6"></span>83D6</td>
+<td class="instruction">DEFM "UP"</td>
+<td class="comment-1" rowspan="1"><img alt="text-up" src="../images/font/text-up.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83d8"></span>83D8</td>
+<td class="instruction">DEFB $03,$16</td>
+<td class="comment-1" rowspan="1">Column: 16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83da"></span>83DA</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="83db"></span>
+<div class="comments">
+<div class="paragraph">
+Message 10: down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Down</td>
+<td class="address-1"><span id="83db"></span>83DB</td>
+<td class="instruction">DEFB $03,$09</td>
+<td class="comment-1" rowspan="1">Column: 09.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83dd"></span>83DD</td>
+<td class="instruction">DEFB $06,$03</td>
+<td class="comment-1" rowspan="1">Move down: 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83df"></span>83DF</td>
+<td class="instruction">DEFM "DOWN"</td>
+<td class="comment-1" rowspan="1"><img alt="text-down" src="../images/font/text-down.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83e3"></span>83E3</td>
+<td class="instruction">DEFB $03,$16</td>
+<td class="comment-1" rowspan="1">Column: 16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83e5"></span>83E5</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="83e6"></span>
+<div class="comments">
+<div class="paragraph">
+Message 11: left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Left</td>
+<td class="address-1"><span id="83e6"></span>83E6</td>
+<td class="instruction">DEFB $03,$09</td>
+<td class="comment-1" rowspan="1">Column: 09.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83e8"></span>83E8</td>
+<td class="instruction">DEFB $06,$03</td>
+<td class="comment-1" rowspan="1">Move down: 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83ea"></span>83EA</td>
+<td class="instruction">DEFM "LEFT"</td>
+<td class="comment-1" rowspan="1"><img alt="text-left" src="../images/font/text-left.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83ee"></span>83EE</td>
+<td class="instruction">DEFB $03,$16</td>
+<td class="comment-1" rowspan="1">Column: 16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83f0"></span>83F0</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="83f1"></span>
+<div class="comments">
+<div class="paragraph">
+Message 12: right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Right</td>
+<td class="address-1"><span id="83f1"></span>83F1</td>
+<td class="instruction">DEFB $03,$09</td>
+<td class="comment-1" rowspan="1">Column: 09.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83f3"></span>83F3</td>
+<td class="instruction">DEFB $06,$03</td>
+<td class="comment-1" rowspan="1">Move down: 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83f5"></span>83F5</td>
+<td class="instruction">DEFM "RIGHT"</td>
+<td class="comment-1" rowspan="1"><img alt="text-right" src="../images/font/text-right.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83fa"></span>83FA</td>
+<td class="instruction">DEFB $03,$16</td>
+<td class="comment-1" rowspan="1">Column: 16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83fc"></span>83FC</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="83fd"></span>
+<div class="comments">
+<div class="paragraph">
+Message 13: the number of players.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Selections</td>
+<td class="address-1"><span id="83fd"></span>83FD</td>
+<td class="instruction">DEFB $04,$00</td>
+<td class="comment-1" rowspan="1">Row: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="83ff"></span>83FF</td>
+<td class="instruction">DEFB $1B,$00</td>
+<td class="comment-1" rowspan="1">Print message 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8401"></span>8401</td>
+<td class="instruction">DEFB $03,$0B</td>
+<td class="comment-1" rowspan="1">Column: 0B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8403"></span>8403</td>
+<td class="instruction">DEFB $04,$05</td>
+<td class="comment-1" rowspan="1">Row: 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8405"></span>8405</td>
+<td class="instruction">DEFM "SELECTIONS"</td>
+<td class="comment-1" rowspan="1"><img alt="text-selections" src="../images/font/text-selections.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="840f"></span>840F</td>
+<td class="instruction">DEFB $04,$09</td>
+<td class="comment-1" rowspan="1">Row: 09.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8411"></span>8411</td>
+<td class="instruction">DEFB $03,$0C</td>
+<td class="comment-1" rowspan="1">Column: 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8413"></span>8413</td>
+<td class="instruction">DEFM "1 PLAYER"</td>
+<td class="comment-1" rowspan="1"><img alt="text-1-player" src="../images/font/text-1-player.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="841b"></span>841B</td>
+<td class="instruction">DEFB $04,$0D</td>
+<td class="comment-1" rowspan="1">Row: 0D.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="841d"></span>841D</td>
+<td class="instruction">DEFB $03,$0B</td>
+<td class="comment-1" rowspan="1">Column: 0B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="841f"></span>841F</td>
+<td class="instruction">DEFM "2  PLAYERS"</td>
+<td class="comment-1" rowspan="1"><img alt="text-2-players" src="../images/font/text-2-players.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8429"></span>8429</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="842a"></span>
+<div class="comments">
+<div class="paragraph">
+Message 14: the name under "BY" on the title screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_DominicRobinson</td>
+<td class="address-1"><span id="842a"></span>842A</td>
+<td class="instruction">DEFB $00,$46</td>
+<td class="comment-1" rowspan="1">COLOUR: INK:YELLOW, PAPER:BLACK (BRIGHT).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="842c"></span>842C</td>
+<td class="instruction">DEFB $03,$08</td>
+<td class="comment-1" rowspan="1">Column: 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="842e"></span>842E</td>
+<td class="instruction">DEFB $06,$01</td>
+<td class="comment-1" rowspan="1">Move down: 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8430"></span>8430</td>
+<td class="instruction">DEFM "DOMINIC ROBINSON"</td>
+<td class="comment-1" rowspan="1"><img alt="text-dominic-robinson" src="../images/font/text-dominic-robinson.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8440"></span>8440</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8441"></span>
+<div class="comments">
+<div class="paragraph">
+Message 15: the title screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_TitleScreen</td>
+<td class="address-1"><span id="8441"></span>8441</td>
+<td class="instruction">DEFB $00,$42</td>
+<td class="comment-1" rowspan="1">COLOUR: INK:RED, PAPER:BLACK (BRIGHT).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8443"></span>8443</td>
+<td class="instruction">DEFB $1B,$07</td>
+<td class="comment-1" rowspan="1">Print message 07.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8445"></span>8445</td>
+<td class="instruction">DEFB $00,$05</td>
+<td class="comment-1" rowspan="1">COLOUR: INK:CYAN, PAPER:BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8447"></span>8447</td>
+<td class="instruction">DEFB $03,$0F</td>
+<td class="comment-1" rowspan="1">Column: 0F.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8449"></span>8449</td>
+<td class="instruction">DEFB $04,$05</td>
+<td class="comment-1" rowspan="1">Row: 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="844b"></span>844B</td>
+<td class="instruction">DEFM "BY"</td>
+<td class="comment-1" rowspan="1"><img alt="text-by" src="../images/font/text-by.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="844d"></span>844D</td>
+<td class="instruction">DEFB $1B,$14</td>
+<td class="comment-1" rowspan="1">Print message 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="844f"></span>844F</td>
+<td class="instruction">DEFB $04,$08</td>
+<td class="comment-1" rowspan="1">Row: 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8451"></span>8451</td>
+<td class="instruction">DEFB $1B,$02</td>
+<td class="comment-1" rowspan="1">Print message 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8453"></span>8453</td>
+<td class="instruction">DEFB $00,$05</td>
+<td class="comment-1" rowspan="1">COLOUR: INK:CYAN, PAPER:BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8455"></span>8455</td>
+<td class="instruction">DEFB $03,$0C</td>
+<td class="comment-1" rowspan="1">Column: 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8457"></span>8457</td>
+<td class="instruction">DEFB $04,$0C</td>
+<td class="comment-1" rowspan="1">Row: 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8459"></span>8459</td>
+<td class="instruction">DEFM "GRAPHICS"</td>
+<td class="comment-1" rowspan="1"><img alt="text-graphics" src="../images/font/text-graphics.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8461"></span>8461</td>
+<td class="instruction">DEFB $00,$46</td>
+<td class="comment-1" rowspan="1">COLOUR: INK:YELLOW, PAPER:BLACK (BRIGHT).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8463"></span>8463</td>
+<td class="instruction">DEFB $03,$0B</td>
+<td class="comment-1" rowspan="1">Column: 0B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8465"></span>8465</td>
+<td class="instruction">DEFB $06,$01</td>
+<td class="comment-1" rowspan="1">Move down: 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8467"></span>8467</td>
+<td class="instruction">DEFM "STEVE CROW"</td>
+<td class="comment-1" rowspan="1"><img alt="text-steve-crow" src="../images/font/text-steve-crow.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8471"></span>8471</td>
+<td class="instruction">DEFB $1B,$14</td>
+<td class="comment-1" rowspan="1">Print message 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8473"></span>8473</td>
+<td class="instruction">DEFB $00,$05</td>
+<td class="comment-1" rowspan="1">COLOUR: INK:CYAN, PAPER:BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8475"></span>8475</td>
+<td class="instruction">DEFB $03,$0D</td>
+<td class="comment-1" rowspan="1">Column: 0D.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8477"></span>8477</td>
+<td class="instruction">DEFB $04,$10</td>
+<td class="comment-1" rowspan="1">Row: 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8479"></span>8479</td>
+<td class="instruction">DEFM "MUSIC"</td>
+<td class="comment-1" rowspan="1"><img alt="text-music" src="../images/font/text-music.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="847e"></span>847E</td>
+<td class="instruction">DEFB $00,$46</td>
+<td class="comment-1" rowspan="1">COLOUR: INK:YELLOW, PAPER:BLACK (BRIGHT).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8480"></span>8480</td>
+<td class="instruction">DEFB $03,$0A</td>
+<td class="comment-1" rowspan="1">Column: 0A.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8482"></span>8482</td>
+<td class="instruction">DEFB $06,$01</td>
+<td class="comment-1" rowspan="1">Move down: 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8484"></span>8484</td>
+<td class="instruction">DEFM "STEVE TURNER"</td>
+<td class="comment-1" rowspan="1"><img alt="text-steve-turner" src="../images/font/text-steve-turner.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8490"></span>8490</td>
+<td class="instruction">DEFB $00,$03</td>
+<td class="comment-1" rowspan="1">COLOUR: INK:MAGENTA, PAPER:BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8492"></span>8492</td>
+<td class="instruction">DEFB $03,$00</td>
+<td class="comment-1" rowspan="1">Column: 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8494"></span>8494</td>
+<td class="instruction">DEFB $04,$17</td>
+<td class="comment-1" rowspan="1">Row: 17.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8496"></span>8496</td>
+<td class="instruction">DEFM "COPYRIGHT"</td>
+<td class="comment-1" rowspan="1"><img alt="text-copyright" src="../images/font/text-copyright.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="849f"></span>849F</td>
+<td class="instruction">DEFB $03,$15</td>
+<td class="comment-1" rowspan="1">Column: 15.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="84a1"></span>84A1</td>
+<td class="instruction">DEFM "HEWSON 1987"</td>
+<td class="comment-1" rowspan="1"><img alt="text-hewson-1987" src="../images/font/text-hewson-1987.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="84ac"></span>84AC</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="84ad"></span>
+<div class="comments">
+<div class="paragraph">
+Message 16: the high scores screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_HighScoreScreen</td>
+<td class="address-1"><span id="84ad"></span>84AD</td>
+<td class="instruction">DEFB $00,$42</td>
+<td class="comment-1" rowspan="1">COLOUR: INK:RED, PAPER:BLACK (BRIGHT).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="84af"></span>84AF</td>
+<td class="instruction">DEFB $1B,$07</td>
+<td class="comment-1" rowspan="1">Print message 07.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="84b1"></span>84B1</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="84b2"></span>
+<div class="comments">
+<div class="paragraph">
+Message 17: the player number.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Player</td>
+<td class="address-1"><span id="84b2"></span>84B2</td>
+<td class="instruction">DEFB $03,$0C</td>
+<td class="comment-1" rowspan="1">Column: 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="84b4"></span>84B4</td>
+<td class="instruction">DEFM "PLAYER "</td>
+<td class="comment-1" rowspan="1"><img alt="text-player" src="../images/font/text-player.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="84bb"></span>
+<div class="comments">
+<div class="paragraph">
+The number is replaced by <a href="B023.html">Start_Life</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_PlayerNumber</td>
+<td class="address-1"><span id="84bb"></span>84BB</td>
+<td class="instruction">DEFM "n"</td>
+<td class="comment-1" rowspan="1"><img alt="text-player-number" src="../images/font/text-player-number.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="84bc"></span>84BC</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="84bd"></span>
+<div class="comments">
+<div class="paragraph">
+Message 18: shown before each life.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_PrepareForCombat</td>
+<td class="address-1"><span id="84bd"></span>84BD</td>
+<td class="instruction">DEFB $04,$09</td>
+<td class="comment-1" rowspan="1">Row: 09.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="84bf"></span>84BF</td>
+<td class="instruction">DEFB $03,$07</td>
+<td class="comment-1" rowspan="1">Column: 07.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="84c1"></span>84C1</td>
+<td class="instruction">DEFM "PREPARE FOR COMBAT"</td>
+<td class="comment-1" rowspan="1"><img alt="text-prepare-for-combat" src="../images/font/text-prepare-for-combat.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="84d3"></span>84D3</td>
+<td class="instruction">DEFB $04,$0B</td>
+<td class="comment-1" rowspan="1">Row: 0B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="84d5"></span>84D5</td>
+<td class="instruction">DEFB $1B,$17</td>
+<td class="comment-1" rowspan="1">Print message 17.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="84d7"></span>84D7</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="84d8"></span>
+<div class="comments">
+<div class="paragraph">
+Message 19: the heading for a new high score.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_RoleOfHonour</td>
+<td class="address-1"><span id="84d8"></span>84D8</td>
+<td class="instruction">DEFB $1B,$00</td>
+<td class="comment-1" rowspan="1">Print message 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="84da"></span>84DA</td>
+<td class="instruction">DEFB $04,$05</td>
+<td class="comment-1" rowspan="1">Row: 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="84dc"></span>84DC</td>
+<td class="instruction">DEFB $03,$09</td>
+<td class="comment-1" rowspan="1">Column: 09.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="84de"></span>84DE</td>
+<td class="instruction">DEFM "ROLE OF HONOUR"</td>
+<td class="comment-1" rowspan="1"><img alt="text-role-of-honour" src="../images/font/text-role-of-honour.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="84ec"></span>84EC</td>
+<td class="instruction">DEFB $04,$09</td>
+<td class="comment-1" rowspan="1">Row: 09.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="84ee"></span>84EE</td>
+<td class="instruction">DEFB $1B,$17</td>
+<td class="comment-1" rowspan="1">Print message 17.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="84f0"></span>84F0</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="84f1"></span>
+<div class="comments">
+<div class="paragraph">
+Message 1A: when a score isn't good enough.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Unranked</td>
+<td class="address-1"><span id="84f1"></span>84F1</td>
+<td class="instruction">DEFB $04,$0B</td>
+<td class="comment-1" rowspan="1">Row: 0B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="84f3"></span>84F3</td>
+<td class="instruction">DEFB $03,$0C</td>
+<td class="comment-1" rowspan="1">Column: 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="84f5"></span>84F5</td>
+<td class="instruction">DEFM "UNRANKED"</td>
+<td class="comment-1" rowspan="1"><img alt="text-unranked" src="../images/font/text-unranked.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="84fd"></span>84FD</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="84fe"></span>
+<div class="comments">
+<div class="paragraph">
+Message 1B: when a score is good enough.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_EnterYourInitials</td>
+<td class="address-1"><span id="84fe"></span>84FE</td>
+<td class="instruction">DEFB $04,$0B</td>
+<td class="comment-1" rowspan="1">Row: 0B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8500"></span>8500</td>
+<td class="instruction">DEFB $03,$06</td>
+<td class="comment-1" rowspan="1">Column: 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8502"></span>8502</td>
+<td class="instruction">DEFM "ENTER YOUR INITIALS"</td>
+<td class="comment-1" rowspan="1"><img alt="text-enter-your-initials" src="../images/font/text-enter-your-initials.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8515"></span>8515</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8231.html">8231</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8261">Map</a></td>
+<td class="next">
+Next: <a href="8516.html">8516</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/33377.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

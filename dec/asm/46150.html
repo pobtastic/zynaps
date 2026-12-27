@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 46150</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 46150. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 46150" />
+<meta property="og:description" content="Zynaps: Routine at 46150. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/46150.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/46150.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 46150",
+"name": "Zynaps: Routine at 46150",
+"description": "Zynaps: Routine at 46150. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/46150.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 46150"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/46150.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45836.html">45836</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46150">Map</a></td>
+<td class="next">
+Next: <a href="46249.html">46249</a>
+</td>
+</tr>
+</table>
+<div class="description">46150: Play Title Music</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="45205.html">Show_TitleScreen</a>.
+</div>
+<div class="paragraph">
+Plays the music for the title screen, with two notes at once. It stops early if the player presses fire or any key from "1" to "5".
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46150"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/title-music.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/title-music.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_TitleMusic</td>
+<td class="address-2"><span id="46150"></span>46150</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts, as they would spoil the sound.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46151"></span>46151</td>
+<td class="instruction">LD HL,65308</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="65308.html">Table_TitleMusicPhrases</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46154"></span>46154</td>
+<td class="instruction">LD B,7</td>
+<td class="comment-1" rowspan="1">Set a counter for 7 phrases.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46156"></span>
+<div class="comments">
+<div class="paragraph">
+Phrases can be used more than once, so the music is a list of their addresses.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_TitleMusic_Phrase</td>
+<td class="address-2"><span id="46156"></span>46156</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the address of the next phrase.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46157"></span>46157</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46158"></span>46158</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46159"></span>46159</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label">Play_TitleMusic_Loop</td>
+<td class="address-2"><span id="46160"></span>46160</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="3">Call <a href="42824.html">Test_Fire</a>, using the shadow registers to protect the music pointers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46161"></span>46161</td>
+<td class="instruction">CALL <a href="42824.html">Test_Fire</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46164"></span>46164</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46165"></span>46165</td>
+<td class="instruction">JR C,<a href="46150.html#46247">Play_TitleMusic_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46150.html#46247">Play_TitleMusic_Finish</a> if fire is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46167"></span>46167</td>
+<td class="instruction">LD A,247</td>
+<td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
+<tr>
+<th colspan="1" rowspan="2">Port Number</th>
+<th colspan="5" rowspan="1">Bit</th>
+</tr>
+<tr>
+<th colspan="1" rowspan="1">0</th>
+<th colspan="1" rowspan="1">1</th>
+<th colspan="1" rowspan="1">2</th>
+<th colspan="1" rowspan="1">3</th>
+<th colspan="1" rowspan="1">4</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">247</td>
+<td class="centre" colspan="1" rowspan="1">1</td>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="centre" colspan="1" rowspan="1">3</td>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="centre" colspan="1" rowspan="1">5</td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46169"></span>46169</td>
+<td class="instruction">IN A,(254)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46171"></span>46171</td>
+<td class="instruction">CPL</td>
+<td class="comment-1" rowspan="1">Flip the bits, so that they're set for keys which are being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46172"></span>46172</td>
+<td class="instruction">AND %00011111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46174"></span>46174</td>
+<td class="instruction">JR NZ,<a href="46150.html#46247">Play_TitleMusic_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46150.html#46247">Play_TitleMusic_Finish</a> if any of the keys are being pressed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46176"></span>
+<div class="comments">
+<div class="paragraph">
+A length can come before any note, so there might be more than one byte to read.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_TitleMusic_Next</td>
+<td class="address-2"><span id="46176"></span>46176</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="46150.html#46245">Play_TitleMusic_NextPhrase</a> if this is the end of the phrase.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46177"></span>46177</td>
+<td class="instruction">CP 255</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46179"></span>46179</td>
+<td class="instruction">JR Z,<a href="46150.html#46245">Play_TitleMusic_NextPhrase</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46181"></span>46181</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1">Move to the next byte of the phrase.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46182"></span>46182</td>
+<td class="instruction">CP 192</td>
+<td class="comment-1" rowspan="2">Jump to <a href="46150.html#46195">Play_TitleMusic_Note</a> if this is a note.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46184"></span>46184</td>
+<td class="instruction">JR C,<a href="46150.html#46195">Play_TitleMusic_Note</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46186"></span>
+<div class="comments">
+<div class="paragraph">
+Anything from 192 upwards sets the length of the notes which follow.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46186"></span>46186</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="5">Write the lower half of the byte multiplied by 16 to *<a href="46253.html#46254">TitleMusic_NoteLength_High</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46187"></span>46187</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46188"></span>46188</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46189"></span>46189</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46190"></span>46190</td>
+<td class="instruction">LD (46254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46193"></span>46193</td>
+<td class="instruction">JR <a href="46150.html#46176">Play_TitleMusic_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46150.html#46176">Play_TitleMusic_Next</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46195"></span>
+<div class="comments">
+<div class="paragraph">
+Play one note. The two sounds have slightly different pitches, which makes it sound fuller.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_TitleMusic_Note</td>
+<td class="address-2"><span id="46195"></span>46195</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="3">Stash the phrase list pointer, phrase pointer and phrase counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46196"></span>46196</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46197"></span>46197</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46198"></span>46198</td>
+<td class="instruction">LD HL,65281</td>
+<td class="comment-1" rowspan="5">Look up the pitch of the note from <a href="65281.html">Table_TitleMusicPitches</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46201"></span>46201</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46202"></span>46202</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46204"></span>46204</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46205"></span>46205</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46206"></span>46206</td>
+<td class="instruction">LD C,B</td>
+<td class="comment-1" rowspan="2">Make the second pitch one lower than the first.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46207"></span>46207</td>
+<td class="instruction">INC C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46208"></span>46208</td>
+<td class="instruction">LD DE,(46253)</td>
+<td class="comment-1" rowspan="1">Load the length of the note from *<a href="46253.html">TitleMusic_NoteLength</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46212"></span>46212</td>
+<td class="instruction">LD H,B</td>
+<td class="comment-1" rowspan="2">Set the counter for the first pitch, and start with the speaker off.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46213"></span>46213</td>
+<td class="instruction">XOR A</td>
+</tr>
+<tr>
+<td class="asm-label">Play_TitleMusic_NoteLoop</td>
+<td class="address-2"><span id="46214"></span>46214</td>
+<td class="instruction">DEC H</td>
+<td class="comment-1" rowspan="2">Decrease the first pitch counter, and jump to <a href="46150.html#46220">Play_TitleMusic_SecondPitch</a> unless it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46215"></span>46215</td>
+<td class="instruction">JR NZ,<a href="46150.html#46220">Play_TitleMusic_SecondPitch</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46217"></span>46217</td>
+<td class="instruction">OR %00010000</td>
+<td class="comment-1" rowspan="1">Set bit 4, for the speaker.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46219"></span>46219</td>
+<td class="instruction">LD H,B</td>
+<td class="comment-1" rowspan="1">Reset the first pitch counter.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46220"></span>
+<div class="comments">
+<div class="paragraph">
+The two pitches are counted separately, which is how both can be heard.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_TitleMusic_SecondPitch</td>
+<td class="address-2"><span id="46220"></span>46220</td>
+<td class="instruction">DEC L</td>
+<td class="comment-1" rowspan="2">Decrease the second pitch counter, and jump to <a href="46150.html#46226">Play_TitleMusic_Speaker</a> unless it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46221"></span>46221</td>
+<td class="instruction">JR NZ,<a href="46150.html#46226">Play_TitleMusic_Speaker</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46223"></span>46223</td>
+<td class="instruction">OR %00010000</td>
+<td class="comment-1" rowspan="1">Set bit 4, for the speaker.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46225"></span>46225</td>
+<td class="instruction">LD L,C</td>
+<td class="comment-1" rowspan="1">Reset the second pitch counter.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46226"></span>
+<div class="comments">
+<div class="paragraph">
+Either pitch can set the bit for the speaker.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_TitleMusic_Speaker</td>
+<td class="address-2"><span id="46226"></span>46226</td>
+<td class="instruction">ADD A,8</td>
+<td class="comment-1" rowspan="1">Add 8, which carries into bit 4 if bit 3 was already set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46228"></span>46228</td>
+<td class="instruction">AND %00010000</td>
+<td class="comment-1" rowspan="1">Keep only bit 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46230"></span>46230</td>
+<td class="instruction">OUT (254),A</td>
+<td class="comment-1" rowspan="1">Send it to the speaker.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46232"></span>46232</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1">Move the bit down, so that each click lasts for two passes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46234"></span>46234</td>
+<td class="instruction">DEC E</td>
+<td class="comment-1" rowspan="4">Decrease the length and loop back to <a href="46150.html#46214">Play_TitleMusic_NoteLoop</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46235"></span>46235</td>
+<td class="instruction">JR NZ,<a href="46150.html#46214">Play_TitleMusic_NoteLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46237"></span>46237</td>
+<td class="instruction">DEC D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46238"></span>46238</td>
+<td class="instruction">JR NZ,<a href="46150.html#46214">Play_TitleMusic_NoteLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46240"></span>46240</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="3">Restore the phrase counter, phrase pointer and phrase list pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46241"></span>46241</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46242"></span>46242</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46243"></span>46243</td>
+<td class="instruction">JR <a href="46150.html#46160">Play_TitleMusic_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46150.html#46160">Play_TitleMusic_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46245"></span>
+<div class="comments">
+<div class="paragraph">
+The phrase has ended.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_TitleMusic_NextPhrase</td>
+<td class="address-2"><span id="46245"></span>46245</td>
+<td class="instruction">DJNZ <a href="46150.html#46156">Play_TitleMusic_Phrase</a></td>
+<td class="comment-1" rowspan="1">Decrease the phrase counter and loop back to <a href="46150.html#46156">Play_TitleMusic_Phrase</a> until the music has finished.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46247"></span>
+<div class="comments">
+<div class="paragraph">
+The music has either finished or been stopped.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_TitleMusic_Finish</td>
+<td class="address-2"><span id="46247"></span>46247</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46248"></span>46248</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45836.html">45836</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46150">Map</a></td>
+<td class="next">
+Next: <a href="46249.html">46249</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/B446.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

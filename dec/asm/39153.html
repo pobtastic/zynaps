@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 39153</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 39153. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 39153" />
+<meta property="og:description" content="Zynaps: Routine at 39153. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/39153.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/39153.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 39153",
+"name": "Zynaps: Routine at 39153",
+"description": "Zynaps: Routine at 39153. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/39153.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 39153"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/39153.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39071.html">39071</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39153">Map</a></td>
+<td class="next">
+Next: <a href="39210.html">39210</a>
+</td>
+</tr>
+</table>
+<div class="description">39153: Set Speed</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="38419.html">Movement_SetDirection</a>, <a href="38502.html">Movement_RandomDirection</a>, <a href="38553.html">Movement_AimAtShip</a>, <a href="38626.html">Movement_Chase</a>, <a href="40190.html">Fire_SeekerMissile</a> and <a href="41195.html">Fire_EnemyShot</a>.
+</div>
+<div class="paragraph">
+Works out how far an object should move across and down, from its direction and speed.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Direction</td>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Speed</td>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Pointer to the object</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Speed</td>
+<td class="address-2"><span id="39153"></span>39153</td>
+<td class="instruction">LD C,B</td>
+<td class="comment-1" rowspan="2">Keep the speed, and stash the direction on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39154"></span>39154</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39155"></span>39155</td>
+<td class="instruction">LD HL,33092</td>
+<td class="comment-1" rowspan="9">Fetch the distance for this direction from <a href="33092.html">Table_Sine</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39158"></span>39158</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39159"></span>39159</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39161"></span>39161</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39162"></span>39162</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39163"></span>39163</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39164"></span>39164</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39165"></span>39165</td>
+<td class="instruction">SBC A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39166"></span>39166</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39167"></span>39167</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="1">Start from zero.</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Speed_HorizontalLoop</td>
+<td class="address-2"><span id="39170"></span>39170</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="2">Add the distance, and loop back to <a href="39153.html#39170">Set_Speed_HorizontalLoop</a> for each step of the speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39171"></span>39171</td>
+<td class="instruction">DJNZ <a href="39153.html#39170">Set_Speed_HorizontalLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39173"></span>39173</td>
+<td class="instruction">LD (IY+14),L</td>
+<td class="comment-1" rowspan="2">Store the horizontal speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39176"></span>39176</td>
+<td class="instruction">LD (IY+15),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39179"></span>39179</td>
+<td class="instruction">LD B,C</td>
+<td class="comment-1" rowspan="2">Fetch the speed again, and restore the direction from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39180"></span>39180</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39181"></span>39181</td>
+<td class="instruction">SUB 16</td>
+<td class="comment-1" rowspan="1">Go back a quarter of a turn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39183"></span>39183</td>
+<td class="instruction">AND %00111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39185"></span>39185</td>
+<td class="instruction">LD HL,33092</td>
+<td class="comment-1" rowspan="9">Fetch the distance for this direction from <a href="33092.html">Table_Sine</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39188"></span>39188</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39189"></span>39189</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39191"></span>39191</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39192"></span>39192</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39193"></span>39193</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39194"></span>39194</td>
+<td class="instruction">RLA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39195"></span>39195</td>
+<td class="instruction">SBC A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39196"></span>39196</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39197"></span>39197</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="1">Start from zero.</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Speed_VerticalLoop</td>
+<td class="address-2"><span id="39200"></span>39200</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="2">Add the distance, and loop back to <a href="39153.html#39200">Set_Speed_VerticalLoop</a> for each step of the speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39201"></span>39201</td>
+<td class="instruction">DJNZ <a href="39153.html#39200">Set_Speed_VerticalLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39203"></span>39203</td>
+<td class="instruction">LD (IY+18),L</td>
+<td class="comment-1" rowspan="2">Store the vertical speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39206"></span>39206</td>
+<td class="instruction">LD (IY+19),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39209"></span>39209</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39071.html">39071</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39153">Map</a></td>
+<td class="next">
+Next: <a href="39210.html">39210</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/98F1.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 85CA</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 85CA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 85CA" />
+<meta property="og:description" content="Zynaps: Routine at 85CA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/85CA.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/85CA.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 85CA",
+"name": "Zynaps: Routine at 85CA",
+"description": "Zynaps: Routine at 85CA. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/85CA.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 85CA"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/85CA.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="85AD.html">85AD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#85ca">Map</a></td>
+<td class="next">
+Next: <a href="873E.html">873E</a>
+</td>
+</tr>
+</table>
+<div class="description">85CA: Draw Playing Area</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="A9ED.html">Interrupt_Playing</a>.
+</div>
+<div class="paragraph">
+Draws all 12 rows of the playing area. Each row is drawn completely before the next one, in the order of colours, landscape, sprites and star, and always takes about the same time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="85ca"></span>
+<div class="comments">
+<div class="paragraph">
+The stack pointer is used to read the data, so interrupts have to stay off until this has finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_PlayingArea</td>
+<td class="address-2"><span id="85ca"></span>85CA</td>
+<td class="instruction">LD ($85E1),SP</td>
+<td class="comment-1" rowspan="1">Store the stack pointer in the instruction which restores it at <a href="85CA.html#85e0">Draw_PlayingArea_Finish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85ce"></span>85CE</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Clear the time left over from the row before.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85cf"></span>85CF</td>
+<td class="instruction">LD ($85E8),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85d2"></span>85D2</td>
+<td class="instruction">LD A,$12</td>
+<td class="comment-1" rowspan="2">Write 12 to *<a href="7F6F.html">RowsLeftToDraw</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85d4"></span>85D4</td>
+<td class="instruction">LD ($7F6F),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85d7"></span>85D7</td>
+<td class="instruction">LD IX,$F12C</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first row in <a href="F12C.html">PlayingAreaRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85db"></span>85DB</td>
+<td class="instruction">LD SP,IX</td>
+<td class="comment-1" rowspan="1">Point the stack pointer at the row as well.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85dd"></span>85DD</td>
+<td class="instruction">JP <a href="85CA.html#86ce">Draw_Row</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="85CA.html#86ce">Draw_Row</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="85e0"></span>
+<div class="comments">
+<div class="paragraph">
+All of the rows are finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_PlayingArea_Finish</td>
+<td class="address-2"><span id="85e0"></span>85E0</td>
+<td class="instruction">LD SP,$0000</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer. The value is written here at the start of the routine.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85e3"></span>85E3</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="85e4"></span>
+<div class="comments">
+<div class="paragraph">
+A run of landscape tiles which doesn't draw anything. Every row's list ends here, and it carries on with the sprites.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LandscapeRun_End</td>
+<td class="address-1"><span id="85e4"></span>85E4</td>
+<td class="instruction">DEFW <a href="85CA.html#85e7">Draw_Row_Sprites</a></td>
+<td class="comment-1" rowspan="1">The address of the code which follows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85e6"></span>85E6</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="85e7"></span>
+<div class="comments">
+<div class="paragraph">
+The landscape is finished, so draw the sprites which are on this row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Row_Sprites</td>
+<td class="address-1"><span id="85e7"></span>85E7</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1">Load the time left over from the row before. The value is written here at <a href="85CA.html#86bd">Draw_Row_Next</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85e9"></span>85E9</td>
+<td class="instruction">ADD A,(IX+$08)</td>
+<td class="comment-1" rowspan="2">Add the number of landscape tiles on this row, and keep the total in <span class="register">A'</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85ec"></span>85EC</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85ed"></span>85ED</td>
+<td class="instruction">LD A,(IX+$15)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="85CA.html#867b">Draw_Row_Star</a> if there aren't any sprites on this row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85f0"></span>85F0</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85f1"></span>85F1</td>
+<td class="instruction">JP Z,<a href="85CA.html#867b">Draw_Row_Star</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85f4"></span>85F4</td>
+<td class="instruction">LD C,B</td>
+<td class="comment-1" rowspan="2">Copy the high byte of the screen address into <span class="register">C</span>, and set a counter for the sprites.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85f5"></span>85F5</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85f6"></span>85F6</td>
+<td class="instruction">LD L,(IX+$16)</td>
+<td class="comment-1" rowspan="3">Point the stack pointer at the first sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85f9"></span>85F9</td>
+<td class="instruction">LD H,(IX+$17)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85fc"></span>85FC</td>
+<td class="instruction">LD SP,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85fd"></span>85FD</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="3">Load the high byte of the attribute buffer address into <span class="register">H'</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="85fe"></span>85FE</td>
+<td class="instruction">LD H,(IX+$03)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8601"></span>8601</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8602"></span>
+<div class="comments">
+<div class="paragraph">
+Every sprite entry starts with the address of the next instruction, so this return carries straight on.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Row_SpriteLoop</td>
+<td class="address-2"><span id="8602"></span>8602</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Fetch the address from the entry and jump to it.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8603"></span>
+<div class="comments">
+<div class="paragraph">
+Draw one character row of a sprite.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprite</td>
+<td class="address-1"><span id="8603"></span>8603</td>
+<td class="instruction">POP IY</td>
+<td class="comment-1" rowspan="1">Fetch the address of the graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8605"></span>8605</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="3">Fetch the colour and the width.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8606"></span>8606</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8607"></span>8607</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8608"></span>8608</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Fetch the size of each column and the screen column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8609"></span>8609</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="2">Store the size of each column in the instruction at <a href="85CA.html#866c">Draw_Sprite_NextBlock</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="860a"></span>860A</td>
+<td class="instruction">LD ($866D),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="860d"></span>860D</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="3">Load the screen column into both sets of registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="860e"></span>860E</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="860f"></span>860F</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8610"></span>8610</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Fetch the address of the next sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8611"></span>
+<div class="comments">
+<div class="paragraph">
+Look at the colour which is already there, to decide how to draw this character block.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprite_BlockLoop</td>
+<td class="address-2"><span id="8611"></span>8611</td>
+<td class="instruction">LD SP,IY</td>
+<td class="comment-1" rowspan="1">Point the stack pointer at the graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8613"></span>8613</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the current colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8614"></span>8614</td>
+<td class="instruction">AND %00111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-5, for the INK and PAPER.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8616"></span>8616</td>
+<td class="instruction">JP Z,<a href="85CA.html#8621">Draw_Sprite_Empty</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="85CA.html#8621">Draw_Sprite_Empty</a> if the block is empty.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8619"></span>8619</td>
+<td class="instruction">CP $08</td>
+<td class="comment-1" rowspan="3">Jump to <a href="85CA.html#8643">Draw_Sprite_Combine</a> if the PAPER isn't black, as there's another sprite here. Otherwise it's landscape, so jump to <a href="85CA.html#863e">Draw_Sprite_Behind</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="861b"></span>861B</td>
+<td class="instruction">JP NC,<a href="85CA.html#8643">Draw_Sprite_Combine</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="861e"></span>861E</td>
+<td class="instruction">JP <a href="85CA.html#863e">Draw_Sprite_Behind</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8621"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing is here, so the graphics can just be copied. The sprites are inverted, with the colour in the PAPER.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprite_Empty</td>
+<td class="address-2"><span id="8621"></span>8621</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="3">Count another character block.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8622"></span>8622</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8623"></span>8623</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8624"></span>8624</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1">Write the sprite's colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8625"></span>8625</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">Move to the next column in the attribute buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8626"></span>8626</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="2">Set the high byte of the screen address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8627"></span>8627</td>
+<td class="instruction">LD H,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8628"></span>8628</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="4">Copy the first two lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8629"></span>8629</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="862a"></span>862A</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="862b"></span>862B</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="862c"></span>862C</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="5">Copy the third and fourth lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="862d"></span>862D</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="862e"></span>862E</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="862f"></span>862F</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8630"></span>8630</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8631"></span>8631</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="5">Copy the fifth and sixth lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8632"></span>8632</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8633"></span>8633</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8634"></span>8634</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8635"></span>8635</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8636"></span>8636</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="5">Copy the last two lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8637"></span>8637</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8638"></span>8638</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8639"></span>8639</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="863a"></span>863A</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="863b"></span>863B</td>
+<td class="instruction">JP <a href="85CA.html#866c">Draw_Sprite_NextBlock</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="85CA.html#866c">Draw_Sprite_NextBlock</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="863e"></span>
+<div class="comments">
+<div class="paragraph">
+Landscape is in front of the sprites, so don't draw anything.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprite_Behind</td>
+<td class="address-2"><span id="863e"></span>863E</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="2">Move to the next column in the attribute buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="863f"></span>863F</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8640"></span>8640</td>
+<td class="instruction">JP <a href="85CA.html#866c">Draw_Sprite_NextBlock</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="85CA.html#866c">Draw_Sprite_NextBlock</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8643"></span>
+<div class="comments">
+<div class="paragraph">
+There's another sprite here, so combine the two and leave the colour alone.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprite_Combine</td>
+<td class="address-2"><span id="8643"></span>8643</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="3">Count another character block.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8644"></span>8644</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8645"></span>8645</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8646"></span>8646</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">Move to the next column in the attribute buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8647"></span>8647</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="2">Set the high byte of the screen address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8648"></span>8648</td>
+<td class="instruction">LD H,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8649"></span>8649</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="9">Combine the first two lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="864a"></span>864A</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="864b"></span>864B</td>
+<td class="instruction">AND E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="864c"></span>864C</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="864d"></span>864D</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="864e"></span>864E</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="864f"></span>864F</td>
+<td class="instruction">AND D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8650"></span>8650</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8651"></span>8651</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8652"></span>8652</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="9">Combine the third and fourth lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8653"></span>8653</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8654"></span>8654</td>
+<td class="instruction">AND E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8655"></span>8655</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8656"></span>8656</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8657"></span>8657</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8658"></span>8658</td>
+<td class="instruction">AND D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8659"></span>8659</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="865a"></span>865A</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="865b"></span>865B</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="9">Combine the fifth and sixth lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="865c"></span>865C</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="865d"></span>865D</td>
+<td class="instruction">AND E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="865e"></span>865E</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="865f"></span>865F</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8660"></span>8660</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8661"></span>8661</td>
+<td class="instruction">AND D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8662"></span>8662</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8663"></span>8663</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8664"></span>8664</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="8">Combine the last two lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8665"></span>8665</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8666"></span>8666</td>
+<td class="instruction">AND E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8667"></span>8667</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8668"></span>8668</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8669"></span>8669</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="866a"></span>866A</td>
+<td class="instruction">AND D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="866b"></span>866B</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="866c"></span>
+<div class="comments">
+<div class="paragraph">
+Every character block ends up here, whether or not anything was drawn in it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Sprite_NextBlock</td>
+<td class="address-2"><span id="866c"></span>866C</td>
+<td class="instruction">LD SP,$0000</td>
+<td class="comment-1" rowspan="2">Move to the next column of the graphics. The size is written here at <a href="85CA.html#8609">8609</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="866f"></span>866F</td>
+<td class="instruction">ADD IY,SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8671"></span>8671</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="2">Move to the next screen column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8672"></span>8672</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8673"></span>8673</td>
+<td class="instruction">DJNZ <a href="85CA.html#8611">Draw_Sprite_BlockLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the width counter and loop back to <a href="85CA.html#8611">Draw_Sprite_BlockLoop</a> until the sprite is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8675"></span>8675</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="4">Point the stack pointer at the next sprite, and switch to the shadow registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8676"></span>8676</td>
+<td class="instruction">LD SP,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8677"></span>8677</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8678"></span>8678</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8679"></span>8679</td>
+<td class="instruction">DJNZ <a href="85CA.html#8602">Draw_Row_SpriteLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the sprite counter and loop back to <a href="85CA.html#8602">Draw_Row_SpriteLoop</a> until all of the sprites are drawn.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="867b"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the star for this row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Row_Star</td>
+<td class="address-2"><span id="867b"></span>867B</td>
+<td class="instruction">LD SP,$0000</td>
+<td class="comment-1" rowspan="4">Point the stack pointer at the star. The row's address is written here at <a href="85CA.html#86e2">86E2</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="867e"></span>867E</td>
+<td class="instruction">LD HL,$0014</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8681"></span>8681</td>
+<td class="instruction">ADD HL,SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8682"></span>8682</td>
+<td class="instruction">LD SP,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8683"></span>8683</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Fetch the position, colour and flags of the star.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8684"></span>8684</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8685"></span>8685</td>
+<td class="instruction">JR NC,<a href="85CA.html#86b0">Draw_Row_TestTime</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="85CA.html#86b0">Draw_Row_TestTime</a> if it's behind the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8687"></span>8687</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="2">Copy the colour into <span class="register">C</span> and the pixel into <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8688"></span>8688</td>
+<td class="instruction">LD B,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8689"></span>8689</td>
+<td class="instruction">LD H,(IX+$03)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="85CA.html#86a7">Draw_Row_StarOverSprite</a> if there's a sprite here.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="868c"></span>868C</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="868d"></span>868D</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="868e"></span>868E</td>
+<td class="instruction">JR NZ,<a href="85CA.html#86a7">Draw_Row_StarOverSprite</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8690"></span>8690</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1">Write the star's colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8691"></span>8691</td>
+<td class="instruction">LD H,(IX+$05)</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the screen, and load an empty byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8694"></span>8694</td>
+<td class="instruction">XOR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8695"></span>8695</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="6">Clear the first three lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8696"></span>8696</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8697"></span>8697</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8698"></span>8698</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8699"></span>8699</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="869a"></span>869A</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="869b"></span>869B</td>
+<td class="instruction">LD (HL),B</td>
+<td class="comment-1" rowspan="2">Write the star to the fourth line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="869c"></span>869C</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="869d"></span>869D</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="7">Clear the last four lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="869e"></span>869E</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="869f"></span>869F</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86a0"></span>86A0</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86a1"></span>86A1</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86a2"></span>86A2</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86a3"></span>86A3</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86a4"></span>86A4</td>
+<td class="instruction">JP <a href="85CA.html#86b0">Draw_Row_TestTime</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="85CA.html#86b0">Draw_Row_TestTime</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="86a7"></span>
+<div class="comments">
+<div class="paragraph">
+There's a sprite here, so only change the star's own pixel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Row_StarOverSprite</td>
+<td class="address-2"><span id="86a7"></span>86A7</td>
+<td class="instruction">LD H,(IX+$05)</td>
+<td class="comment-1" rowspan="4">Point <span class="register">HL</span> at the fourth line of the character block.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86aa"></span>86AA</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86ab"></span>86AB</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86ac"></span>86AC</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86ad"></span>86AD</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Flip the pixel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86ae"></span>86AE</td>
+<td class="instruction">XOR B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86af"></span>86AF</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="86b0"></span>
+<div class="comments">
+<div class="paragraph">
+Every row needs to take the same time, to stay ahead of the television picture. Wait if there wasn't much to draw.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Row_TestTime</td>
+<td class="address-2"><span id="86b0"></span>86B0</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="3">Jump to <a href="85CA.html#86bd">Draw_Row_Next</a> if at least 04 character blocks were drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86b1"></span>86B1</td>
+<td class="instruction">SUB $04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86b3"></span>86B3</td>
+<td class="instruction">JP NC,<a href="85CA.html#86bd">Draw_Row_Next</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="86b6"></span>
+<div class="comments">
+<div class="paragraph">
+This row was quicker than usual, so use up the time which the missing blocks would have taken.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Row_Wait</td>
+<td class="address-2"><span id="86b6"></span>86B6</td>
+<td class="instruction">LD B,$0A</td>
+<td class="comment-1" rowspan="1">Set a short delay.</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Row_Wait_Loop</td>
+<td class="address-2"><span id="86b8"></span>86B8</td>
+<td class="instruction">DJNZ <a href="85CA.html#86b8">Draw_Row_Wait_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the delay and loop back to <a href="85CA.html#86b8">Draw_Row_Wait_Loop</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86ba"></span>86BA</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Loop back to <a href="85CA.html#86b6">Draw_Row_Wait</a> for each character block which wasn't drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86bb"></span>86BB</td>
+<td class="instruction">JR NZ,<a href="85CA.html#86b6">Draw_Row_Wait</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="86bd"></span>
+<div class="comments">
+<div class="paragraph">
+This row is finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Row_Next</td>
+<td class="address-2"><span id="86bd"></span>86BD</td>
+<td class="instruction">LD ($85E8),A</td>
+<td class="comment-1" rowspan="1">Carry any extra time over to the next row, at <a href="85CA.html#85e7">Draw_Row_Sprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86c0"></span>86C0</td>
+<td class="instruction">LD SP,$0020</td>
+<td class="comment-1" rowspan="3">Move to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86c3"></span>86C3</td>
+<td class="instruction">ADD IX,SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86c5"></span>86C5</td>
+<td class="instruction">LD SP,IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86c7"></span>86C7</td>
+<td class="instruction">LD HL,$7F6F</td>
+<td class="comment-1" rowspan="3">Jump to <a href="85CA.html#85e0">Draw_PlayingArea_Finish</a> if that was the last row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86ca"></span>86CA</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86cb"></span>86CB</td>
+<td class="instruction">JP Z,<a href="85CA.html#85e0">Draw_PlayingArea_Finish</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="86ce"></span>
+<div class="comments">
+<div class="paragraph">
+Get everything that's needed for the next row, and draw its colours before anything else.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Row</td>
+<td class="address-2"><span id="86ce"></span>86CE</td>
+<td class="instruction">LD HL,$7F7E</td>
+<td class="comment-1" rowspan="7">Make a noise if *<a href="7F7E.html#7f7f">Noise_Rows_Mask</a> is set for this interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86d1"></span>86D1</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86d2"></span>86D2</td>
+<td class="instruction">XOR %00011000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86d4"></span>86D4</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86d5"></span>86D5</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86d6"></span>86D6</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86d7"></span>86D7</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86d9"></span>86D9</td>
+<td class="instruction">LD A,($7F6A)</td>
+<td class="comment-1" rowspan="2">Keep *<a href="7F6A.html">ScrollPosition</a> in <span class="register">A'</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86dc"></span>86DC</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86dd"></span>86DD</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="4">Fetch the row's colours, attribute buffer address, screen address and first run of tiles.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86de"></span>86DE</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86df"></span>86DF</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86e0"></span>86E0</td>
+<td class="instruction">POP IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86e2"></span>86E2</td>
+<td class="instruction">LD ($867C),SP</td>
+<td class="comment-1" rowspan="1">Store the position in the row in the instruction which restores it at <a href="85CA.html#867b">Draw_Row_Star</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="86e6"></span>
+<div class="comments">
+<div class="paragraph">
+Copy the 20 colours from right to left. There's no loop, as this has to be as fast as possible.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86e6"></span>86E6</td>
+<td class="instruction">LD SP,HL</td>
+<td class="comment-1" rowspan="2">Point the stack pointer after the last column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86e7"></span>86E7</td>
+<td class="instruction">INC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86e8"></span>86E8</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the last colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86e9"></span>86E9</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="79">Copy all of the colours to the attribute buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86ea"></span>86EA</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86eb"></span>86EB</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86ec"></span>86EC</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86ed"></span>86ED</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86ee"></span>86EE</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86ef"></span>86EF</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86f0"></span>86F0</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86f1"></span>86F1</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86f2"></span>86F2</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86f3"></span>86F3</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86f4"></span>86F4</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86f5"></span>86F5</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86f6"></span>86F6</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86f7"></span>86F7</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86f8"></span>86F8</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86f9"></span>86F9</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86fa"></span>86FA</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86fb"></span>86FB</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86fc"></span>86FC</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86fd"></span>86FD</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86fe"></span>86FE</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86ff"></span>86FF</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8700"></span>8700</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8701"></span>8701</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8702"></span>8702</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8703"></span>8703</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8704"></span>8704</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8705"></span>8705</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8706"></span>8706</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8707"></span>8707</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8708"></span>8708</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8709"></span>8709</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="870a"></span>870A</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="870b"></span>870B</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="870c"></span>870C</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="870d"></span>870D</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="870e"></span>870E</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="870f"></span>870F</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8710"></span>8710</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8711"></span>8711</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8712"></span>8712</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8713"></span>8713</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8714"></span>8714</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8715"></span>8715</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8716"></span>8716</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8717"></span>8717</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8718"></span>8718</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8719"></span>8719</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="871a"></span>871A</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="871b"></span>871B</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="871c"></span>871C</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="871d"></span>871D</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="871e"></span>871E</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="871f"></span>871F</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8720"></span>8720</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8721"></span>8721</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8722"></span>8722</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8723"></span>8723</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8724"></span>8724</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8725"></span>8725</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8726"></span>8726</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8727"></span>8727</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8728"></span>8728</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8729"></span>8729</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="872a"></span>872A</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="872b"></span>872B</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="872c"></span>872C</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="872d"></span>872D</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="872e"></span>872E</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="872f"></span>872F</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8730"></span>8730</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8731"></span>8731</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8732"></span>8732</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8733"></span>8733</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8734"></span>8734</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8735"></span>8735</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8736"></span>8736</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8737"></span>8737</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8738"></span>8738</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Load the low byte of the screen address into <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8739"></span>8739</td>
+<td class="instruction">LD C,$FF</td>
+<td class="comment-1" rowspan="1">Set <span class="register">C</span> so that copying a line of tiles doesn't change <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="873b"></span>
+<div class="comments">
+<div class="paragraph">
+Each run of tiles starts with the address of the routine which draws it, so jumping to a run is just a return.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="873b"></span>873B</td>
+<td class="instruction">LD SP,IY</td>
+<td class="comment-1" rowspan="1">Point the stack pointer at the first run.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="873d"></span>873D</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Fetch the address from the run and jump to it.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="85AD.html">85AD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#85ca">Map</a></td>
+<td class="next">
+Next: <a href="873E.html">873E</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/34250.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

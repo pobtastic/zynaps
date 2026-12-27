@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 41022</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 41022. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 41022" />
+<meta property="og:description" content="Zynaps: Routine at 41022. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/41022.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/41022.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 41022",
+"name": "Zynaps: Routine at 41022",
+"description": "Zynaps: Routine at 41022. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/41022.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 41022"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/41022.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="40904.html">40904</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#41022">Map</a></td>
+<td class="next">
+Next: <a href="41195.html">41195</a>
+</td>
+</tr>
+</table>
+<div class="description">41022: Object: Large Enemy</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Moves a large enemy. It takes a lot of hits to destroy, but a homing missile counts as four of them.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Pointer to the enemy</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateLargeEnemy</td>
+<td class="address-2"><span id="41022"></span>41022</td>
+<td class="instruction">LD A,(IY+4)</td>
+<td class="comment-1" rowspan="5">Jump to <a href="41022.html#41045">Object_UpdateLargeEnemy_Move</a> unless it's a long way off either side of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41025"></span>41025</td>
+<td class="instruction">SUB 7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41027"></span>41027</td>
+<td class="instruction">JP M,<a href="41022.html#41034">Object_UpdateLargeEnemy_Escaped</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41030"></span>41030</td>
+<td class="instruction">CP 49</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41032"></span>41032</td>
+<td class="instruction">JR C,<a href="41022.html#41045">Object_UpdateLargeEnemy_Move</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41034"></span>
+<div class="comments">
+<div class="paragraph">
+The enemy has gone, so it can't be hit by the homing missile.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateLargeEnemy_Escaped</td>
+<td class="address-2"><span id="41034"></span>41034</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Clear *<a href="32994.html">MissileTarget</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41035"></span>41035</td>
+<td class="instruction">LD (32994),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41038"></span>41038</td>
+<td class="instruction">CALL <a href="39242.html">Count_EscapedEnemy</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39242.html">Count_EscapedEnemy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41041"></span>41041</td>
+<td class="instruction">CALL <a href="39210.html">Remove_Enemy</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39210.html">Remove_Enemy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41044"></span>41044</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41045"></span>
+<div class="comments">
+<div class="paragraph">
+The enemy is still around.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateLargeEnemy_Move</td>
+<td class="address-2"><span id="41045"></span>41045</td>
+<td class="instruction">CALL <a href="38091.html">Move_Enemy</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38091.html">Move_Enemy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41048"></span>41048</td>
+<td class="instruction">CALL <a href="39443.html">Limit_VerticalPosition</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39443.html">Limit_VerticalPosition</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41051"></span>
+<div class="comments">
+<div class="paragraph">
+It's seven rows high, so don't draw the ones which are below the playing area.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41051"></span>41051</td>
+<td class="instruction">LD C,254</td>
+<td class="comment-1" rowspan="4">Start with all of the rows, and jump to <a href="41022.html#41066">Object_UpdateLargeEnemy_SetRows</a> if they all fit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41053"></span>41053</td>
+<td class="instruction">LD A,(IY+6)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41056"></span>41056</td>
+<td class="instruction">SUB 12</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41058"></span>41058</td>
+<td class="instruction">JR C,<a href="41022.html#41066">Object_UpdateLargeEnemy_SetRows</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41060"></span>41060</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Set a counter for the rows which don't.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41061"></span>41061</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateLargeEnemy_RowLoop</td>
+<td class="address-2"><span id="41062"></span>41062</td>
+<td class="instruction">SLA C</td>
+<td class="comment-1" rowspan="2">Remove a row, and loop back to <a href="41022.html#41062">Object_UpdateLargeEnemy_RowLoop</a> until the rest fit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41064"></span>41064</td>
+<td class="instruction">DJNZ <a href="41022.html#41062">Object_UpdateLargeEnemy_RowLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41066"></span>
+<div class="comments">
+<div class="paragraph">
+The rows which can be seen are known.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateLargeEnemy_SetRows</td>
+<td class="address-2"><span id="41066"></span>41066</td>
+<td class="instruction">LD (IY+11),C</td>
+<td class="comment-1" rowspan="1">Store the rows to draw.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41069"></span>41069</td>
+<td class="instruction">CALL <a href="41195.html">Fire_EnemyShot</a></td>
+<td class="comment-1" rowspan="1">Call <a href="41195.html">Fire_EnemyShot</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41072"></span>41072</td>
+<td class="instruction">LD HL,32994</td>
+<td class="comment-1" rowspan="4">Jump to <a href="41022.html#41095">Object_UpdateLargeEnemy_TestTarget</a> if *<a href="32994.html">MissileTarget</a> shows that there's already a target.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41075"></span>41075</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41076"></span>41076</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41077"></span>41077</td>
+<td class="instruction">JR NZ,<a href="41022.html#41095">Object_UpdateLargeEnemy_TestTarget</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41079"></span>41079</td>
+<td class="instruction">LD A,(32996)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="41022.html#41095">Object_UpdateLargeEnemy_TestTarget</a> if *<a href="32996.html">EnemiesInMarkers</a> shows that this enemy isn't inside the corner markers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41082"></span>41082</td>
+<td class="instruction">AND (IY+36)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41085"></span>41085</td>
+<td class="instruction">JR Z,<a href="41022.html#41095">Object_UpdateLargeEnemy_TestTarget</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41087"></span>41087</td>
+<td class="instruction">LD (32992),IY</td>
+<td class="comment-1" rowspan="3">Make this enemy the target.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41091"></span>41091</td>
+<td class="instruction">LD A,(IY+36)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41094"></span>41094</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41095"></span>
+<div class="comments">
+<div class="paragraph">
+Show the player which enemy the missiles are locked on to.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateLargeEnemy_TestTarget</td>
+<td class="address-2"><span id="41095"></span>41095</td>
+<td class="instruction">AND (IY+36)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="41022.html#41111">Object_UpdateLargeEnemy_TestMissile</a> if this enemy isn't the target.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41098"></span>41098</td>
+<td class="instruction">JR Z,<a href="41022.html#41111">Object_UpdateLargeEnemy_TestMissile</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41100"></span>41100</td>
+<td class="instruction">LD A,(32633)</td>
+<td class="comment-1" rowspan="6">Make it flash, using the changing colour from *<a href="32633.html">EmblemColour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41103"></span>41103</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41104"></span>41104</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41105"></span>41105</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41106"></span>41106</td>
+<td class="instruction">ADD A,64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41108"></span>41108</td>
+<td class="instruction">LD (IY+37),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41111"></span>
+<div class="comments">
+<div class="paragraph">
+A homing missile only counts if it was sent after this enemy.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateLargeEnemy_TestMissile</td>
+<td class="address-2"><span id="41111"></span>41111</td>
+<td class="instruction">LD C,(IY+36)</td>
+<td class="comment-1" rowspan="6">Jump to <a href="41022.html#41136">Object_UpdateLargeEnemy_TestHit</a> unless it's the target and *<a href="32995.html">EnemiesHitByMissile</a> shows that the missile has hit it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41114"></span>41114</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41115"></span>41115</td>
+<td class="instruction">AND C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41116"></span>41116</td>
+<td class="instruction">LD HL,32995</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41119"></span>41119</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41120"></span>41120</td>
+<td class="instruction">JR Z,<a href="41022.html#41136">Object_UpdateLargeEnemy_TestHit</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41122"></span>41122</td>
+<td class="instruction">LD A,(IY+13)</td>
+<td class="comment-1" rowspan="3">Take 4 from the hits needed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41125"></span>41125</td>
+<td class="instruction">SUB 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41127"></span>41127</td>
+<td class="instruction">LD (IY+13),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41130"></span>41130</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="3">Clear *<a href="32994.html">MissileTarget</a>, and jump to <a href="41022.html#41149">Object_UpdateLargeEnemy_Noise</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41131"></span>41131</td>
+<td class="instruction">LD (32994),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41134"></span>41134</td>
+<td class="instruction">JR <a href="41022.html#41149">Object_UpdateLargeEnemy_Noise</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41136"></span>
+<div class="comments">
+<div class="paragraph">
+See if anything else has hit it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateLargeEnemy_TestHit</td>
+<td class="address-2"><span id="41136"></span>41136</td>
+<td class="instruction">LD A,(32955)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="32955.html">EnemiesHit</a> shows that nothing has.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41139"></span>41139</td>
+<td class="instruction">AND (IY+36)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41142"></span>41142</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41143"></span>41143</td>
+<td class="instruction">CALL <a href="39500.html">Flash_Object</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39500.html">Flash_Object</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41146"></span>41146</td>
+<td class="instruction">DEC (IY+13)</td>
+<td class="comment-1" rowspan="1">Take one from the hits needed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41149"></span>
+<div class="comments">
+<div class="paragraph">
+Every hit makes the sound of an explosion, even if it isn't the last.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateLargeEnemy_Noise</td>
+<td class="address-2"><span id="41149"></span>41149</td>
+<td class="instruction">LD HL,64768</td>
+<td class="comment-1" rowspan="6">Start the explosion noise, by setting all three patterns in <a href="32638.html">Noise_Rows_Speaker</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41152"></span>41152</td>
+<td class="instruction">LD (32640),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41155"></span>41155</td>
+<td class="instruction">LD HL,60850</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41158"></span>41158</td>
+<td class="instruction">LD (32644),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41161"></span>41161</td>
+<td class="instruction">LD HL,55021</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41164"></span>41164</td>
+<td class="instruction">LD (32648),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41167"></span>41167</td>
+<td class="instruction">LD A,(IY+13)</td>
+<td class="comment-1" rowspan="3">Return if there are any hits left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41170"></span>41170</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41171"></span>41171</td>
+<td class="instruction">RET P</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41172"></span>41172</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Clear *<a href="32994.html">MissileTarget</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41173"></span>41173</td>
+<td class="instruction">LD (32994),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41176"></span>41176</td>
+<td class="instruction">CALL <a href="39246.html">Count_DestroyedEnemy</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39246.html">Count_DestroyedEnemy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41179"></span>41179</td>
+<td class="instruction">INC (IY+4)</td>
+<td class="comment-1" rowspan="2">Move two columns to the right, to be nearer the middle of the enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41182"></span>41182</td>
+<td class="instruction">INC (IY+4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41185"></span>41185</td>
+<td class="instruction">CALL <a href="39851.html">Create_BigExplosion</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39851.html">Create_BigExplosion</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41188"></span>41188</td>
+<td class="instruction">LD A,(IY+12)</td>
+<td class="comment-1" rowspan="2">Call <a href="42121.html">Add_Points</a> to add the points for this enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41191"></span>41191</td>
+<td class="instruction">CALL <a href="42121.html">Add_Points</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41194"></span>41194</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="40904.html">40904</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#41022">Map</a></td>
+<td class="next">
+Next: <a href="41195.html">41195</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/A03E.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

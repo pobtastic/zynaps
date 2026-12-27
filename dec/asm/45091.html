@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 45091</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 45091. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 45091" />
+<meta property="og:description" content="Zynaps: Routine at 45091. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/45091.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/45091.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 45091",
+"name": "Zynaps: Routine at 45091",
+"description": "Zynaps: Routine at 45091. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/45091.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 45091"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/45091.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44983.html">44983</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45091">Map</a></td>
+<td class="next">
+Next: <a href="45154.html">45154</a>
+</td>
+</tr>
+</table>
+<div class="description">45091: Start Life</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="45568.html">Main_Loop</a>.
+</div>
+<div class="paragraph">
+Gets everything ready for the current player to start playing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_Life</td>
+<td class="address-2"><span id="45091"></span>45091</td>
+<td class="instruction">CALL <a href="44374.html">Restore_LevelState</a></td>
+<td class="comment-1" rowspan="1">Call <a href="44374.html">Restore_LevelState</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45094"></span>45094</td>
+<td class="instruction">CALL <a href="45707.html">Reset_Enemies</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45707.html">Reset_Enemies</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45097"></span>45097</td>
+<td class="instruction">CALL <a href="45775.html">Reset_LaserShots</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45775.html">Reset_LaserShots</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45100"></span>45100</td>
+<td class="instruction">CALL <a href="45596.html">Reset_Ship</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45596.html">Reset_Ship</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45103"></span>45103</td>
+<td class="instruction">LD A,(32664)</td>
+<td class="comment-1" rowspan="3">Convert *<a href="32664.html">CurrentPlayer</a> to a character, and write it into the message at *<a href="33377.html#33979">Messaging_PlayerNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45106"></span>45106</td>
+<td class="instruction">ADD A,48</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45108"></span>45108</td>
+<td class="instruction">LD (33979),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45111"></span>45111</td>
+<td class="instruction">CALL <a href="44873.html">Prepare_Landscape</a></td>
+<td class="comment-1" rowspan="1">Call <a href="44873.html">Prepare_Landscape</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45114"></span>45114</td>
+<td class="instruction">CALL <a href="42389.html">Finish_ColouringText</a></td>
+<td class="comment-1" rowspan="1">Call <a href="42389.html">Finish_ColouringText</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45117"></span>45117</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts, as <a href="37318.html">Clear_EnemyPositions</a> uses the stack pointer to clear memory.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45118"></span>45118</td>
+<td class="instruction">CALL <a href="37318.html">Clear_EnemyPositions</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37318.html">Clear_EnemyPositions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45121"></span>45121</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45122"></span>45122</td>
+<td class="instruction">LD A,90</td>
+<td class="comment-1" rowspan="2">Write 90 to *<a href="32998.html">PowerDownTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45124"></span>45124</td>
+<td class="instruction">LD (32998),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45127"></span>45127</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="2">Write 255 to *<a href="32635.html">ShipExplosionTimer</a>, as the ship is in one piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45129"></span>45129</td>
+<td class="instruction">LD (32635),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45132"></span>45132</td>
+<td class="instruction">CALL <a href="34187.html">Clear_Screen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34187.html">Clear_Screen</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45135"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the status panel and everything on it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45135"></span>45135</td>
+<td class="instruction">CALL <a href="43385.html">Draw_StatusPanel</a></td>
+<td class="comment-1" rowspan="1">Call <a href="43385.html">Draw_StatusPanel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45138"></span>45138</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Call <a href="42158.html">Print_PlayerScore</a> for player 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45140"></span>45140</td>
+<td class="instruction">CALL <a href="42158.html">Print_PlayerScore</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45143"></span>45143</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Call <a href="42158.html">Print_PlayerScore</a> for player 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45144"></span>45144</td>
+<td class="instruction">CALL <a href="42158.html">Print_PlayerScore</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45147"></span>45147</td>
+<td class="instruction">CALL <a href="42223.html">Update_LivesDisplay</a></td>
+<td class="comment-1" rowspan="1">Call <a href="42223.html">Update_LivesDisplay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45150"></span>45150</td>
+<td class="instruction">CALL <a href="39797.html">Set_Difficulty</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39797.html">Set_Difficulty</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45153"></span>45153</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44983.html">44983</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45091">Map</a></td>
+<td class="next">
+Next: <a href="45154.html">45154</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/B023.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

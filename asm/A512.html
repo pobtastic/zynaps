@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at A512</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at A512. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at A512" />
+<meta property="og:description" content="Zynaps: Routine at A512. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/A512.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/A512.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at A512",
+"name": "Zynaps: Routine at A512",
+"description": "Zynaps: Routine at A512. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/A512.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at A512"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/A512.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A4EF.html">A4EF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a512">Map</a></td>
+<td class="next">
+Next: <a href="A58D.html">A58D</a>
+</td>
+</tr>
+</table>
+<div class="description">A512: Interrupt: Colour Text</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Gives every line of the picture its own colour, by changing the attribute buffer just ahead of the television picture. Only the middle 14 columns are changed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_ColourText</td>
+<td class="address-2"><span id="a512"></span>A512</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="4">Stash <span class="register">AF</span>, <span class="register">HL</span>, <span class="register">DE</span> and <span class="register">BC</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a513"></span>A513</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a514"></span>A514</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a515"></span>A515</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a516"></span>A516</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="2">Switch to the shadow registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a517"></span>A517</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a518"></span>A518</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="4">Stash those on the stack too.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a519"></span>A519</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a51a"></span>A51A</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a51b"></span>A51B</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a51c"></span>A51C</td>
+<td class="instruction">LD ($A576),SP</td>
+<td class="comment-1" rowspan="1">Store the stack pointer in the instruction which restores it at <a href="A512.html#a575">Interrupt_ColourText_Finish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a520"></span>A520</td>
+<td class="instruction">LD DE,($80AE)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the colours, from *<a href="80AE.html">TextColours_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a524"></span>A524</td>
+<td class="instruction">LD A,($80B0)</td>
+<td class="comment-1" rowspan="2">Set a counter from *<a href="80B0.html">TextColours_Height</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a527"></span>A527</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a528"></span>A528</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="2">Switch the registers back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a529"></span>A529</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a52a"></span>A52A</td>
+<td class="instruction">LD HL,$57FA</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL'</span> one row above the end of the columns, and set the size of a row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a52d"></span>A52D</td>
+<td class="instruction">LD DE,$0020</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a530"></span>A530</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1">Load a bit which comes round once in every eight lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a532"></span>A532</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="2">Switch to the shadow registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a533"></span>A533</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a534"></span>A534</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Set the border colour to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a535"></span>A535</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a537"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the television picture to reach the top of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a537"></span>A537</td>
+<td class="instruction">LD A,$3D</td>
+<td class="comment-1" rowspan="1">Set a counter for the delay.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a539"></span>
+<div class="comments">
+<div class="paragraph">
+The television picture starts with the border, so there isn't anything to colour yet.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_ColourText_Delay</td>
+<td class="address-2"><span id="a539"></span>A539</td>
+<td class="instruction">LD B,$0F</td>
+<td class="comment-1" rowspan="1">Set a short delay.</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_ColourText_DelayLoop</td>
+<td class="address-2"><span id="a53b"></span>A53B</td>
+<td class="instruction">DJNZ <a href="A512.html#a53b">Interrupt_ColourText_DelayLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the delay and loop back to <a href="A512.html#a53b">Interrupt_ColourText_DelayLoop</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a53d"></span>A53D</td>
+<td class="instruction">AND %11111111</td>
+<td class="comment-1" rowspan="1">Keep every bit, which only uses up some time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a53f"></span>A53F</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3">Loop back to <a href="A512.html#a539">Interrupt_ColourText_Delay</a> until the whole delay has finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a540"></span>A540</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a541"></span>A541</td>
+<td class="instruction">JP NZ,<a href="A512.html#a539">Interrupt_ColourText_Delay</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a544"></span>A544</td>
+<td class="instruction">LD B,$10</td>
+<td class="comment-1" rowspan="1">Set one more short delay.</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_ColourText_LastDelayLoop</td>
+<td class="address-2"><span id="a546"></span>A546</td>
+<td class="instruction">DJNZ <a href="A512.html#a546">Interrupt_ColourText_LastDelayLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the delay and loop back to <a href="A512.html#a546">Interrupt_ColourText_LastDelayLoop</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a548"></span>A548</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="2">Set the border colour to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a54a"></span>A54A</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a54c"></span>
+<div class="comments">
+<div class="paragraph">
+Every line has to take exactly as long as the television does to draw one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_ColourText_LineLoop</td>
+<td class="address-2"><span id="a54c"></span>A54C</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="2">Fetch the next colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a54d"></span>A54D</td>
+<td class="instruction">INC E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a54e"></span>A54E</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="2">Copy it into <span class="register">C'</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a54f"></span>A54F</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a550"></span>A550</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A512.html#a559">Interrupt_ColourText_SameRow</a> unless this is the first line of a row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a551"></span>A551</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a552"></span>A552</td>
+<td class="instruction">JP NC,<a href="A512.html#a559">Interrupt_ColourText_SameRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a555"></span>A555</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="2">Move to the next row of the attribute buffer and jump to <a href="A512.html#a55c">Interrupt_ColourText_WriteLine</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a556"></span>A556</td>
+<td class="instruction">JP <a href="A512.html#a55c">Interrupt_ColourText_WriteLine</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a559"></span>
+<div class="comments">
+<div class="paragraph">
+This is the same row as the last line.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_ColourText_SameRow</td>
+<td class="address-2"><span id="a559"></span>A559</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="3">Use up the time that it takes to move to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a55a"></span>A55A</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a55b"></span>A55B</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a55c"></span>
+<div class="comments">
+<div class="paragraph">
+The stack is the only way to write this many colours before the line has been drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_ColourText_WriteLine</td>
+<td class="address-2"><span id="a55c"></span>A55C</td>
+<td class="instruction">LD B,C</td>
+<td class="comment-1" rowspan="2">Copy the colour into <span class="register">B'</span> as well, and point the stack pointer at the end of the columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a55d"></span>A55D</td>
+<td class="instruction">LD SP,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a55e"></span>A55E</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="10">Write the colour to all 14 columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a55f"></span>A55F</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a560"></span>A560</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a561"></span>A561</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a562"></span>A562</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a563"></span>A563</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a564"></span>A564</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a565"></span>A565</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a566"></span>A566</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a567"></span>A567</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a568"></span>A568</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="3">Use up a little more time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a569"></span>A569</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a56a"></span>A56A</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a56b"></span>A56B</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="4">Decrease the counter and loop back to <a href="A512.html#a54c">Interrupt_ColourText_LineLoop</a> until all of the lines are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a56c"></span>A56C</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a56d"></span>A56D</td>
+<td class="instruction">DEC C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a56e"></span>A56E</td>
+<td class="instruction">JP NZ,<a href="A512.html#a54c">Interrupt_ColourText_LineLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a571"></span>A571</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="2">Set the border colour to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a573"></span>A573</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a575"></span>
+<div class="comments">
+<div class="paragraph">
+The bottom of the text has been reached.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_ColourText_Finish</td>
+<td class="address-1"><span id="a575"></span>A575</td>
+<td class="instruction">LD SP,$0000</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer. The value is written here near the start of the routine.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a578"></span>A578</td>
+<td class="instruction">LD HL,$80B9</td>
+<td class="comment-1" rowspan="5">Take 01 from *<a href="80B9.html">TextColours_Timer</a>, unless it's already zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a57b"></span>A57B</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a57c"></span>A57C</td>
+<td class="instruction">SUB $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a57e"></span>A57E</td>
+<td class="instruction">JR C,<a href="A512.html#a581">Interrupt_ColourText_Restore</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a580"></span>A580</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a581"></span>
+<div class="comments">
+<div class="paragraph">
+The timer has been updated, unless it had already run out.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_ColourText_Restore</td>
+<td class="address-2"><span id="a581"></span>A581</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="4">Restore the shadow registers from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a582"></span>A582</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a583"></span>A583</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a584"></span>A584</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a585"></span>A585</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="6">Restore the other registers from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a586"></span>A586</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a587"></span>A587</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a588"></span>A588</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a589"></span>A589</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a58a"></span>A58A</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a58b"></span>A58B</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a58c"></span>A58C</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A4EF.html">A4EF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a512">Map</a></td>
+<td class="next">
+Next: <a href="A58D.html">A58D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/42258.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

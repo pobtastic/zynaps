@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at B6FF</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at B6FF. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at B6FF" />
+<meta property="og:description" content="Zynaps: Routine at B6FF. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/B6FF.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/B6FF.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at B6FF",
+"name": "Zynaps: Routine at B6FF",
+"description": "Zynaps: Routine at B6FF. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/B6FF.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B6FF"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/B6FF.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B54F.html">B54F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b6ff">Map</a></td>
+<td class="next">
+Next: <a href="B72F.html">B72F</a>
+</td>
+</tr>
+</table>
+<div class="description">B6FF: Initialise Data</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="8000.html">Start_Game</a>.
+</div>
+<div class="paragraph">
+Moves some of the data into place, and inverts some of the graphics.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_Data</td>
+<td class="address-2"><span id="b6ff"></span>B6FF</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts, as the data goes over the system variables.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b700"></span>B700</td>
+<td class="instruction">LD SP,$5C00</td>
+<td class="comment-1" rowspan="1">Set the stack pointer to just below where the data will go.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b703"></span>B703</td>
+<td class="instruction">LD HL,$BC00</td>
+<td class="comment-1" rowspan="4">Copy the data from <a href="BC00.html">Graphics_LandscapeTiles</a> to <a href="5C00.html">LandscapeTileBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b706"></span>B706</td>
+<td class="instruction">LD DE,$5C00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b709"></span>B709</td>
+<td class="instruction">LD BC,$0C00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b70c"></span>B70C</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b70e"></span>B70E</td>
+<td class="instruction">LD HL,$E000</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at <a href="E000.html">Graphics_Ship</a>, and set a counter for 0748 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b711"></span>B711</td>
+<td class="instruction">LD BC,$0748</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_Data_InvertLoop</td>
+<td class="address-2"><span id="b714"></span>B714</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Invert the byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b715"></span>B715</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b716"></span>B716</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b717"></span>B717</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b718"></span>B718</td>
+<td class="instruction">DEC BC</td>
+<td class="comment-1" rowspan="4">Decrease the counter and loop back to <a href="B6FF.html#b714">Initialise_Data_InvertLoop</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b719"></span>B719</td>
+<td class="instruction">LD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b71a"></span>B71A</td>
+<td class="instruction">OR B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b71b"></span>B71B</td>
+<td class="instruction">JR NZ,<a href="B6FF.html#b714">Initialise_Data_InvertLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b71d"></span>B71D</td>
+<td class="instruction">LD HL,$F048</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at <a href="F048.html">Graphics_PowerUp</a>, and set a counter for 00C0 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b720"></span>B720</td>
+<td class="instruction">LD BC,$00C0</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_Data_SecondInvertLoop</td>
+<td class="address-2"><span id="b723"></span>B723</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Invert the byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b724"></span>B724</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b725"></span>B725</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b726"></span>B726</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b727"></span>B727</td>
+<td class="instruction">DEC BC</td>
+<td class="comment-1" rowspan="4">Decrease the counter and loop back to <a href="B6FF.html#b723">Initialise_Data_SecondInvertLoop</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b728"></span>B728</td>
+<td class="instruction">LD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b729"></span>B729</td>
+<td class="instruction">OR B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b72a"></span>B72A</td>
+<td class="instruction">JR NZ,<a href="B6FF.html#b723">Initialise_Data_SecondInvertLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b72c"></span>B72C</td>
+<td class="instruction">JP <a href="B200.html">Main_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B200.html">Main_Loop</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B54F.html">B54F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b6ff">Map</a></td>
+<td class="next">
+Next: <a href="B72F.html">B72F</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/46847.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

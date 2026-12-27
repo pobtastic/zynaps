@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 45337</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 45337. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 45337" />
+<meta property="og:description" content="Zynaps: Routine at 45337. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/45337.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/45337.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 45337",
+"name": "Zynaps: Routine at 45337",
+"description": "Zynaps: Routine at 45337. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/45337.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 45337"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/45337.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45329.html">45329</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45337">Map</a></td>
+<td class="next">
+Next: <a href="45385.html">45385</a>
+</td>
+</tr>
+</table>
+<div class="description">45337: Handle Lost Life</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Takes away the player's weapons, and either moves on to the next life or ends the game.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Carry flag set if the game is over</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_LostLife</td>
+<td class="address-2"><span id="45337"></span>45337</td>
+<td class="instruction">LD IX,(32665)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the current player's data.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45341"></span>45341</td>
+<td class="instruction">INC (IX+5)</td>
+<td class="comment-1" rowspan="1">Count another life lost on this level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45344"></span>45344</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="3">Remove the player's special weapon and its strength.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45345"></span>45345</td>
+<td class="instruction">LD (IX+8),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45348"></span>45348</td>
+<td class="instruction">LD (IX+9),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45351"></span>45351</td>
+<td class="instruction">CALL <a href="39939.html">Reduce_Power</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39939.html">Reduce_Power</a> to reduce the player's laser power and speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45354"></span>45354</td>
+<td class="instruction">LD A,(IX+4)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="45337.html#45378">Handle_LostLife_Continue</a> if the player has any lives left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45357"></span>45357</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45358"></span>45358</td>
+<td class="instruction">JR NZ,<a href="45337.html#45378">Handle_LostLife_Continue</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45360"></span>
+<div class="comments">
+<div class="paragraph">
+This was the player's last life. If there's nobody else left to play, <a href="45385.html">Start_NextTurn</a> takes one more from this player, which makes it negative.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45360"></span>45360</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="3">Call <a href="42999.html">Enter_HighScore</a> to check for a high score, keeping the player's data pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45362"></span>45362</td>
+<td class="instruction">CALL <a href="42999.html">Enter_HighScore</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45365"></span>45365</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45367"></span>45367</td>
+<td class="instruction">CALL <a href="45385.html">Start_NextTurn</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45385.html">Start_NextTurn</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45370"></span>45370</td>
+<td class="instruction">LD A,(IX+4)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="45337.html#45383">Handle_LostLife_GameOver</a> if there aren't any lives left to use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45373"></span>45373</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45374"></span>45374</td>
+<td class="instruction">JP M,<a href="45337.html#45383">Handle_LostLife_GameOver</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45377"></span>45377</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45378"></span>
+<div class="comments">
+<div class="paragraph">
+This player can carry on, but in a two player game it might be the other player's turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_LostLife_Continue</td>
+<td class="address-2"><span id="45378"></span>45378</td>
+<td class="instruction">CALL <a href="45385.html">Start_NextTurn</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45385.html">Start_NextTurn</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45381"></span>45381</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag, as the game isn't over.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45382"></span>45382</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45383"></span>
+<div class="comments">
+<div class="paragraph">
+Nobody has any lives left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handle_LostLife_GameOver</td>
+<td class="address-2"><span id="45383"></span>45383</td>
+<td class="instruction">SCF</td>
+<td class="comment-1" rowspan="1">Set the carry flag, as the game is over.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45384"></span>45384</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45329.html">45329</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45337">Map</a></td>
+<td class="next">
+Next: <a href="45385.html">45385</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/B119.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

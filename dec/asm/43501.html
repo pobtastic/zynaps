@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 43501</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 43501. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 43501" />
+<meta property="og:description" content="Zynaps: Routine at 43501. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/43501.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/43501.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 43501",
+"name": "Zynaps: Routine at 43501",
+"description": "Zynaps: Routine at 43501. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/43501.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 43501"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/43501.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="43492.html">43492</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#43501">Map</a></td>
+<td class="next">
+Next: <a href="43795.html">43795</a>
+</td>
+</tr>
+</table>
+<div class="description">43501: Interrupt: Playing</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Runs the game. Everything has to be drawn on every interrupt, but the slower work is shared out between groups of four. <a href="32613.html">FrameStep</a> keeps track of which one this is. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Interrupt</th>
+<th colspan="1" rowspan="1">Work</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">First</td>
+<td class="left" colspan="1" rowspan="1">Scroll the landscape, and mark the enemy positions</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Second</td>
+<td class="left" colspan="1" rowspan="1">Test for collisions, run the level script and draw some landscape</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Third</td>
+<td class="left" colspan="1" rowspan="1">Test for collisions, mark enemy positions and draw some landscape</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Fourth</td>
+<td class="left" colspan="1" rowspan="1">Test for collisions, and start the scrolling if it's needed</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_Playing</td>
+<td class="address-2"><span id="43501"></span>43501</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="4">Stash <span class="register">AF</span>, <span class="register">HL</span>, <span class="register">DE</span> and <span class="register">BC</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43502"></span>43502</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43503"></span>43503</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43504"></span>43504</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43505"></span>43505</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="8">Stash the shadow registers, <span class="register">IX</span> and <span class="register">IY</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43506"></span>43506</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43507"></span>43507</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43508"></span>43508</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43509"></span>43509</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43510"></span>43510</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43511"></span>43511</td>
+<td class="instruction">PUSH IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43513"></span>43513</td>
+<td class="instruction">PUSH IY</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43515"></span>
+<div class="comments">
+<div class="paragraph">
+A new group can't start until the work for the last one is finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43515"></span>43515</td>
+<td class="instruction">LD A,(32613)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="43501.html#43779">Interrupt_Playing_Restore</a> if *<a href="32613.html">FrameStep</a> shows that all four interrupts have already happened.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43518"></span>43518</td>
+<td class="instruction">CP 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43520"></span>43520</td>
+<td class="instruction">JP Z,<a href="43501.html#43779">Interrupt_Playing_Restore</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43523"></span>43523</td>
+<td class="instruction">LD HL,32610</td>
+<td class="comment-1" rowspan="2">Add 1 to *<a href="32610.html">InterruptCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43526"></span>43526</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43527"></span>43527</td>
+<td class="instruction">LD HL,32611</td>
+<td class="comment-1" rowspan="2">Move the bit in *<a href="32611.html">RotatingBit</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43530"></span>43530</td>
+<td class="instruction">RLC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43532"></span>43532</td>
+<td class="instruction">LD HL,32612</td>
+<td class="comment-1" rowspan="2">Add 1 to *<a href="32612.html">InterruptDepth</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43535"></span>43535</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43536"></span>43536</td>
+<td class="instruction">LD HL,32613</td>
+<td class="comment-1" rowspan="4">Add 1 to *<a href="32613.html">FrameStep</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43539"></span>43539</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43540"></span>43540</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43541"></span>43541</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43542"></span>43542</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="2">Write 255 to *<a href="32662.html">InterruptFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43544"></span>43544</td>
+<td class="instruction">LD (32662),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43547"></span>43547</td>
+<td class="instruction">LD HL,32956</td>
+<td class="comment-1" rowspan="6">Add 8 to *<a href="32956.html">PowerUpColour</a>, going back to 8 after 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43550"></span>43550</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43551"></span>43551</td>
+<td class="instruction">ADD A,8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43553"></span>43553</td>
+<td class="instruction">CP 32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43555"></span>43555</td>
+<td class="instruction">JR NZ,<a href="43501.html#43559">Interrupt_Playing_CycleValue</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43557"></span>43557</td>
+<td class="instruction">LD A,8</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43559"></span>
+<div class="comments">
+<div class="paragraph">
+There's a new value on every interrupt, so anything using it flashes quickly.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_Playing_CycleValue</td>
+<td class="address-2"><span id="43559"></span>43559</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Write the new value.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43560"></span>
+<div class="comments">
+<div class="paragraph">
+Shift the noise patterns, to see which of the routines will make a noise this time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43560"></span>43560</td>
+<td class="instruction">LD HL,(32640)</td>
+<td class="comment-1" rowspan="5">Shift *<a href="32638.html#32640">Noise_Rows_Pattern</a>, and set *<a href="32638.html#32639">Noise_Rows_Mask</a> from the bit which comes out.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43563"></span>43563</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43564"></span>43564</td>
+<td class="instruction">LD (32640),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43567"></span>43567</td>
+<td class="instruction">SBC A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43568"></span>43568</td>
+<td class="instruction">LD (32639),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43571"></span>43571</td>
+<td class="instruction">LD HL,(32644)</td>
+<td class="comment-1" rowspan="5">Shift *<a href="32638.html#32644">Noise_Sprites_Pattern</a>, and set *<a href="32638.html#32643">Noise_Sprites_Mask</a> from the bit which comes out.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43574"></span>43574</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43575"></span>43575</td>
+<td class="instruction">LD (32644),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43578"></span>43578</td>
+<td class="instruction">SBC A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43579"></span>43579</td>
+<td class="instruction">LD (32643),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43582"></span>43582</td>
+<td class="instruction">LD HL,(32648)</td>
+<td class="comment-1" rowspan="5">Shift *<a href="32638.html#32648">Noise_Objects_Pattern</a>, and set *<a href="32638.html#32647">Noise_Objects_Mask</a> from the bit which comes out.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43585"></span>43585</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43586"></span>43586</td>
+<td class="instruction">LD (32648),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43589"></span>43589</td>
+<td class="instruction">SBC A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43590"></span>43590</td>
+<td class="instruction">LD (32647),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43593"></span>43593</td>
+<td class="instruction">LD A,(32613)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="43501.html#43636">Interrupt_Playing_Collisions</a> unless this is the first interrupt of the group.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43596"></span>43596</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43597"></span>43597</td>
+<td class="instruction">JR NZ,<a href="43501.html#43636">Interrupt_Playing_Collisions</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43599"></span>43599</td>
+<td class="instruction">CALL <a href="35565.html">Scroll_Landscape</a></td>
+<td class="comment-1" rowspan="1">Call <a href="35565.html">Scroll_Landscape</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43602"></span>
+<div class="comments">
+<div class="paragraph">
+Start the work for a new group. The end of each part might have been removed last time, so put them back.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43602"></span>43602</td>
+<td class="instruction">LD HL,43749</td>
+<td class="comment-1" rowspan="2">Point *<a href="32614.html">InterruptWork_Pointer</a> just before the first part.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43605"></span>43605</td>
+<td class="instruction">LD (32614),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43608"></span>43608</td>
+<td class="instruction">LD HL,51699</td>
+<td class="comment-1" rowspan="4">Write the instructions "DI" and "RET" to the end of each part.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43611"></span>43611</td>
+<td class="instruction">LD (43757),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43614"></span>43614</td>
+<td class="instruction">LD (43762),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43617"></span>43617</td>
+<td class="instruction">LD (43767),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43620"></span>43620</td>
+<td class="instruction">CALL <a href="35149.html">Start_NewColumn</a></td>
+<td class="comment-1" rowspan="1">Call <a href="35149.html">Start_NewColumn</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43623"></span>43623</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="4">Use a short delay and jump to <a href="43501.html#43644">Interrupt_Playing_Delay</a> if the landscape is scrolling.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43625"></span>43625</td>
+<td class="instruction">LD HL,33242</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43628"></span>43628</td>
+<td class="instruction">BIT 5,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43630"></span>43630</td>
+<td class="instruction">JR NZ,<a href="43501.html#43644">Interrupt_Playing_Delay</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43632"></span>43632</td>
+<td class="instruction">ADD A,36</td>
+<td class="comment-1" rowspan="2">Use a longer delay, as <a href="35565.html">Scroll_Landscape</a> had nothing to do, and jump to <a href="43501.html#43644">Interrupt_Playing_Delay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43634"></span>43634</td>
+<td class="instruction">JR <a href="43501.html#43644">Interrupt_Playing_Delay</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43636"></span>
+<div class="comments">
+<div class="paragraph">
+This isn't the first interrupt of the group.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_Playing_Collisions</td>
+<td class="address-2"><span id="43636"></span>43636</td>
+<td class="instruction">CALL <a href="37200.html">Test_Collisions</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37200.html">Test_Collisions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43639"></span>43639</td>
+<td class="instruction">CALL <a href="37318.html">Clear_EnemyPositions</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37318.html">Clear_EnemyPositions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43642"></span>43642</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="1">Set the length of the delay.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43644"></span>
+<div class="comments">
+<div class="paragraph">
+Everything above takes about the same time, so that the drawing always starts at the same point on the television picture.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_Playing_Delay</td>
+<td class="address-2"><span id="43644"></span>43644</td>
+<td class="instruction">LD B,16</td>
+<td class="comment-1" rowspan="1">Set a short delay.</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_Playing_DelayLoop</td>
+<td class="address-2"><span id="43646"></span>43646</td>
+<td class="instruction">DJNZ <a href="43501.html#43646">Interrupt_Playing_DelayLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the delay and loop back to <a href="43501.html#43646">Interrupt_Playing_DelayLoop</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43648"></span>43648</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Loop back to <a href="43501.html#43644">Interrupt_Playing_Delay</a> until the whole delay has finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43649"></span>43649</td>
+<td class="instruction">JP NZ,<a href="43501.html#43644">Interrupt_Playing_Delay</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43652"></span>43652</td>
+<td class="instruction">CALL <a href="34964.html">Move_Stars</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34964.html">Move_Stars</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43655"></span>43655</td>
+<td class="instruction">CALL <a href="43795.html">Animate_StatusPanel</a></td>
+<td class="comment-1" rowspan="1">Call <a href="43795.html">Animate_StatusPanel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43658"></span>43658</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="2">Set one more short delay.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43660"></span>43660</td>
+<td class="instruction">LD B,16</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_Playing_SecondDelayLoop</td>
+<td class="address-2"><span id="43662"></span>43662</td>
+<td class="instruction">DJNZ <a href="43501.html#43662">Interrupt_Playing_SecondDelayLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the delay and loop back to <a href="43501.html#43662">Interrupt_Playing_SecondDelayLoop</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43664"></span>43664</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Set the border colour to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43665"></span>43665</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43667"></span>43667</td>
+<td class="instruction">CALL <a href="34250.html">Draw_PlayingArea</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34250.html">Draw_PlayingArea</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43670"></span>43670</td>
+<td class="instruction">CALL <a href="43989.html">Test_PauseAndStop</a></td>
+<td class="comment-1" rowspan="1">Call <a href="43989.html">Test_PauseAndStop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43673"></span>43673</td>
+<td class="instruction">CALL <a href="43425.html">Update_ScrollPosition</a></td>
+<td class="comment-1" rowspan="1">Call <a href="43425.html">Update_ScrollPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43676"></span>43676</td>
+<td class="instruction">CALL <a href="37987.html">Update_Objects</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37987.html">Update_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43679"></span>43679</td>
+<td class="instruction">CALL <a href="36763.html">Place_Sprites</a></td>
+<td class="comment-1" rowspan="1">Call <a href="36763.html">Place_Sprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43682"></span>43682</td>
+<td class="instruction">LD A,(32613)</td>
+<td class="comment-1" rowspan="3">Call <a href="37067.html">Mark_EnemyPositions</a> on the first and third interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43685"></span>43685</td>
+<td class="instruction">BIT 0,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43687"></span>43687</td>
+<td class="instruction">CALL NZ,<a href="37067.html">Mark_EnemyPositions</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43690"></span>43690</td>
+<td class="instruction">LD A,(32613)</td>
+<td class="comment-1" rowspan="3">Call <a href="44390.html">Run_LevelScript</a> on the second interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43693"></span>43693</td>
+<td class="instruction">CP 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43695"></span>43695</td>
+<td class="instruction">CALL Z,<a href="44390.html">Run_LevelScript</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43698"></span>43698</td>
+<td class="instruction">LD A,(32612)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="43501.html#43715">Interrupt_Playing_ThirdDelay</a> if *<a href="32612.html">InterruptDepth</a> shows that an earlier interrupt is still working.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43701"></span>43701</td>
+<td class="instruction">CP 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43703"></span>43703</td>
+<td class="instruction">JR NZ,<a href="43501.html#43715">Interrupt_Playing_ThirdDelay</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43705"></span>43705</td>
+<td class="instruction">LD A,(32613)</td>
+<td class="comment-1" rowspan="4">Call <a href="36149.html#36165">Continue_Landscape</a> on the second and third interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43708"></span>43708</td>
+<td class="instruction">SUB 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43710"></span>43710</td>
+<td class="instruction">CP 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43712"></span>43712</td>
+<td class="instruction">CALL C,<a href="36149.html#36165">Continue_Landscape</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43715"></span>
+<div class="comments">
+<div class="paragraph">
+The drawing and the movement are finished, so only the new column is left to do.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_Playing_ThirdDelay</td>
+<td class="address-2"><span id="43715"></span>43715</td>
+<td class="instruction">LD A,6</td>
+<td class="comment-1" rowspan="2">Set another short delay.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43717"></span>43717</td>
+<td class="instruction">LD B,16</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_Playing_ThirdDelayLoop</td>
+<td class="address-2"><span id="43719"></span>43719</td>
+<td class="instruction">DJNZ <a href="43501.html#43719">Interrupt_Playing_ThirdDelayLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the delay and loop back to <a href="43501.html#43719">Interrupt_Playing_ThirdDelayLoop</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43721"></span>43721</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Set the border colour to BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43722"></span>43722</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43724"></span>
+<div class="comments">
+<div class="paragraph">
+The rest of the work is making the new column. It can take longer than the time that's left, so another interrupt is allowed to happen in the middle of it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43724"></span>43724</td>
+<td class="instruction">LD HL,(32614)</td>
+<td class="comment-1" rowspan="4">Move *<a href="32614.html">InterruptWork_Pointer</a> to the next part.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43727"></span>43727</td>
+<td class="instruction">LD DE,5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43730"></span>43730</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43731"></span>43731</td>
+<td class="instruction">LD (32614),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43734"></span>43734</td>
+<td class="instruction">LD A,(32612)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="43501.html#43749">Interrupt_Playing_RunPart</a> if *<a href="32612.html">InterruptDepth</a> shows that no earlier interrupt is still working.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43737"></span>43737</td>
+<td class="instruction">CP 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43739"></span>43739</td>
+<td class="instruction">JR Z,<a href="43501.html#43749">Interrupt_Playing_RunPart</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43741"></span>
+<div class="comments">
+<div class="paragraph">
+An earlier interrupt hasn't finished, so this one can't start the next part. Remove the "DI" and "RET" from the end of the previous part instead, so that the earlier interrupt goes straight on to this one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43741"></span>43741</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="4">Replace both instructions with "NOP".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43742"></span>43742</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43744"></span>43744</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43745"></span>43745</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43747"></span>43747</td>
+<td class="instruction">JR <a href="43501.html#43775">Interrupt_Playing_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43501.html#43775">Interrupt_Playing_Finish</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43749"></span>
+<div class="comments">
+<div class="paragraph">
+Run the next part.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_Playing_RunPart</td>
+<td class="address-2"><span id="43749"></span>43749</td>
+<td class="instruction">LD DE,43775</td>
+<td class="comment-1" rowspan="2">Stash the address of <a href="43501.html#43775">Interrupt_Playing_Finish</a> on the stack, for the part to return to.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43752"></span>43752</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43753"></span>43753</td>
+<td class="instruction">JP (HL)</td>
+<td class="comment-1" rowspan="1">Jump to the part.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43754"></span>
+<div class="comments">
+<div class="paragraph">
+The first part makes the bottom six rows of the new column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_Playing_FirstPart</td>
+<td class="address-1"><span id="43754"></span>43754</td>
+<td class="instruction">CALL <a href="35181.html">Make_NewColumn</a></td>
+<td class="comment-1" rowspan="1">Call <a href="35181.html">Make_NewColumn</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43757"></span>
+<div class="comments">
+<div class="paragraph">
+This part ends here, unless the next interrupt removes these instructions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_Playing_FirstPart_End</td>
+<td class="address-1"><span id="43757"></span>43757</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43758"></span>43758</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43759"></span>
+<div class="comments">
+<div class="paragraph">
+The second part makes the middle six rows.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_Playing_SecondPart</td>
+<td class="address-1"><span id="43759"></span>43759</td>
+<td class="instruction">CALL <a href="35181.html">Make_NewColumn</a></td>
+<td class="comment-1" rowspan="1">Call <a href="35181.html">Make_NewColumn</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43762"></span>
+<div class="comments">
+<div class="paragraph">
+This part ends here, unless the next interrupt removes these instructions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_Playing_SecondPart_End</td>
+<td class="address-1"><span id="43762"></span>43762</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43763"></span>43763</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43764"></span>
+<div class="comments">
+<div class="paragraph">
+The third part makes the top six rows.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_Playing_ThirdPart</td>
+<td class="address-1"><span id="43764"></span>43764</td>
+<td class="instruction">CALL <a href="35181.html">Make_NewColumn</a></td>
+<td class="comment-1" rowspan="1">Call <a href="35181.html">Make_NewColumn</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43767"></span>
+<div class="comments">
+<div class="paragraph">
+This part ends here, unless the next interrupt removes these instructions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_Playing_ThirdPart_End</td>
+<td class="address-1"><span id="43767"></span>43767</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43768"></span>43768</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43769"></span>
+<div class="comments">
+<div class="paragraph">
+The last part allows a new group to start.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_Playing_LastPart</td>
+<td class="address-1"><span id="43769"></span>43769</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43770"></span>43770</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="32613.html">FrameStep</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43771"></span>43771</td>
+<td class="instruction">LD (32613),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43774"></span>43774</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43775"></span>
+<div class="comments">
+<div class="paragraph">
+All of the work for this interrupt is done.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_Playing_Finish</td>
+<td class="address-2"><span id="43775"></span>43775</td>
+<td class="instruction">LD HL,32612</td>
+<td class="comment-1" rowspan="2">Take 1 from *<a href="32612.html">InterruptDepth</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43778"></span>43778</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43779"></span>
+<div class="comments">
+<div class="paragraph">
+Interrupts which come too soon only do this part.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Interrupt_Playing_Restore</td>
+<td class="address-2"><span id="43779"></span>43779</td>
+<td class="instruction">POP IY</td>
+<td class="comment-1" rowspan="8">Restore <span class="register">IY</span>, <span class="register">IX</span> and the shadow registers from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43781"></span>43781</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43783"></span>43783</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43784"></span>43784</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43785"></span>43785</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43786"></span>43786</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43787"></span>43787</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43788"></span>43788</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43789"></span>43789</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="4">Restore <span class="register">BC</span>, <span class="register">DE</span>, <span class="register">HL</span> and <span class="register">AF</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43790"></span>43790</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43791"></span>43791</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43792"></span>43792</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43793"></span>43793</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43794"></span>43794</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="43492.html">43492</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#43501">Map</a></td>
+<td class="next">
+Next: <a href="43795.html">43795</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/A9ED.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

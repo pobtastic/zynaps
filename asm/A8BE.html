@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at A8BE</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at A8BE. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at A8BE" />
+<meta property="og:description" content="Zynaps: Routine at A8BE. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/A8BE.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/A8BE.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at A8BE",
+"name": "Zynaps: Routine at A8BE",
+"description": "Zynaps: Routine at A8BE. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/A8BE.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at A8BE"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/A8BE.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A7F7.html">A7F7</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a8be">Map</a></td>
+<td class="next">
+Next: <a href="A919.html">A919</a>
+</td>
+</tr>
+</table>
+<div class="description">A8BE: Draw Emblem</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="AB13.html">Animate_StatusPanel</a>.
+</div>
+<div class="paragraph">
+Draws one of the two spinning emblems on the status panel. Only the left-hand half is stored, as the right-hand half is a mirror image.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Colour</td>
+</tr>
+<tr>
+<td class="register">BC</td>
+<td class="register-desc">Frame number</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Attribute buffer address</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Emblem</td>
+<td class="address-2"><span id="a8be"></span>A8BE</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="9">Write the colour to all four character blocks, keeping the address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8bf"></span>A8BF</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8c0"></span>A8C0</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8c1"></span>A8C1</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8c2"></span>A8C2</td>
+<td class="instruction">LD DE,$001F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8c5"></span>A8C5</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8c6"></span>A8C6</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8c7"></span>A8C7</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8c8"></span>A8C8</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8c9"></span>A8C9</td>
+<td class="instruction">LD B,$00</td>
+<td class="comment-1" rowspan="7">Look up the frame in <a href="A919.html">Graphics_Emblem_Frames</a>, and point <span class="register">DE</span> at its graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8cb"></span>A8CB</td>
+<td class="instruction">LD HL,$A919</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8ce"></span>A8CE</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8cf"></span>A8CF</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8d0"></span>A8D0</td>
+<td class="instruction">LD HL,$A929</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8d3"></span>A8D3</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8d4"></span>A8D4</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8d5"></span>A8D5</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the attribute buffer address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8d6"></span>A8D6</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="6">Change the address to one in the screen buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8d7"></span>A8D7</td>
+<td class="instruction">XOR %01010000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8d9"></span>A8D9</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8da"></span>A8DA</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8db"></span>A8DB</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8dc"></span>A8DC</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8dd"></span>A8DD</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="3">Load the high byte of <a href="FB00.html">MirroredBytes</a> into <span class="register">H'</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8de"></span>A8DE</td>
+<td class="instruction">LD H,$FB</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8e0"></span>A8E0</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8e1"></span>A8E1</td>
+<td class="instruction">LD B,$02</td>
+<td class="comment-1" rowspan="1">Set a counter for the two rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8e3"></span>A8E3</td>
+<td class="instruction">BIT 0,C</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A8BE.html#a901">Draw_Emblem_Row</a> unless this frame is drawn turned around, or start on the right if it is.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8e5"></span>A8E5</td>
+<td class="instruction">JR Z,<a href="A8BE.html#a901">Draw_Emblem_Row</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8e7"></span>A8E7</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a8e8"></span>
+<div class="comments">
+<div class="paragraph">
+Turn the emblem around, by reading the graphics backwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Emblem_TurnedRow</td>
+<td class="address-2"><span id="a8e8"></span>A8E8</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the row counter on the stack, and set a counter for 08 lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8e9"></span>A8E9</td>
+<td class="instruction">LD B,$08</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Emblem_TurnedLoop</td>
+<td class="address-2"><span id="a8eb"></span>A8EB</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="7">Fetch the line, and its mirror image from <a href="FB00.html">MirroredBytes</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8ec"></span>A8EC</td>
+<td class="instruction">DEC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8ed"></span>A8ED</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8ee"></span>A8EE</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8ef"></span>A8EF</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8f0"></span>A8F0</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8f1"></span>A8F1</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8f2"></span>A8F2</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="3">Write the mirror image on the right and the line on the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8f3"></span>A8F3</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8f4"></span>A8F4</td>
+<td class="instruction">LD (HL),C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8f5"></span>A8F5</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="3">Move to the next line, and loop back to <a href="A8BE.html#a8eb">Draw_Emblem_TurnedLoop</a> until the row is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8f6"></span>A8F6</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8f7"></span>A8F7</td>
+<td class="instruction">DJNZ <a href="A8BE.html#a8eb">Draw_Emblem_TurnedLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8f9"></span>A8F9</td>
+<td class="instruction">LD BC,$F820</td>
+<td class="comment-1" rowspan="2">Move to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8fc"></span>A8FC</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8fd"></span>A8FD</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the row counter from the stack, and loop back to <a href="A8BE.html#a8e8">Draw_Emblem_TurnedRow</a> until both are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8fe"></span>A8FE</td>
+<td class="instruction">DJNZ <a href="A8BE.html#a8e8">Draw_Emblem_TurnedRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a900"></span>A900</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a901"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the emblem normally.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Emblem_Row</td>
+<td class="address-2"><span id="a901"></span>A901</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the row counter on the stack, and set a counter for 08 lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a902"></span>A902</td>
+<td class="instruction">LD B,$08</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Emblem_Loop</td>
+<td class="address-2"><span id="a904"></span>A904</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="3">Write the line on the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a905"></span>A905</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a906"></span>A906</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a907"></span>A907</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="6">Write its mirror image from <a href="FB00.html">MirroredBytes</a> on the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a908"></span>A908</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a909"></span>A909</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a90a"></span>A90A</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a90b"></span>A90B</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a90c"></span>A90C</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a90d"></span>A90D</td>
+<td class="instruction">DEC L</td>
+<td class="comment-1" rowspan="3">Move to the next line, and loop back to <a href="A8BE.html#a904">Draw_Emblem_Loop</a> until the row is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a90e"></span>A90E</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a90f"></span>A90F</td>
+<td class="instruction">DJNZ <a href="A8BE.html#a904">Draw_Emblem_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a911"></span>A911</td>
+<td class="instruction">LD BC,$F820</td>
+<td class="comment-1" rowspan="2">Move to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a914"></span>A914</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a915"></span>A915</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the row counter from the stack, and loop back to <a href="A8BE.html#a901">Draw_Emblem_Row</a> until both are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a916"></span>A916</td>
+<td class="instruction">DJNZ <a href="A8BE.html#a901">Draw_Emblem_Row</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a918"></span>A918</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A7F7.html">A7F7</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a8be">Map</a></td>
+<td class="next">
+Next: <a href="A919.html">A919</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/43198.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

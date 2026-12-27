@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at B2F0</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at B2F0. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at B2F0" />
+<meta property="og:description" content="Zynaps: Routine at B2F0. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/B2F0.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/B2F0.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at B2F0",
+"name": "Zynaps: Routine at B2F0",
+"description": "Zynaps: Routine at B2F0. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/B2F0.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B2F0"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/B2F0.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B2CF.html">B2CF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b2f0">Map</a></td>
+<td class="next">
+Next: <a href="B30C.html">B30C</a>
+</td>
+</tr>
+</table>
+<div class="description">B2F0: Request Sound</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="9C1D.html">Fire_Laser</a>, <a href="9E67.html">Object_UpdateBomb</a>, <a href="A0EB.html">Fire_EnemyShot</a>, <a href="A1FD.html">Object_UpdatePowerUp</a>, <a href="A2D6.html">Start_PowerUp</a> and <a href="ABF0.html">Stop_Sound</a>.
+</div>
+<div class="paragraph">
+Starts a sound effect, unless a more important one is already playing.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Sound number, or 00 to stop the sound</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Request_Sound</td>
+<td class="address-2"><span id="b2f0"></span>B2F0</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b2f1"></span>B2F1</td>
+<td class="instruction">LD HL,$7F97</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B2F0.html#b2f9">Request_Sound_TestCurrent</a> unless the sound should stop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b2f4"></span>B2F4</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b2f5"></span>B2F5</td>
+<td class="instruction">JR NZ,<a href="B2F0.html#b2f9">Request_Sound_TestCurrent</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b2f7"></span>B2F7</td>
+<td class="instruction">LD A,$80</td>
+<td class="comment-1" rowspan="1">Use a silent sound, which is more important than any of the others.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b2f9"></span>
+<div class="comments">
+<div class="paragraph">
+Sounds with a higher number are more important.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Request_Sound_TestCurrent</td>
+<td class="address-2"><span id="b2f9"></span>B2F9</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B2F0.html#b30a">Request_Sound_Return</a> if it has a lower number than *<a href="7F97.html">CurrentSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b2fa"></span>B2FA</td>
+<td class="instruction">JR C,<a href="B2F0.html#b30a">Request_Sound_Return</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b2fc"></span>B2FC</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Make this the current sound.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b2fd"></span>B2FD</td>
+<td class="instruction">LD A,$80</td>
+<td class="comment-1" rowspan="2">Write 80 to *<a href="7F96.html">InterruptFlag</a>, which makes <a href="B30C.html">Play_Sound</a> start again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b2ff"></span>B2FF</td>
+<td class="instruction">LD ($7F96),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b302"></span>B302</td>
+<td class="instruction">LD HL,$81C5</td>
+<td class="comment-1" rowspan="2">Set bit 0 of *<a href="81C5.html">WaitingTasks</a>, to play the sound.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b305"></span>B305</td>
+<td class="instruction">SET 0,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b307"></span>B307</td>
+<td class="instruction">LD ($7F96),A</td>
+<td class="comment-1" rowspan="1">Write 80 to *<a href="7F96.html">InterruptFlag</a> again.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b30a"></span>
+<div class="comments">
+<div class="paragraph">
+This leaves the current sound alone if it was more important.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Request_Sound_Return</td>
+<td class="address-2"><span id="b30a"></span>B30A</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b30b"></span>B30B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B2CF.html">B2CF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b2f0">Map</a></td>
+<td class="next">
+Next: <a href="B30C.html">B30C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/45808.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

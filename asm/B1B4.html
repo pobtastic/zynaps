@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at B1B4</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at B1B4. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at B1B4" />
+<meta property="og:description" content="Zynaps: Routine at B1B4. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/B1B4.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/B1B4.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at B1B4",
+"name": "Zynaps: Routine at B1B4",
+"description": "Zynaps: Routine at B1B4. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/B1B4.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B1B4"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/B1B4.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B197.html">B197</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b1b4">Map</a></td>
+<td class="next">
+Next: <a href="B200.html">B200</a>
+</td>
+</tr>
+</table>
+<div class="description">B1B4: Play Game</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="B200.html">Main_Loop</a>.
+</div>
+<div class="paragraph">
+Hands over to the interrupt routine at <a href="A9ED.html">Interrupt_Playing</a>, which runs the game itself. This just does the waiting tasks until play stops.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">The reason that play stopped, from *<a href="7F7D.html">StopReason</a></td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game</td>
+<td class="address-2"><span id="b1b4"></span>B1B4</td>
+<td class="instruction">LD A,$C8</td>
+<td class="comment-1" rowspan="2">Write C8 to *<a href="7F6A.html">ScrollPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1b6"></span>B1B6</td>
+<td class="instruction">LD ($7F6A),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1b9"></span>B1B9</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="2">Write 08 to *<a href="7F6B.html">ScrollPosition_Toggle</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1bb"></span>B1BB</td>
+<td class="instruction">LD ($7F6B),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1be"></span>B1BE</td>
+<td class="instruction">LD HL,$FF00</td>
+<td class="comment-1" rowspan="2">Clear *<a href="81C5.html">WaitingTasks</a>, and allow every task in *<a href="81C6.html">AllowedTasks</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1c1"></span>B1C1</td>
+<td class="instruction">LD ($81C5),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1c4"></span>B1C4</td>
+<td class="instruction">LD HL,$81C5</td>
+<td class="comment-1" rowspan="2">Set bit 2 of *<a href="81C5.html">WaitingTasks</a>, to show the selected power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1c7"></span>B1C7</td>
+<td class="instruction">SET 2,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1c9"></span>B1C9</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="7">Clear *<a href="7F65.html">FrameStep</a>, *<a href="7F64.html">InterruptDepth</a>, *<a href="7F97.html">CurrentSound</a>, *<a href="7F7C.html">StopRequest</a>, *<a href="7F7D.html">StopReason</a> and *<a href="974C.html">LandingAttempts</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1ca"></span>B1CA</td>
+<td class="instruction">LD ($7F65),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1cd"></span>B1CD</td>
+<td class="instruction">LD ($7F64),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1d0"></span>B1D0</td>
+<td class="instruction">LD ($7F97),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1d3"></span>B1D3</td>
+<td class="instruction">LD ($7F7C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1d6"></span>B1D6</td>
+<td class="instruction">LD ($7F7D),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1d9"></span>B1D9</td>
+<td class="instruction">LD ($974C),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b1dc"></span>
+<div class="comments">
+<div class="paragraph">
+Change the interrupts straight after one has happened, so that the game starts on a whole frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1dc"></span>B1DC</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="3">Wait for the next frame, then disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1dd"></span>B1DD</td>
+<td class="instruction">HALT</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1de"></span>B1DE</td>
+<td class="instruction">DI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1df"></span>B1DF</td>
+<td class="instruction">LD HL,$A9ED</td>
+<td class="comment-1" rowspan="2">Point the interrupts at <a href="A9ED.html">Interrupt_Playing</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1e2"></span>B1E2</td>
+<td class="instruction">LD ($FDFE),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1e5"></span>B1E5</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b1e6"></span>
+<div class="comments">
+<div class="paragraph">
+The interrupts are running the game now, so this only has to do the waiting tasks.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Loop</td>
+<td class="address-2"><span id="b1e6"></span>B1E6</td>
+<td class="instruction">CALL <a href="AC07.html">Run_WaitingTask</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AC07.html">Run_WaitingTask</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1e9"></span>B1E9</td>
+<td class="instruction">LD A,($7F7D)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B1B4.html#b1f1">Play_Game_Stop</a> if *<a href="7F7D.html">StopReason</a> shows that play has stopped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1ec"></span>B1EC</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1ed"></span>B1ED</td>
+<td class="instruction">JR NZ,<a href="B1B4.html#b1f1">Play_Game_Stop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1ef"></span>B1EF</td>
+<td class="instruction">JR <a href="B1B4.html#b1e6">Play_Game_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B1B4.html#b1e6">Play_Game_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b1f1"></span>
+<div class="comments">
+<div class="paragraph">
+Play has stopped, so take control back from the interrupt routine.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Game_Stop</td>
+<td class="address-2"><span id="b1f1"></span>B1F1</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1f2"></span>B1F2</td>
+<td class="instruction">LD HL,$A9E4</td>
+<td class="comment-1" rowspan="2">Point the interrupts at <a href="A9E4.html">Interrupt_Waiting</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1f5"></span>B1F5</td>
+<td class="instruction">LD ($FDFE),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1f8"></span>B1F8</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1f9"></span>B1F9</td>
+<td class="instruction">CALL <a href="A98D.html">Save_StatusPanel</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A98D.html">Save_StatusPanel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1fc"></span>B1FC</td>
+<td class="instruction">LD A,($7F7D)</td>
+<td class="comment-1" rowspan="1">Fetch the reason from *<a href="7F7D.html">StopReason</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b1ff"></span>B1FF</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B197.html">B197</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b1b4">Map</a></td>
+<td class="next">
+Next: <a href="B200.html">B200</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/45492.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

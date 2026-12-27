@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 37318</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 37318. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 37318" />
+<meta property="og:description" content="Zynaps: Routine at 37318. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/37318.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/37318.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 37318",
+"name": "Zynaps: Routine at 37318",
+"description": "Zynaps: Routine at 37318. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/37318.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 37318"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/37318.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37200.html">37200</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37318">Map</a></td>
+<td class="next">
+Next: <a href="37346.html">37346</a>
+</td>
+</tr>
+</table>
+<div class="description">37318: Clear Enemy Positions</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="35899.html">Clear_Landscape</a>, <a href="43501.html">Interrupt_Playing</a> and <a href="45091.html">Start_Life</a>.
+</div>
+<div class="paragraph">
+Clears all 400 bytes of <a href="64512.html">EnemyColumns</a> and <a href="64768.html">EnemyRows</a> which are used for collisions, using the stack pointer as it's the quickest way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_EnemyPositions</td>
+<td class="address-2"><span id="37318"></span>37318</td>
+<td class="instruction">LD (37343),SP</td>
+<td class="comment-1" rowspan="1">Store the stack pointer in the instruction which restores it at <a href="37318.html#37342">Clear_EnemyPositions_Finish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37322"></span>37322</td>
+<td class="instruction">LD SP,64912</td>
+<td class="comment-1" rowspan="2">Point the stack pointer at the end of the positions, and load two empty bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37325"></span>37325</td>
+<td class="instruction">LD HL,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37328"></span>37328</td>
+<td class="instruction">LD B,20</td>
+<td class="comment-1" rowspan="1">Set a counter for 20 blocks of 20 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_EnemyPositions_Loop</td>
+<td class="address-2"><span id="37330"></span>37330</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="11">Clear a block, and loop back to <a href="37318.html#37330">Clear_EnemyPositions_Loop</a> until they're all clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37331"></span>37331</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37332"></span>37332</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37333"></span>37333</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37334"></span>37334</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37335"></span>37335</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37336"></span>37336</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37337"></span>37337</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37338"></span>37338</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37339"></span>37339</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37340"></span>37340</td>
+<td class="instruction">DJNZ <a href="37318.html#37330">Clear_EnemyPositions_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37342"></span>
+<div class="comments">
+<div class="paragraph">
+All of the positions are clear.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_EnemyPositions_Finish</td>
+<td class="address-1"><span id="37342"></span>37342</td>
+<td class="instruction">LD SP,0</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer. The value is written here at the start of the routine.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37345"></span>37345</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37200.html">37200</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37318">Map</a></td>
+<td class="next">
+Next: <a href="37346.html">37346</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/91C6.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

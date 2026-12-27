@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Game status buffer entry at 62316</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Game status buffer entry at 62316. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Game status buffer entry at 62316" />
+<meta property="og:description" content="Zynaps: Game status buffer entry at 62316. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/62316.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/62316.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Game status buffer entry at 62316",
+"name": "Zynaps: Game status buffer entry at 62316",
+"description": "Zynaps: Game status buffer entry at 62316. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/62316.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at 62316"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/62316.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61740.html">61740</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62316">Map</a></td>
+<td class="next">
+Next: <a href="63020.html">63020</a>
+</td>
+</tr>
+</table>
+<div class="description">62316: Objects</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Everything which moves around the screen. Each object uses 44 bytes. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Offset</th>
+<th colspan="1" rowspan="1">Contents</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="left" colspan="1" rowspan="1">Address of the sprite (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="left" colspan="1" rowspan="1">Animation frame</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">3</td>
+<td class="left" colspan="1" rowspan="1">Horizontal position (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">5</td>
+<td class="left" colspan="1" rowspan="1">Vertical position (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">7</td>
+<td class="left" colspan="1" rowspan="1">Type, which picks a routine from <a href="33018.html">JumpTable_Objects</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">8</td>
+<td class="left" colspan="1" rowspan="1">Flags (bit 7 for active, bit 5 for being on the screen)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">9</td>
+<td class="left" colspan="1" rowspan="1">Address of its entries in <a href="63020.html">SpriteDrawingEntries</a> (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">11</td>
+<td class="left" colspan="1" rowspan="1">A bit for each character row to draw</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">12</td>
+<td class="left" colspan="1" rowspan="1">Points for destroying it</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">13</td>
+<td class="left" colspan="1" rowspan="1">Hits left for an enemy, or a bit for each enemy being touched</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">14</td>
+<td class="left" colspan="1" rowspan="1">Horizontal speed (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">16</td>
+<td class="left" colspan="1" rowspan="1">Horizontal acceleration (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">18</td>
+<td class="left" colspan="1" rowspan="1">Vertical speed (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">20</td>
+<td class="left" colspan="1" rowspan="1">Vertical acceleration (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">22</td>
+<td class="left" colspan="1" rowspan="1">Direction, from 0 to 63</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">23</td>
+<td class="left" colspan="1" rowspan="1">Speed, for objects which use a direction</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">24</td>
+<td class="left" colspan="1" rowspan="1">Chance of firing</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">25</td>
+<td class="left" colspan="1" rowspan="1">Speed of its shots, and how far they can turn</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">26</td>
+<td class="left" colspan="1" rowspan="1">Entry number in <a href="32885.html">ActiveWaves</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">27</td>
+<td class="left" colspan="1" rowspan="1">Timer for the current movement command</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">28</td>
+<td class="left" colspan="1" rowspan="1">Current movement command</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">29</td>
+<td class="left" colspan="1" rowspan="1">Position in the movement pattern (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">31</td>
+<td class="left" colspan="1" rowspan="1">Repeat counter for the movement pattern</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">32</td>
+<td class="left" colspan="1" rowspan="1">How often its shots can turn</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">33</td>
+<td class="left" colspan="1" rowspan="1">How its shots are aimed</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">34</td>
+<td class="left" colspan="1" rowspan="1">How long its shots last</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">35</td>
+<td class="left" colspan="1" rowspan="1">The memory used by the sprite</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">36</td>
+<td class="left" colspan="1" rowspan="1">The object's own bit, for collisions</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">37</td>
+<td class="left" colspan="1" rowspan="1">Colour, which is in the PAPER as sprites are inverted</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">38</td>
+<td class="left" colspan="1" rowspan="1">Time left, bounces left, or the power-up in an explosion</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">39</td>
+<td class="left" colspan="1" rowspan="1">Turning timer, or the delay before an explosion</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">40</td>
+<td class="left" colspan="1" rowspan="1">How often it can turn</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">41</td>
+<td class="left" colspan="1" rowspan="1">Pointer to the object's target (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">43</td>
+<td class="left" colspan="1" rowspan="1">How far it can turn each time</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62316"></span>
+<div class="comments">
+<div class="paragraph">
+The ship.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_Ship</td>
+<td class="address-1"><span id="62316"></span>62316</td>
+<td class="instruction">DEFB 148,126,1,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62324"></span>62324</td>
+<td class="instruction">DEFB 0,44,246,224,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62332"></span>62332</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62340"></span>62340</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62348"></span>62348</td>
+<td class="instruction">DEFB 0,0,0,0,1,69,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62356"></span>62356</td>
+<td class="instruction">DEFB 0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62360"></span>
+<div class="comments">
+<div class="paragraph">
+The five enemies.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_Enemies</td>
+<td class="address-1"><span id="62360"></span>62360</td>
+<td class="instruction">DEFB 0,0,1,0,0,0,0,0,0,80,246,224,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,66,0,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62404"></span>62404</td>
+<td class="instruction">DEFB 0,0,1,0,0,0,0,0,0,116,246,224,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,66,0,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62448"></span>62448</td>
+<td class="instruction">DEFB 0,0,1,0,0,0,0,0,0,152,246,224,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,66,0,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62492"></span>62492</td>
+<td class="instruction">DEFB 0,0,1,0,0,0,0,0,0,188,246,224,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,66,0,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62536"></span>62536</td>
+<td class="instruction">DEFB 0,0,1,0,0,0,0,0,0,224,246,224,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,66,0,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62580"></span>
+<div class="comments">
+<div class="paragraph">
+The three enemy shots.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_EnemyShots</td>
+<td class="address-1"><span id="62580"></span>62580</td>
+<td class="instruction">DEFB 213,126,1,0,0,0,0,0,0,52,247,192,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32,65,0,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62624"></span>62624</td>
+<td class="instruction">DEFB 213,126,1,0,0,0,0,0,0,76,247,192,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,64,65,0,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62668"></span>62668</td>
+<td class="instruction">DEFB 213,126,1,0,0,0,0,0,0,100,247,192,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,128,65,0,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62712"></span>
+<div class="comments">
+<div class="paragraph">
+The four laser shots.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_LaserShots</td>
+<td class="address-1"><span id="62712"></span>62712</td>
+<td class="instruction">DEFB 200,126,1,0,0,0,0,1,0,124,247,128,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,65,0,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62756"></span>62756</td>
+<td class="instruction">DEFB 200,126,1,0,0,0,0,1,0,136,247,128,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,65,0,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62800"></span>62800</td>
+<td class="instruction">DEFB 200,126,1,0,0,0,0,1,0,148,247,128,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,65,0,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62844"></span>62844</td>
+<td class="instruction">DEFB 200,126,1,0,0,0,0,1,0,160,247,128,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,65,0,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62888"></span>
+<div class="comments">
+<div class="paragraph">
+These two are used by the special weapons.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_SpecialWeapon_Second</td>
+<td class="address-1"><span id="62888"></span>62888</td>
+<td class="instruction">DEFB 213,126,1,0,0,0,0,9</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62896"></span>62896</td>
+<td class="instruction">DEFB 0,172,247,192,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62904"></span>62904</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62912"></span>62912</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62920"></span>62920</td>
+<td class="instruction">DEFB 0,0,0,0,32,72,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62928"></span>62928</td>
+<td class="instruction">DEFB 0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">Object_SpecialWeapon_First</td>
+<td class="address-1"><span id="62932"></span>62932</td>
+<td class="instruction">DEFB 213,126,1,0,0,0,0,9</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62940"></span>62940</td>
+<td class="instruction">DEFB 0,196,247,192,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62948"></span>62948</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62956"></span>62956</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62964"></span>62964</td>
+<td class="instruction">DEFB 0,0,0,0,64,72,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62972"></span>62972</td>
+<td class="instruction">DEFB 0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62976"></span>
+<div class="comments">
+<div class="paragraph">
+The corner markers, which are used to aim the homing missiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_CornerMarkers</td>
+<td class="address-1"><span id="62976"></span>62976</td>
+<td class="instruction">DEFB 174,126,1,0,0,0,0,6</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62984"></span>62984</td>
+<td class="instruction">DEFB 0,220,247,224,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="62992"></span>62992</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63000"></span>63000</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63008"></span>63008</td>
+<td class="instruction">DEFB 0,0,0,0,64,120,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="63016"></span>63016</td>
+<td class="instruction">DEFB 0,0,0,0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61740.html">61740</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62316">Map</a></td>
+<td class="next">
+Next: <a href="63020.html">63020</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/F36C.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

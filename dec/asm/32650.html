@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Game status buffer entry at 32650</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Game status buffer entry at 32650. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Game status buffer entry at 32650" />
+<meta property="og:description" content="Zynaps: Game status buffer entry at 32650. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/32650.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/32650.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Game status buffer entry at 32650",
+"name": "Zynaps: Game status buffer entry at 32650",
+"description": "Zynaps: Game status buffer entry at 32650. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/32650.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at 32650"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/32650.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32638.html">32638</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32650">Map</a></td>
+<td class="next">
+Next: <a href="32662.html">32662</a>
+</td>
+</tr>
+</table>
+<div class="description">32650: Sound State</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The sound effect which is playing. The first seven bytes are copied from <a href="32346.html">Data_SoundEffects</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sound_FirstPitch</td>
+<td class="address-1"><span id="32650"></span>32650</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">First pitch.</td>
+</tr>
+<tr>
+<td class="asm-label">Sound_FirstPitch_Change</td>
+<td class="address-1"><span id="32651"></span>32651</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Change to the first pitch.</td>
+</tr>
+<tr>
+<td class="asm-label">Sound_SecondPitch</td>
+<td class="address-1"><span id="32652"></span>32652</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Second pitch.</td>
+</tr>
+<tr>
+<td class="asm-label">Sound_SecondPitch_Change</td>
+<td class="address-1"><span id="32653"></span>32653</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Change to the second pitch.</td>
+</tr>
+<tr>
+<td class="asm-label">Sound_ChangeAdjustment</td>
+<td class="address-1"><span id="32654"></span>32654</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Added to both changes after each section.</td>
+</tr>
+<tr>
+<td class="asm-label">Sound_SectionsLeft</td>
+<td class="address-1"><span id="32655"></span>32655</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Sections left.</td>
+</tr>
+<tr>
+<td class="asm-label">Sound_Flags</td>
+<td class="address-1"><span id="32656"></span>32656</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Flags.</td>
+</tr>
+<tr>
+<td class="asm-label">Sound_FirstLength</td>
+<td class="address-1"><span id="32657"></span>32657</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Frames in a section with the first pitch.</td>
+</tr>
+<tr>
+<td class="asm-label">Sound_SecondLength</td>
+<td class="address-1"><span id="32658"></span>32658</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Frames in a section with the second pitch.</td>
+</tr>
+<tr>
+<td class="asm-label">Sound_CurrentFirstPitch</td>
+<td class="address-1"><span id="32659"></span>32659</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">First pitch at the moment.</td>
+</tr>
+<tr>
+<td class="asm-label">Sound_CurrentSecondPitch</td>
+<td class="address-1"><span id="32660"></span>32660</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Second pitch at the moment.</td>
+</tr>
+<tr>
+<td class="asm-label">Sound_FramesLeft</td>
+<td class="address-1"><span id="32661"></span>32661</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Frames left in this section.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32638.html">32638</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32650">Map</a></td>
+<td class="next">
+Next: <a href="32662.html">32662</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/7F8A.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

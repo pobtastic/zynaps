@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at B21C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at B21C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at B21C" />
+<meta property="og:description" content="Zynaps: Routine at B21C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/B21C.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/B21C.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at B21C",
+"name": "Zynaps: Routine at B21C",
+"description": "Zynaps: Routine at B21C. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/B21C.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B21C"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/B21C.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B200.html">B200</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b21c">Map</a></td>
+<td class="next">
+Next: <a href="B28B.html">B28B</a>
+</td>
+</tr>
+</table>
+<div class="description">B21C: Reset Ship</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="B023.html">Start_Life</a>.
+</div>
+<div class="paragraph">
+Puts the ship at its starting position, and sets up the special weapon if the player still has one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_Ship</td>
+<td class="address-2"><span id="b21c"></span>B21C</td>
+<td class="instruction">LD IY,$F36C</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at <a href="F36C.html">Object_Ship</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b220"></span>B220</td>
+<td class="instruction">LD (IY+$03),$00</td>
+<td class="comment-1" rowspan="2">Set the horizontal position to 1400.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b224"></span>B224</td>
+<td class="instruction">LD (IY+$04),$14</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b228"></span>B228</td>
+<td class="instruction">LD (IY+$05),$00</td>
+<td class="comment-1" rowspan="2">Set the vertical position to 0800.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b22c"></span>B22C</td>
+<td class="instruction">LD (IY+$06),$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b230"></span>B230</td>
+<td class="instruction">SET 7,(IY+$08)</td>
+<td class="comment-1" rowspan="1">Make the ship active.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b234"></span>B234</td>
+<td class="instruction">LD (IY+$25),$68</td>
+<td class="comment-1" rowspan="1">Write 68 to the ship's colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b238"></span>B238</td>
+<td class="instruction">LD A,$20</td>
+<td class="comment-1" rowspan="4">Set the horizontal acceleration to 20, and the vertical acceleration to 40.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b23a"></span>B23A</td>
+<td class="instruction">LD ($F37C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b23d"></span>B23D</td>
+<td class="instruction">LD A,$40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b23f"></span>B23F</td>
+<td class="instruction">LD ($F380),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b242"></span>B242</td>
+<td class="instruction">LD IY,$F600</td>
+<td class="comment-1" rowspan="2">Make <a href="F36C.html#f600">Object_CornerMarkers</a> (the corner markers) inactive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b246"></span>B246</td>
+<td class="instruction">RES 7,(IY+$08)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b24a"></span>B24A</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="80BF.html">ShipTrail_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b24b"></span>B24B</td>
+<td class="instruction">LD ($80BF),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b24e"></span>
+<div class="comments">
+<div class="paragraph">
+Fill the whole trail with the starting position. The stack is the quickest way to do this, but an interrupt would overwrite it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b24e"></span>B24E</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b24f"></span>B24F</td>
+<td class="instruction">LD ($B263),SP</td>
+<td class="comment-1" rowspan="1">Store the stack pointer in the instruction which restores it at <a href="B21C.html#b262">Reset_Ship_RestoreStack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b253"></span>B253</td>
+<td class="instruction">LD SP,$80E0</td>
+<td class="comment-1" rowspan="1">Point the stack pointer at the end of <a href="80C0.html">ShipTrail</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b256"></span>B256</td>
+<td class="instruction">LD HL,$1400</td>
+<td class="comment-1" rowspan="2">Load the starting position into <span class="register">HL</span> and <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b259"></span>B259</td>
+<td class="instruction">LD DE,$0800</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b25c"></span>B25C</td>
+<td class="instruction">LD B,$08</td>
+<td class="comment-1" rowspan="1">Set a counter for 08 positions.</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_Ship_TrailLoop</td>
+<td class="address-2"><span id="b25e"></span>B25E</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="3">Write the position, and loop back to <a href="B21C.html#b25e">Reset_Ship_TrailLoop</a> until the trail is full.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b25f"></span>B25F</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b260"></span>B260</td>
+<td class="instruction">DJNZ <a href="B21C.html#b25e">Reset_Ship_TrailLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b262"></span>
+<div class="comments">
+<div class="paragraph">
+The whole trail is at the ship's starting position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_Ship_RestoreStack</td>
+<td class="address-1"><span id="b262"></span>B262</td>
+<td class="instruction">LD SP,$0000</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer. The value is written here by the instruction at <a href="B21C.html#b24f">B24F</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b265"></span>B265</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b266"></span>B266</td>
+<td class="instruction">LD IY,$F5D4</td>
+<td class="comment-1" rowspan="2">Make <a href="F36C.html#f5d4">Object_SpecialWeapon_First</a> inactive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b26a"></span>B26A</td>
+<td class="instruction">RES 7,(IY+$08)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b26e"></span>B26E</td>
+<td class="instruction">LD IY,$F5A8</td>
+<td class="comment-1" rowspan="2">Make <a href="F36C.html#f5a8">Object_SpecialWeapon_Second</a> inactive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b272"></span>B272</td>
+<td class="instruction">RES 7,(IY+$08)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b276"></span>B276</td>
+<td class="instruction">LD IX,($7F99)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the current player's data.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b27a"></span>B27A</td>
+<td class="instruction">LD A,(IX+$08)</td>
+<td class="comment-1" rowspan="3">Return if the player doesn't have a special weapon.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b27d"></span>B27D</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b27f"></span>B27F</td>
+<td class="instruction">RET C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b280"></span>
+<div class="comments">
+<div class="paragraph">
+The routines which give the player a special weapon also set it up, so run the right one again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b280"></span>B280</td>
+<td class="instruction">LD (IX+$08),$00</td>
+<td class="comment-1" rowspan="1">Remove the special weapon.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b284"></span>B284</td>
+<td class="instruction">LD HL,$80F0</td>
+<td class="comment-1" rowspan="2">Call <a href="91E2.html">Run_RoutineFromTable</a> to run the routine from <a href="80F0.html">JumpTable_CollectPowerUp</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b287"></span>B287</td>
+<td class="instruction">CALL <a href="91E2.html">Run_RoutineFromTable</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b28a"></span>B28A</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B200.html">B200</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b21c">Map</a></td>
+<td class="next">
+Next: <a href="B28B.html">B28B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/45596.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

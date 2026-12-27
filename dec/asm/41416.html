@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 41416</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 41416. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 41416" />
+<meta property="og:description" content="Zynaps: Routine at 41416. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/41416.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/41416.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 41416",
+"name": "Zynaps: Routine at 41416",
+"description": "Zynaps: Routine at 41416. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/41416.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 41416"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/41416.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41195.html">41195</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#41416">Map</a></td>
+<td class="next">
+Next: <a href="41469.html">41469</a>
+</td>
+</tr>
+</table>
+<div class="description">41416: Object: Explosion</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Animates an explosion. When it's finished it either disappears or turns into a power-up.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Pointer to the explosion</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateExplosion</td>
+<td class="address-2"><span id="41416"></span>41416</td>
+<td class="instruction">LD A,(32610)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="32610.html">InterruptCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41419"></span>41419</td>
+<td class="instruction">AND %00000001</td>
+<td class="comment-1" rowspan="1">Keep only bit 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41421"></span>41421</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return on every other interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41422"></span>41422</td>
+<td class="instruction">DEC (IY+39)</td>
+<td class="comment-1" rowspan="2">Take one from the delay, and jump to <a href="41416.html#41433">Object_UpdateExplosion_NextFrame</a> if it's finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41425"></span>41425</td>
+<td class="instruction">JP M,<a href="41416.html#41433">Object_UpdateExplosion_NextFrame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41428"></span>41428</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Hide the explosion, by giving it no colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41429"></span>41429</td>
+<td class="instruction">LD (IY+37),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41432"></span>41432</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41433"></span>
+<div class="comments">
+<div class="paragraph">
+The explosion has started.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateExplosion_NextFrame</td>
+<td class="address-2"><span id="41433"></span>41433</td>
+<td class="instruction">LD A,(IY+2)</td>
+<td class="comment-1" rowspan="4">Move to the next frame, and jump to <a href="41416.html#41452">Object_UpdateExplosion_SetFrame</a> if there is one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41436"></span>41436</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41437"></span>41437</td>
+<td class="instruction">CP 9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41439"></span>41439</td>
+<td class="instruction">JR NZ,<a href="41416.html#41452">Object_UpdateExplosion_SetFrame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41441"></span>41441</td>
+<td class="instruction">LD A,(IY+38)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="39210.html">Remove_Enemy</a> if this explosion doesn't have a power-up in it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41444"></span>41444</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41445"></span>41445</td>
+<td class="instruction">JP Z,<a href="39210.html">Remove_Enemy</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41448"></span>41448</td>
+<td class="instruction">JP <a href="41686.html">Start_PowerUp</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="41686.html">Start_PowerUp</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41451"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing gets here, as both of the jumps above have already gone somewhere else.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41451"></span>41451</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41452"></span>
+<div class="comments">
+<div class="paragraph">
+Show the new frame, and make it darker.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateExplosion_SetFrame</td>
+<td class="address-2"><span id="41452"></span>41452</td>
+<td class="instruction">LD (IY+2),A</td>
+<td class="comment-1" rowspan="1">Store the new frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41455"></span>41455</td>
+<td class="instruction">LD A,(IY+37)</td>
+<td class="comment-1" rowspan="3">Return if the colour is already INK:BLACK, PAPER:RED (BRIGHT).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41458"></span>41458</td>
+<td class="instruction">CP 80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41460"></span>41460</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41461"></span>41461</td>
+<td class="instruction">SUB 8</td>
+<td class="comment-1" rowspan="1">Move to the PAPER colour before it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41463"></span>41463</td>
+<td class="instruction">AND %01111000</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41465"></span>41465</td>
+<td class="instruction">LD (IY+37),A</td>
+<td class="comment-1" rowspan="1">Store the new colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41468"></span>41468</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41195.html">41195</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#41416">Map</a></td>
+<td class="next">
+Next: <a href="41469.html">41469</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/A1C8.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

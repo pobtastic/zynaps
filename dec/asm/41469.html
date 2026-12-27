@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 41469</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 41469. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 41469" />
+<meta property="og:description" content="Zynaps: Routine at 41469. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/41469.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/41469.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 41469",
+"name": "Zynaps: Routine at 41469",
+"description": "Zynaps: Routine at 41469. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/41469.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 41469"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/41469.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41416.html">41416</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#41469">Map</a></td>
+<td class="next">
+Next: <a href="41571.html">41571</a>
+</td>
+</tr>
+</table>
+<div class="description">41469: Object: Power-Up</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Moves a power-up along with the landscape, and lets the player collect it. Touching it moves the selection to the next power-up, but touching it while holding fire gives the player the one which is selected.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Pointer to the power-up</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41469"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#picks_up_power_ups_automatically">Picks up power-ups automatically</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdatePowerUp</td>
+<td class="address-2"><span id="41469"></span>41469</td>
+<td class="instruction">LD A,(62329)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="41469.html#41548">Object_UpdatePowerUp_Move</a> if the ship isn't touching it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41472"></span>41472</td>
+<td class="instruction">AND (IY+36)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41475"></span>41475</td>
+<td class="instruction">JR Z,<a href="41469.html#41548">Object_UpdatePowerUp_Move</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41477"></span>41477</td>
+<td class="instruction">LD IX,(32665)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the current player's data.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41481"></span>41481</td>
+<td class="instruction">LD A,(33156)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="41469.html#41508">Object_UpdatePowerUp_MoveSelection</a> if *<a href="33156.html">FireTimer</a> shows that fire hasn't been held down for long enough.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41484"></span>41484</td>
+<td class="instruction">CP 8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41486"></span>41486</td>
+<td class="instruction">JR C,<a href="41469.html#41508">Object_UpdatePowerUp_MoveSelection</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41488"></span>41488</td>
+<td class="instruction">LD A,(IX+7)</td>
+<td class="comment-1" rowspan="2">Fetch the selected power-up, and go back to the first one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41491"></span>41491</td>
+<td class="instruction">LD (IX+7),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41495"></span>41495</td>
+<td class="instruction">LD HL,33008</td>
+<td class="comment-1" rowspan="2">Call <a href="37346.html">Run_RoutineFromTable</a> to run its routine from <a href="33008.html">JumpTable_CollectPowerUp</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41498"></span>41498</td>
+<td class="instruction">CALL <a href="37346.html">Run_RoutineFromTable</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41501"></span>41501</td>
+<td class="instruction">LD A,6</td>
+<td class="comment-1" rowspan="3">Call <a href="45808.html">Request_Sound</a> for sound 6, and jump to <a href="41469.html#41536">Object_UpdatePowerUp_Collected</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41503"></span>41503</td>
+<td class="instruction">CALL <a href="45808.html">Request_Sound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41506"></span>41506</td>
+<td class="instruction">JR <a href="41469.html#41536">Object_UpdatePowerUp_Collected</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41508"></span>
+<div class="comments">
+<div class="paragraph">
+Move the selection on instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdatePowerUp_MoveSelection</td>
+<td class="address-2"><span id="41508"></span>41508</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="2">Call <a href="45808.html">Request_Sound</a> for sound 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41510"></span>41510</td>
+<td class="instruction">CALL <a href="45808.html">Request_Sound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41513"></span>41513</td>
+<td class="instruction">LD A,(IX+7)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="41469.html#41533">Object_UpdatePowerUp_StoreSelection</a> unless that was the last power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41516"></span>41516</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41517"></span>41517</td>
+<td class="instruction">CP 5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41519"></span>41519</td>
+<td class="instruction">JR C,<a href="41469.html#41533">Object_UpdatePowerUp_StoreSelection</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41521"></span>41521</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="3">Call <a href="42121.html">Add_Points</a> to add some extra points for going all the way round.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41522"></span>41522</td>
+<td class="instruction">LD A,9</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41524"></span>41524</td>
+<td class="instruction">CALL <a href="42121.html">Add_Points</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41527"></span>41527</td>
+<td class="instruction">LD A,180</td>
+<td class="comment-1" rowspan="2">Write 180 to *<a href="32998.html">PowerDownTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41529"></span>41529</td>
+<td class="instruction">LD (32998),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41532"></span>41532</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Go back to the first power-up.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41533"></span>
+<div class="comments">
+<div class="paragraph">
+The selection has moved, but the player doesn't get anything yet.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdatePowerUp_StoreSelection</td>
+<td class="address-2"><span id="41533"></span>41533</td>
+<td class="instruction">LD (IX+7),A</td>
+<td class="comment-1" rowspan="1">Store the selected power-up.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41536"></span>
+<div class="comments">
+<div class="paragraph">
+The player has touched the power-up, so there's always something to show and some points.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdatePowerUp_Collected</td>
+<td class="address-2"><span id="41536"></span>41536</td>
+<td class="instruction">LD HL,33221</td>
+<td class="comment-1" rowspan="2">Set bit 2 of *<a href="33221.html">WaitingTasks</a>, to show the selected power-up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41539"></span>41539</td>
+<td class="instruction">SET 2,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41541"></span>41541</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="2">Call <a href="42121.html">Add_Points</a> to add the points for collecting it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41543"></span>41543</td>
+<td class="instruction">CALL <a href="42121.html">Add_Points</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41546"></span>41546</td>
+<td class="instruction">JR <a href="41469.html#41567">Object_UpdatePowerUp_Remove</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="41469.html#41567">Object_UpdatePowerUp_Remove</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41548"></span>
+<div class="comments">
+<div class="paragraph">
+The ship isn't touching it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdatePowerUp_Move</td>
+<td class="address-2"><span id="41548"></span>41548</td>
+<td class="instruction">CALL <a href="38464.html">Movement_StayWithLandscape</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38464.html">Movement_StayWithLandscape</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41551"></span>41551</td>
+<td class="instruction">LD A,(32956)</td>
+<td class="comment-1" rowspan="2">Make it flash, using *<a href="32956.html">PowerUpColour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41554"></span>41554</td>
+<td class="instruction">LD (IY+37),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41557"></span>41557</td>
+<td class="instruction">BIT 5,(IY+8)</td>
+<td class="comment-1" rowspan="2">Return if it's still on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41561"></span>41561</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41562"></span>
+<div class="comments">
+<div class="paragraph">
+The player missed it, which brings the next loss of power much closer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41562"></span>41562</td>
+<td class="instruction">LD HL,32998</td>
+<td class="comment-1" rowspan="2">Halve *<a href="32998.html">PowerDownTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41565"></span>41565</td>
+<td class="instruction">SRL (HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41567"></span>
+<div class="comments">
+<div class="paragraph">
+The power-up has been collected or missed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdatePowerUp_Remove</td>
+<td class="address-2"><span id="41567"></span>41567</td>
+<td class="instruction">CALL <a href="39210.html">Remove_Enemy</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39210.html">Remove_Enemy</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41570"></span>41570</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41416.html">41416</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#41469">Map</a></td>
+<td class="next">
+Next: <a href="41571.html">41571</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/A1FD.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

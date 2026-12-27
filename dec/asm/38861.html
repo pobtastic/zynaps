@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 38861</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 38861. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 38861" />
+<meta property="og:description" content="Zynaps: Routine at 38861. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/38861.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/38861.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 38861",
+"name": "Zynaps: Routine at 38861",
+"description": "Zynaps: Routine at 38861. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/38861.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 38861"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/38861.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="38835.html">38835</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#38861">Map</a></td>
+<td class="next">
+Next: <a href="38967.html">38967</a>
+</td>
+</tr>
+</table>
+<div class="description">38861: Movement: Bounce</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Moves an enemy, and bounces it off the landscape and the edges of the playing area.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Pointer to the enemy</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_Bounce</td>
+<td class="address-2"><span id="38861"></span>38861</td>
+<td class="instruction">LD L,(IY+3)</td>
+<td class="comment-1" rowspan="4">Fetch the horizontal position, and keep a copy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38864"></span>38864</td>
+<td class="instruction">LD H,(IY+4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38867"></span>38867</td>
+<td class="instruction">LD E,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38868"></span>38868</td>
+<td class="instruction">LD D,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38869"></span>38869</td>
+<td class="instruction">LD C,(IY+14)</td>
+<td class="comment-1" rowspan="5">Add the horizontal speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38872"></span>38872</td>
+<td class="instruction">LD B,(IY+15)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38875"></span>38875</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38876"></span>38876</td>
+<td class="instruction">LD (IY+3),L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38879"></span>38879</td>
+<td class="instruction">LD (IY+4),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38882"></span>38882</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="4">Jump to <a href="38861.html#38896">Movement_Bounce_ReverseHorizontal</a> if it's gone off either side.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38883"></span>38883</td>
+<td class="instruction">SUB 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38885"></span>38885</td>
+<td class="instruction">CP 30</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38887"></span>38887</td>
+<td class="instruction">JR NC,<a href="38861.html#38896">Movement_Bounce_ReverseHorizontal</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38889"></span>38889</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="4">Call <a href="39381.html">Test_Landscape_SixBlocks</a>, and jump to <a href="38861.html#38914">Movement_Bounce_Vertical</a> if it isn't touching the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38890"></span>38890</td>
+<td class="instruction">CALL <a href="39381.html">Test_Landscape_SixBlocks</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38893"></span>38893</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38894"></span>38894</td>
+<td class="instruction">JR NC,<a href="38861.html#38914">Movement_Bounce_Vertical</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38896"></span>
+<div class="comments">
+<div class="paragraph">
+The way ahead is blocked.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_Bounce_ReverseHorizontal</td>
+<td class="address-2"><span id="38896"></span>38896</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="5">Reverse the horizontal speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38899"></span>38899</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38900"></span>38900</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38902"></span>38902</td>
+<td class="instruction">LD (IY+14),L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38905"></span>38905</td>
+<td class="instruction">LD (IY+15),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38908"></span>38908</td>
+<td class="instruction">LD (IY+3),E</td>
+<td class="comment-1" rowspan="2">Go back to the old position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38911"></span>38911</td>
+<td class="instruction">LD (IY+4),D</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38914"></span>
+<div class="comments">
+<div class="paragraph">
+Now do the same for the vertical direction.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_Bounce_Vertical</td>
+<td class="address-2"><span id="38914"></span>38914</td>
+<td class="instruction">LD L,(IY+5)</td>
+<td class="comment-1" rowspan="4">Fetch the vertical position, and keep a copy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38917"></span>38917</td>
+<td class="instruction">LD H,(IY+6)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38920"></span>38920</td>
+<td class="instruction">LD E,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38921"></span>38921</td>
+<td class="instruction">LD D,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38922"></span>38922</td>
+<td class="instruction">LD C,(IY+18)</td>
+<td class="comment-1" rowspan="5">Add the vertical speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38925"></span>38925</td>
+<td class="instruction">LD B,(IY+19)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38928"></span>38928</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38929"></span>38929</td>
+<td class="instruction">LD (IY+5),L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38932"></span>38932</td>
+<td class="instruction">LD (IY+6),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38935"></span>38935</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Jump to <a href="38861.html#38947">Movement_Bounce_ReverseVertical</a> if it's gone off the top or bottom.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38936"></span>38936</td>
+<td class="instruction">CP 17</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38938"></span>38938</td>
+<td class="instruction">JR NC,<a href="38861.html#38947">Movement_Bounce_ReverseVertical</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38940"></span>38940</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="4">Call <a href="39381.html">Test_Landscape_SixBlocks</a>, and jump to <a href="38861.html#38965">Movement_Bounce_Return</a> if it isn't touching the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38941"></span>38941</td>
+<td class="instruction">CALL <a href="39381.html">Test_Landscape_SixBlocks</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38944"></span>38944</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38945"></span>38945</td>
+<td class="instruction">JR NC,<a href="38861.html#38965">Movement_Bounce_Return</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38947"></span>
+<div class="comments">
+<div class="paragraph">
+The way ahead is blocked.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_Bounce_ReverseVertical</td>
+<td class="address-2"><span id="38947"></span>38947</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="5">Reverse the vertical speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38950"></span>38950</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38951"></span>38951</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38953"></span>38953</td>
+<td class="instruction">LD (IY+18),L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38956"></span>38956</td>
+<td class="instruction">LD (IY+19),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38959"></span>38959</td>
+<td class="instruction">LD (IY+5),E</td>
+<td class="comment-1" rowspan="2">Go back to the old position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38962"></span>38962</td>
+<td class="instruction">LD (IY+6),D</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38965"></span>
+<div class="comments">
+<div class="paragraph">
+The enemy has either moved or bounced.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_Bounce_Return</td>
+<td class="address-2"><span id="38965"></span>38965</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag, as that's enough for this time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38966"></span>38966</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="38835.html">38835</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#38861">Map</a></td>
+<td class="next">
+Next: <a href="38967.html">38967</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/97CD.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

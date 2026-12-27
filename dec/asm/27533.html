@@ -1,0 +1,4897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Data at 27533</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Data at 27533. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Data at 27533" />
+<meta property="og:description" content="Zynaps: Data at 27533. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/27533.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/27533.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Data at 27533",
+"name": "Zynaps: Data at 27533",
+"description": "Zynaps: Data at 27533. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/27533.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 27533"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/27533.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="27437.html">27437</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#27533">Map</a></td>
+<td class="next">
+Next: <a href="29353.html">29353</a>
+</td>
+</tr>
+</table>
+<div class="description">27533: Level Scripts</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+What happens during each level, run by <a href="44390.html">Run_LevelScript</a>. Every command starts with how long to wait, counted in groups of four interrupts (which is also how long the landscape takes to scroll by one column), followed by a byte which says what to do. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Byte</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0-63</td>
+<td class="left" colspan="1" rowspan="1">Run a routine from <a href="33279.html">JumpTable_LevelScriptCommands</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">64-127</td>
+<td class="left" colspan="1" rowspan="1">Jump to an address if a condition from <a href="33315.html">JumpTable_LevelScriptConditions</a> is met</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">128-191</td>
+<td class="left" colspan="1" rowspan="1">Create an enemy wave, at the height in the next byte</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">192-255</td>
+<td class="left" colspan="1" rowspan="1">Call an address if a condition from <a href="33315.html">JumpTable_LevelScriptConditions</a> is met</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="27533"></span>
+<div class="comments">
+<div class="paragraph">
+Level 0.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Data_LevelScripts</td>
+<td class="address-1"><span id="27533"></span>27533</td>
+<td class="instruction">DEFB 7,143,96</td>
+<td class="comment-1" rowspan="1">Wait 7, then create <a href="26947.html#27097">wave 15</a> at height 96.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27536"></span>27536</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 2 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27538"></span>27538</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27540"></span>27540</td>
+<td class="instruction">DEFW 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27542"></span>27542</td>
+<td class="instruction">DEFB 18,135,56</td>
+<td class="comment-1" rowspan="1">Wait 18, then create <a href="26947.html#27019">wave 7</a> at height 56.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27545"></span>27545</td>
+<td class="instruction">DEFB 18,135,48</td>
+<td class="comment-1" rowspan="1">Wait 18, then create <a href="26947.html#27019">wave 7</a> at height 48.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27548"></span>27548</td>
+<td class="instruction">DEFB 18,135,32</td>
+<td class="comment-1" rowspan="1">Wait 18, then create <a href="26947.html#27019">wave 7</a> at height 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27551"></span>27551</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#27542">27542</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27553"></span>27553</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27555"></span>27555</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27557"></span>27557</td>
+<td class="instruction">DEFW <a href="27533.html#27542">27542</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27559"></span>27559</td>
+<td class="instruction">DEFB 13,130,96</td>
+<td class="comment-1" rowspan="1">Wait 13, then create <a href="26947.html#26963">wave 2</a> at height 96.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27562"></span>27562</td>
+<td class="instruction">DEFB 2,135,48</td>
+<td class="comment-1" rowspan="1">Wait 2, then create <a href="26947.html#27019">wave 7</a> at height 48.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27565"></span>27565</td>
+<td class="instruction">DEFB 16,133,0</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#26995">wave 5</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27568"></span>27568</td>
+<td class="instruction">DEFB 17,143,96</td>
+<td class="comment-1" rowspan="1">Wait 17, then create <a href="26947.html#27097">wave 15</a> at height 96.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27571"></span>27571</td>
+<td class="instruction">DEFB 1,135,48</td>
+<td class="comment-1" rowspan="1">Wait 1, then create <a href="26947.html#27019">wave 7</a> at height 48.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27574"></span>27574</td>
+<td class="instruction">DEFB 16,135,32</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27019">wave 7</a> at height 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27577"></span>27577</td>
+<td class="instruction">DEFB 20,135,24</td>
+<td class="comment-1" rowspan="1">Wait 20, then create <a href="26947.html#27019">wave 7</a> at height 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27580"></span>27580</td>
+<td class="instruction">DEFB 19,143,72</td>
+<td class="comment-1" rowspan="1">Wait 19, then create <a href="26947.html#27097">wave 15</a> at height 72.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27583"></span>27583</td>
+<td class="instruction">DEFB 7,143,72</td>
+<td class="comment-1" rowspan="1">Wait 7, then create <a href="26947.html#27097">wave 15</a> at height 72.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27586"></span>27586</td>
+<td class="instruction">DEFB 0,14</td>
+<td class="comment-1" rowspan="1">Save a restart point.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27588"></span>27588</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 3 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27590"></span>27590</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27592"></span>27592</td>
+<td class="instruction">DEFW 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27594"></span>27594</td>
+<td class="instruction">DEFB 16,135,48</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27019">wave 7</a> at height 48.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27597"></span>27597</td>
+<td class="instruction">DEFB 16,135,30</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27019">wave 7</a> at height 30.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27600"></span>27600</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#27594">27594</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27602"></span>27602</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27604"></span>27604</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27606"></span>27606</td>
+<td class="instruction">DEFW <a href="27533.html#27594">27594</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27608"></span>27608</td>
+<td class="instruction">DEFB 30,130,72</td>
+<td class="comment-1" rowspan="1">Wait 30, then create <a href="26947.html#26963">wave 2</a> at height 72.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27611"></span>27611</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 4 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27613"></span>27613</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27615"></span>27615</td>
+<td class="instruction">DEFW 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27617"></span>27617</td>
+<td class="instruction">DEFB 17,133,0</td>
+<td class="comment-1" rowspan="1">Wait 17, then create <a href="26947.html#26995">wave 5</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27620"></span>27620</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#27617">27617</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27622"></span>27622</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27624"></span>27624</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27626"></span>27626</td>
+<td class="instruction">DEFW <a href="27533.html#27617">27617</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27628"></span>27628</td>
+<td class="instruction">DEFB 12,143,72</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27097">wave 15</a> at height 72.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27631"></span>27631</td>
+<td class="instruction">DEFB 8,143,72</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27097">wave 15</a> at height 72.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27634"></span>27634</td>
+<td class="instruction">DEFB 8,143,72</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27097">wave 15</a> at height 72.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27637"></span>27637</td>
+<td class="instruction">DEFB 31,2</td>
+<td class="comment-1" rowspan="1">Wait 31, then stop the landscape scrolling.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27639"></span>27639</td>
+<td class="instruction">DEFB 1,15</td>
+<td class="comment-1" rowspan="1">Wait 1, then freeze the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27641"></span>27641</td>
+<td class="instruction">DEFB 0,147,120</td>
+<td class="comment-1" rowspan="1">Create <a href="26947.html#27133">wave 19</a> at height 120.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="27644"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the enemies to go, but not for ever.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27644"></span>27644</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Allow up to 60 attempts for the enemies to be cleared from the screen, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27646"></span>27646</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27648"></span>27648</td>
+<td class="instruction">DEFW 60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27650"></span>27650</td>
+<td class="instruction">DEFB 5,17</td>
+<td class="comment-1" rowspan="1">Wait 5, then test if there are any enemies left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27652"></span>27652</td>
+<td class="instruction">DEFB 0,66</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27533.html#27662">27662</a> if there are.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27654"></span>27654</td>
+<td class="instruction">DEFW <a href="27533.html#27662">27662</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27656"></span>27656</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">There aren't any, so make this the last attempt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27658"></span>27658</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27660"></span>27660</td>
+<td class="instruction">DEFW 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27662"></span>27662</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#27650">27650</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27664"></span>27664</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27666"></span>27666</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27668"></span>27668</td>
+<td class="instruction">DEFW <a href="27533.html#27650">27650</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27670"></span>27670</td>
+<td class="instruction">DEFB 6,5</td>
+<td class="comment-1" rowspan="1">Wait 6, then complete the level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27672"></span>27672</td>
+<td class="instruction">DEFB 255,0</td>
+<td class="comment-1" rowspan="1">Do nothing else while the level finishes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="27674"></span>
+<div class="comments">
+<div class="paragraph">
+Level 1.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27674"></span>27674</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 16 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27676"></span>27676</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27678"></span>27678</td>
+<td class="instruction">DEFW 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27680"></span>27680</td>
+<td class="instruction">DEFB 4,139,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27067">wave 11</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27683"></span>27683</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#27680">27680</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27685"></span>27685</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27687"></span>27687</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27689"></span>27689</td>
+<td class="instruction">DEFW <a href="27533.html#27680">27680</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27691"></span>27691</td>
+<td class="instruction">DEFB 16,134,80</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27005">wave 6</a> at height 80.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27694"></span>27694</td>
+<td class="instruction">DEFB 16,134,96</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27005">wave 6</a> at height 96.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27697"></span>27697</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 16 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27699"></span>27699</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27701"></span>27701</td>
+<td class="instruction">DEFW 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27703"></span>27703</td>
+<td class="instruction">DEFB 4,139,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27067">wave 11</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27706"></span>27706</td>
+<td class="instruction">DEFB 4,139,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27067">wave 11</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27709"></span>27709</td>
+<td class="instruction">DEFB 4,139,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27067">wave 11</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27712"></span>27712</td>
+<td class="instruction">DEFB 2,133,0</td>
+<td class="comment-1" rowspan="1">Wait 2, then create <a href="26947.html#26995">wave 5</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27715"></span>27715</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#27703">27703</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27717"></span>27717</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27719"></span>27719</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27721"></span>27721</td>
+<td class="instruction">DEFW <a href="27533.html#27703">27703</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27723"></span>27723</td>
+<td class="instruction">DEFB 8,14</td>
+<td class="comment-1" rowspan="1">Wait 8, then save a restart point.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27725"></span>27725</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 3 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27727"></span>27727</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27729"></span>27729</td>
+<td class="instruction">DEFW 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27731"></span>27731</td>
+<td class="instruction">DEFB 4,133,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#26995">wave 5</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27734"></span>27734</td>
+<td class="instruction">DEFB 12,134,72</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27005">wave 6</a> at height 72.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27737"></span>27737</td>
+<td class="instruction">DEFB 16,134,90</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27005">wave 6</a> at height 90.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27740"></span>27740</td>
+<td class="instruction">DEFB 16,137,96</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27043">wave 9</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27743"></span>27743</td>
+<td class="instruction">DEFB 8,133,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#26995">wave 5</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27746"></span>27746</td>
+<td class="instruction">DEFB 4,133,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#26995">wave 5</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27749"></span>27749</td>
+<td class="instruction">DEFB 16,135,32</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27019">wave 7</a> at height 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27752"></span>27752</td>
+<td class="instruction">DEFB 16,139,0</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27067">wave 11</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27755"></span>27755</td>
+<td class="instruction">DEFB 4,139,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27067">wave 11</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27758"></span>27758</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#27731">27731</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27760"></span>27760</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27762"></span>27762</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27764"></span>27764</td>
+<td class="instruction">DEFW <a href="27533.html#27731">27731</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27766"></span>27766</td>
+<td class="instruction">DEFB 32,146,108</td>
+<td class="comment-1" rowspan="1">Wait 32, then create <a href="26947.html#27125">wave 18</a> at height 108.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="27769"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the enemies to go, but not for ever.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27769"></span>27769</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Allow up to 60 attempts for the enemies to be cleared from the screen, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27771"></span>27771</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27773"></span>27773</td>
+<td class="instruction">DEFW 60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27775"></span>27775</td>
+<td class="instruction">DEFB 5,17</td>
+<td class="comment-1" rowspan="1">Wait 5, then test if there are any enemies left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27777"></span>27777</td>
+<td class="instruction">DEFB 0,66</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27533.html#27787">27787</a> if there are.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27779"></span>27779</td>
+<td class="instruction">DEFW <a href="27533.html#27787">27787</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27781"></span>27781</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">There aren't any, so make this the last attempt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27783"></span>27783</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27785"></span>27785</td>
+<td class="instruction">DEFW 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27787"></span>27787</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#27775">27775</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27789"></span>27789</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27791"></span>27791</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27793"></span>27793</td>
+<td class="instruction">DEFW <a href="27533.html#27775">27775</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27795"></span>27795</td>
+<td class="instruction">DEFB 6,5</td>
+<td class="comment-1" rowspan="1">Wait 6, then complete the level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27797"></span>27797</td>
+<td class="instruction">DEFB 255,0</td>
+<td class="comment-1" rowspan="1">Do nothing else while the level finishes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="27799"></span>
+<div class="comments">
+<div class="paragraph">
+Level 2.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27799"></span>27799</td>
+<td class="instruction">DEFB 4,135,32</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27019">wave 7</a> at height 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27802"></span>27802</td>
+<td class="instruction">DEFB 16,135,16</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27019">wave 7</a> at height 16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27805"></span>27805</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 12 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27807"></span>27807</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27809"></span>27809</td>
+<td class="instruction">DEFW 12</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27811"></span>27811</td>
+<td class="instruction">DEFB 14,133,0</td>
+<td class="comment-1" rowspan="1">Wait 14, then create <a href="26947.html#26995">wave 5</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27814"></span>27814</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#27811">27811</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27816"></span>27816</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27818"></span>27818</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27820"></span>27820</td>
+<td class="instruction">DEFW <a href="27533.html#27811">27811</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27822"></span>27822</td>
+<td class="instruction">DEFB 8,136,48</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27031">wave 8</a> at height 48.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27825"></span>27825</td>
+<td class="instruction">DEFB 16,135,32</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27019">wave 7</a> at height 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27828"></span>27828</td>
+<td class="instruction">DEFB 16,135,16</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27019">wave 7</a> at height 16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27831"></span>27831</td>
+<td class="instruction">DEFB 12,136,24</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27031">wave 8</a> at height 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27834"></span>27834</td>
+<td class="instruction">DEFB 16,135,24</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27019">wave 7</a> at height 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27837"></span>27837</td>
+<td class="instruction">DEFB 16,136,24</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27031">wave 8</a> at height 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27840"></span>27840</td>
+<td class="instruction">DEFB 0,14</td>
+<td class="comment-1" rowspan="1">Save a restart point.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27842"></span>27842</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 5 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27844"></span>27844</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27846"></span>27846</td>
+<td class="instruction">DEFW 5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27848"></span>27848</td>
+<td class="instruction">DEFB 12,136,24</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27031">wave 8</a> at height 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27851"></span>27851</td>
+<td class="instruction">DEFB 12,136,48</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27031">wave 8</a> at height 48.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27854"></span>27854</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#27848">27848</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27856"></span>27856</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27858"></span>27858</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27860"></span>27860</td>
+<td class="instruction">DEFW <a href="27533.html#27848">27848</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27862"></span>27862</td>
+<td class="instruction">DEFB 16,133,0</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#26995">wave 5</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27865"></span>27865</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 3 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27867"></span>27867</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27869"></span>27869</td>
+<td class="instruction">DEFW 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27871"></span>27871</td>
+<td class="instruction">DEFB 10,136,24</td>
+<td class="comment-1" rowspan="1">Wait 10, then create <a href="26947.html#27031">wave 8</a> at height 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27874"></span>27874</td>
+<td class="instruction">DEFB 10,136,32</td>
+<td class="comment-1" rowspan="1">Wait 10, then create <a href="26947.html#27031">wave 8</a> at height 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27877"></span>27877</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#27871">27871</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27879"></span>27879</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27881"></span>27881</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27883"></span>27883</td>
+<td class="instruction">DEFW <a href="27533.html#27871">27871</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27885"></span>27885</td>
+<td class="instruction">DEFB 20,153,48</td>
+<td class="comment-1" rowspan="1">Wait 20, then create <a href="26947.html#27187">wave 25</a> at height 48.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27888"></span>27888</td>
+<td class="instruction">DEFB 16,153,40</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27187">wave 25</a> at height 40.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27891"></span>27891</td>
+<td class="instruction">DEFB 16,2</td>
+<td class="comment-1" rowspan="1">Wait 16, then stop the landscape scrolling.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27893"></span>27893</td>
+<td class="instruction">DEFB 1,15</td>
+<td class="comment-1" rowspan="1">Wait 1, then freeze the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27895"></span>27895</td>
+<td class="instruction">DEFB 3,149,48</td>
+<td class="comment-1" rowspan="1">Wait 3, then create <a href="26947.html#27145">wave 21</a> at height 48.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="27898"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the enemies to go, but not for ever.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27898"></span>27898</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Allow up to 60 attempts for the enemies to be cleared from the screen, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27900"></span>27900</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27902"></span>27902</td>
+<td class="instruction">DEFW 60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27904"></span>27904</td>
+<td class="instruction">DEFB 5,17</td>
+<td class="comment-1" rowspan="1">Wait 5, then test if there are any enemies left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27906"></span>27906</td>
+<td class="instruction">DEFB 0,66</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27533.html#27916">27916</a> if there are.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27908"></span>27908</td>
+<td class="instruction">DEFW <a href="27533.html#27916">27916</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27910"></span>27910</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">There aren't any, so make this the last attempt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27912"></span>27912</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27914"></span>27914</td>
+<td class="instruction">DEFW 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27916"></span>27916</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#27904">27904</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27918"></span>27918</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27920"></span>27920</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27922"></span>27922</td>
+<td class="instruction">DEFW <a href="27533.html#27904">27904</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27924"></span>27924</td>
+<td class="instruction">DEFB 6,5</td>
+<td class="comment-1" rowspan="1">Wait 6, then complete the level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27926"></span>27926</td>
+<td class="instruction">DEFB 255,0</td>
+<td class="comment-1" rowspan="1">Do nothing else while the level finishes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="27928"></span>
+<div class="comments">
+<div class="paragraph">
+Level 3.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27928"></span>27928</td>
+<td class="instruction">DEFB 8,128,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html">wave 0</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27931"></span>27931</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 3 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27933"></span>27933</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27935"></span>27935</td>
+<td class="instruction">DEFW 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27937"></span>27937</td>
+<td class="instruction">DEFB 8,133,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#26995">wave 5</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27940"></span>27940</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#27937">27937</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27942"></span>27942</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27944"></span>27944</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27946"></span>27946</td>
+<td class="instruction">DEFW <a href="27533.html#27937">27937</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27948"></span>27948</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 4 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27950"></span>27950</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27952"></span>27952</td>
+<td class="instruction">DEFW 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27954"></span>27954</td>
+<td class="instruction">DEFB 8,128,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html">wave 0</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27957"></span>27957</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#27954">27954</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27959"></span>27959</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27961"></span>27961</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27963"></span>27963</td>
+<td class="instruction">DEFW <a href="27533.html#27954">27954</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27965"></span>27965</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 8 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27967"></span>27967</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27969"></span>27969</td>
+<td class="instruction">DEFW 8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27971"></span>27971</td>
+<td class="instruction">DEFB 4,140,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27077">wave 12</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27974"></span>27974</td>
+<td class="instruction">DEFB 4,140,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27077">wave 12</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27977"></span>27977</td>
+<td class="instruction">DEFB 4,128,48</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html">wave 0</a> at height 48.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27980"></span>27980</td>
+<td class="instruction">DEFB 4,140,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27077">wave 12</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27983"></span>27983</td>
+<td class="instruction">DEFB 4,140,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27077">wave 12</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27986"></span>27986</td>
+<td class="instruction">DEFB 4,128,8</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html">wave 0</a> at height 8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27989"></span>27989</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#27971">27971</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27991"></span>27991</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27993"></span>27993</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27995"></span>27995</td>
+<td class="instruction">DEFW <a href="27533.html#27971">27971</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="27997"></span>27997</td>
+<td class="instruction">DEFB 22,139,0</td>
+<td class="comment-1" rowspan="1">Wait 22, then create <a href="26947.html#27067">wave 11</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28000"></span>28000</td>
+<td class="instruction">DEFB 8,0</td>
+<td class="comment-1" rowspan="1">Wait 8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28002"></span>28002</td>
+<td class="instruction">DEFB 0,14</td>
+<td class="comment-1" rowspan="1">Save a restart point.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28004"></span>28004</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 3 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28006"></span>28006</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28008"></span>28008</td>
+<td class="instruction">DEFW 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28010"></span>28010</td>
+<td class="instruction">DEFB 12,128,48</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html">wave 0</a> at height 48.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28013"></span>28013</td>
+<td class="instruction">DEFB 4,140,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27077">wave 12</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28016"></span>28016</td>
+<td class="instruction">DEFB 4,137,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27043">wave 9</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28019"></span>28019</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28010">28010</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28021"></span>28021</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28023"></span>28023</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28025"></span>28025</td>
+<td class="instruction">DEFW <a href="27533.html#28010">28010</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28027"></span>28027</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 8 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28029"></span>28029</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28031"></span>28031</td>
+<td class="instruction">DEFW 8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28033"></span>28033</td>
+<td class="instruction">DEFB 4,140,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27077">wave 12</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28036"></span>28036</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28033">28033</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28038"></span>28038</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28040"></span>28040</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28042"></span>28042</td>
+<td class="instruction">DEFW <a href="27533.html#28033">28033</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28044"></span>28044</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 6 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28046"></span>28046</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28048"></span>28048</td>
+<td class="instruction">DEFW 6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28050"></span>28050</td>
+<td class="instruction">DEFB 10,128,0</td>
+<td class="comment-1" rowspan="1">Wait 10, then create <a href="26947.html">wave 0</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28053"></span>28053</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28050">28050</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28055"></span>28055</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28057"></span>28057</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28059"></span>28059</td>
+<td class="instruction">DEFW <a href="27533.html#28050">28050</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28061"></span>28061</td>
+<td class="instruction">DEFB 16,2</td>
+<td class="comment-1" rowspan="1">Wait 16, then stop the landscape scrolling.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28063"></span>28063</td>
+<td class="instruction">DEFB 4,146,108</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27125">wave 18</a> at height 108.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="28066"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the enemies to go, but not for ever.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28066"></span>28066</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Allow up to 60 attempts for the enemies to be cleared from the screen, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28068"></span>28068</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28070"></span>28070</td>
+<td class="instruction">DEFW 60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28072"></span>28072</td>
+<td class="instruction">DEFB 5,17</td>
+<td class="comment-1" rowspan="1">Wait 5, then test if there are any enemies left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28074"></span>28074</td>
+<td class="instruction">DEFB 0,66</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27533.html#28084">28084</a> if there are.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28076"></span>28076</td>
+<td class="instruction">DEFW <a href="27533.html#28084">28084</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28078"></span>28078</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">There aren't any, so make this the last attempt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28080"></span>28080</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28082"></span>28082</td>
+<td class="instruction">DEFW 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28084"></span>28084</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28072">28072</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28086"></span>28086</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28088"></span>28088</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28090"></span>28090</td>
+<td class="instruction">DEFW <a href="27533.html#28072">28072</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28092"></span>28092</td>
+<td class="instruction">DEFB 6,5</td>
+<td class="comment-1" rowspan="1">Wait 6, then complete the level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28094"></span>28094</td>
+<td class="instruction">DEFB 255,0</td>
+<td class="comment-1" rowspan="1">Do nothing else while the level finishes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="28096"></span>
+<div class="comments">
+<div class="paragraph">
+Level 9.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28096"></span>28096</td>
+<td class="instruction">DEFB 4,135,32</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27019">wave 7</a> at height 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28099"></span>28099</td>
+<td class="instruction">DEFB 16,153,16</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27187">wave 25</a> at height 16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28102"></span>28102</td>
+<td class="instruction">DEFB 12,153,24</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27187">wave 25</a> at height 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28105"></span>28105</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 10 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28107"></span>28107</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28109"></span>28109</td>
+<td class="instruction">DEFW 10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28111"></span>28111</td>
+<td class="instruction">DEFB 12,137,0</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27043">wave 9</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28114"></span>28114</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28111">28111</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28116"></span>28116</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28118"></span>28118</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28120"></span>28120</td>
+<td class="instruction">DEFW <a href="27533.html#28111">28111</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28122"></span>28122</td>
+<td class="instruction">DEFB 18,153,24</td>
+<td class="comment-1" rowspan="1">Wait 18, then create <a href="26947.html#27187">wave 25</a> at height 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28125"></span>28125</td>
+<td class="instruction">DEFB 14,153,32</td>
+<td class="comment-1" rowspan="1">Wait 14, then create <a href="26947.html#27187">wave 25</a> at height 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28128"></span>28128</td>
+<td class="instruction">DEFB 12,139,0</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27067">wave 11</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28131"></span>28131</td>
+<td class="instruction">DEFB 8,139,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27067">wave 11</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28134"></span>28134</td>
+<td class="instruction">DEFB 8,137,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27043">wave 9</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28137"></span>28137</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 6 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28139"></span>28139</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28141"></span>28141</td>
+<td class="instruction">DEFW 6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28143"></span>28143</td>
+<td class="instruction">DEFB 8,131,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#26973">wave 3</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28146"></span>28146</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28143">28143</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28148"></span>28148</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28150"></span>28150</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28152"></span>28152</td>
+<td class="instruction">DEFW <a href="27533.html#28143">28143</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28154"></span>28154</td>
+<td class="instruction">DEFB 14,0</td>
+<td class="comment-1" rowspan="1">Wait 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28156"></span>28156</td>
+<td class="instruction">DEFB 0,14</td>
+<td class="comment-1" rowspan="1">Save a restart point.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28158"></span>28158</td>
+<td class="instruction">DEFB 1,153,24</td>
+<td class="comment-1" rowspan="1">Wait 1, then create <a href="26947.html#27187">wave 25</a> at height 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28161"></span>28161</td>
+<td class="instruction">DEFB 13,153,32</td>
+<td class="comment-1" rowspan="1">Wait 13, then create <a href="26947.html#27187">wave 25</a> at height 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28164"></span>28164</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 5 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28166"></span>28166</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28168"></span>28168</td>
+<td class="instruction">DEFW 5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28170"></span>28170</td>
+<td class="instruction">DEFB 8,139,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27067">wave 11</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28173"></span>28173</td>
+<td class="instruction">DEFB 8,131,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#26973">wave 3</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28176"></span>28176</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28170">28170</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28178"></span>28178</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28180"></span>28180</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28182"></span>28182</td>
+<td class="instruction">DEFW <a href="27533.html#28170">28170</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28184"></span>28184</td>
+<td class="instruction">DEFB 8,153,32</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27187">wave 25</a> at height 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28187"></span>28187</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 6 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28189"></span>28189</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28191"></span>28191</td>
+<td class="instruction">DEFW 6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28193"></span>28193</td>
+<td class="instruction">DEFB 12,137,0</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27043">wave 9</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28196"></span>28196</td>
+<td class="instruction">DEFB 10,131,0</td>
+<td class="comment-1" rowspan="1">Wait 10, then create <a href="26947.html#26973">wave 3</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28199"></span>28199</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28193">28193</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28201"></span>28201</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28203"></span>28203</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28205"></span>28205</td>
+<td class="instruction">DEFW <a href="27533.html#28193">28193</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28207"></span>28207</td>
+<td class="instruction">DEFB 16,144,32</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27103">wave 16</a> at height 32.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="28210"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the enemies to go, but not for ever.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28210"></span>28210</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Allow up to 60 attempts for the enemies to be cleared from the screen, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28212"></span>28212</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28214"></span>28214</td>
+<td class="instruction">DEFW 60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28216"></span>28216</td>
+<td class="instruction">DEFB 5,17</td>
+<td class="comment-1" rowspan="1">Wait 5, then test if there are any enemies left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28218"></span>28218</td>
+<td class="instruction">DEFB 0,66</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27533.html#28228">28228</a> if there are.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28220"></span>28220</td>
+<td class="instruction">DEFW <a href="27533.html#28228">28228</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28222"></span>28222</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">There aren't any, so make this the last attempt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28224"></span>28224</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28226"></span>28226</td>
+<td class="instruction">DEFW 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28228"></span>28228</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28216">28216</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28230"></span>28230</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28232"></span>28232</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28234"></span>28234</td>
+<td class="instruction">DEFW <a href="27533.html#28216">28216</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28236"></span>28236</td>
+<td class="instruction">DEFB 6,5</td>
+<td class="comment-1" rowspan="1">Wait 6, then complete the level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28238"></span>28238</td>
+<td class="instruction">DEFB 255,0</td>
+<td class="comment-1" rowspan="1">Do nothing else while the level finishes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="28240"></span>
+<div class="comments">
+<div class="paragraph">
+Level 4.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28240"></span>28240</td>
+<td class="instruction">DEFB 1,152,0</td>
+<td class="comment-1" rowspan="1">Wait 1, then create <a href="26947.html#27175">wave 24</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28243"></span>28243</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 4 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28245"></span>28245</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28247"></span>28247</td>
+<td class="instruction">DEFW 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28249"></span>28249</td>
+<td class="instruction">DEFB 16,152,0</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27175">wave 24</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28252"></span>28252</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28249">28249</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28254"></span>28254</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28256"></span>28256</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28258"></span>28258</td>
+<td class="instruction">DEFW <a href="27533.html#28249">28249</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28260"></span>28260</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 7 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28262"></span>28262</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28264"></span>28264</td>
+<td class="instruction">DEFW 7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28266"></span>28266</td>
+<td class="instruction">DEFB 8,152,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27175">wave 24</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28269"></span>28269</td>
+<td class="instruction">DEFB 4,129,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#26953">wave 1</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28272"></span>28272</td>
+<td class="instruction">DEFB 4,129,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#26953">wave 1</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28275"></span>28275</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28266">28266</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28277"></span>28277</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28279"></span>28279</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28281"></span>28281</td>
+<td class="instruction">DEFW <a href="27533.html#28266">28266</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28283"></span>28283</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 5 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28285"></span>28285</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28287"></span>28287</td>
+<td class="instruction">DEFW 5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28289"></span>28289</td>
+<td class="instruction">DEFB 12,130,0</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#26963">wave 2</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28292"></span>28292</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28289">28289</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28294"></span>28294</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28296"></span>28296</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28298"></span>28298</td>
+<td class="instruction">DEFW <a href="27533.html#28289">28289</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28300"></span>28300</td>
+<td class="instruction">DEFB 0,14</td>
+<td class="comment-1" rowspan="1">Save a restart point.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28302"></span>28302</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 4 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28304"></span>28304</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28306"></span>28306</td>
+<td class="instruction">DEFW 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28308"></span>28308</td>
+<td class="instruction">DEFB 16,134,32</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27005">wave 6</a> at height 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28311"></span>28311</td>
+<td class="instruction">DEFB 4,129,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#26953">wave 1</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28314"></span>28314</td>
+<td class="instruction">DEFB 16,134,120</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27005">wave 6</a> at height 120.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28317"></span>28317</td>
+<td class="instruction">DEFB 4,129,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#26953">wave 1</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28320"></span>28320</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28308">28308</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28322"></span>28322</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28324"></span>28324</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28326"></span>28326</td>
+<td class="instruction">DEFW <a href="27533.html#28308">28308</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28328"></span>28328</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 4 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28330"></span>28330</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28332"></span>28332</td>
+<td class="instruction">DEFW 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28334"></span>28334</td>
+<td class="instruction">DEFB 10,137,0</td>
+<td class="comment-1" rowspan="1">Wait 10, then create <a href="26947.html#27043">wave 9</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28337"></span>28337</td>
+<td class="instruction">DEFB 4,143,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27097">wave 15</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28340"></span>28340</td>
+<td class="instruction">DEFB 6,129,0</td>
+<td class="comment-1" rowspan="1">Wait 6, then create <a href="26947.html#26953">wave 1</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28343"></span>28343</td>
+<td class="instruction">DEFB 8,143,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27097">wave 15</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28346"></span>28346</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28334">28334</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28348"></span>28348</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28350"></span>28350</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28352"></span>28352</td>
+<td class="instruction">DEFW <a href="27533.html#28334">28334</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28354"></span>28354</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 4 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28356"></span>28356</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28358"></span>28358</td>
+<td class="instruction">DEFW 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28360"></span>28360</td>
+<td class="instruction">DEFB 4,128,24</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html">wave 0</a> at height 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28363"></span>28363</td>
+<td class="instruction">DEFB 12,130,0</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#26963">wave 2</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28366"></span>28366</td>
+<td class="instruction">DEFB 6,143,0</td>
+<td class="comment-1" rowspan="1">Wait 6, then create <a href="26947.html#27097">wave 15</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28369"></span>28369</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28360">28360</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28371"></span>28371</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28373"></span>28373</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28375"></span>28375</td>
+<td class="instruction">DEFW <a href="27533.html#28360">28360</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28377"></span>28377</td>
+<td class="instruction">DEFB 19,2</td>
+<td class="comment-1" rowspan="1">Wait 19, then stop the landscape scrolling.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28379"></span>28379</td>
+<td class="instruction">DEFB 1,15</td>
+<td class="comment-1" rowspan="1">Wait 1, then freeze the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28381"></span>28381</td>
+<td class="instruction">DEFB 0,16</td>
+<td class="comment-1" rowspan="1">Remove the first enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28383"></span>28383</td>
+<td class="instruction">DEFB 7,156,0</td>
+<td class="comment-1" rowspan="1">Wait 7, then create <a href="26947.html#27229">wave 28</a> at height 0.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="28386"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the enemies to go, but not for ever.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28386"></span>28386</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Allow up to 60 attempts for the enemies to be cleared from the screen, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28388"></span>28388</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28390"></span>28390</td>
+<td class="instruction">DEFW 60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28392"></span>28392</td>
+<td class="instruction">DEFB 5,17</td>
+<td class="comment-1" rowspan="1">Wait 5, then test if there are any enemies left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28394"></span>28394</td>
+<td class="instruction">DEFB 0,66</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27533.html#28404">28404</a> if there are.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28396"></span>28396</td>
+<td class="instruction">DEFW <a href="27533.html#28404">28404</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28398"></span>28398</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">There aren't any, so make this the last attempt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28400"></span>28400</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28402"></span>28402</td>
+<td class="instruction">DEFW 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28404"></span>28404</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28392">28392</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28406"></span>28406</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28408"></span>28408</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28410"></span>28410</td>
+<td class="instruction">DEFW <a href="27533.html#28392">28392</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28412"></span>28412</td>
+<td class="instruction">DEFB 6,5</td>
+<td class="comment-1" rowspan="1">Wait 6, then complete the level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28414"></span>28414</td>
+<td class="instruction">DEFB 255,0</td>
+<td class="comment-1" rowspan="1">Do nothing else while the level finishes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="28416"></span>
+<div class="comments">
+<div class="paragraph">
+Level 11.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28416"></span>28416</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 3 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28418"></span>28418</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28420"></span>28420</td>
+<td class="instruction">DEFW 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28422"></span>28422</td>
+<td class="instruction">DEFB 4,137,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27043">wave 9</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28425"></span>28425</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28422">28422</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28427"></span>28427</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28429"></span>28429</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28431"></span>28431</td>
+<td class="instruction">DEFW <a href="27533.html#28422">28422</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28433"></span>28433</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 4 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28435"></span>28435</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28437"></span>28437</td>
+<td class="instruction">DEFW 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28439"></span>28439</td>
+<td class="instruction">DEFB 16,153,48</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27187">wave 25</a> at height 48.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28442"></span>28442</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28439">28439</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28444"></span>28444</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28446"></span>28446</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28448"></span>28448</td>
+<td class="instruction">DEFW <a href="27533.html#28439">28439</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28450"></span>28450</td>
+<td class="instruction">DEFB 10,141,64</td>
+<td class="comment-1" rowspan="1">Wait 10, then create <a href="26947.html#27085">wave 13</a> at height 64.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28453"></span>28453</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 4 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28455"></span>28455</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28457"></span>28457</td>
+<td class="instruction">DEFW 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28459"></span>28459</td>
+<td class="instruction">DEFB 8,141,64</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27085">wave 13</a> at height 64.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28462"></span>28462</td>
+<td class="instruction">DEFB 16,155,64</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27215">wave 27</a> at height 64.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28465"></span>28465</td>
+<td class="instruction">DEFB 8,132,128</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#26985">wave 4</a> at height 128.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28468"></span>28468</td>
+<td class="instruction">DEFB 4,151,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27163">wave 23</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28471"></span>28471</td>
+<td class="instruction">DEFB 4,137,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27043">wave 9</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28474"></span>28474</td>
+<td class="instruction">DEFB 8,131,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#26973">wave 3</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28477"></span>28477</td>
+<td class="instruction">DEFB 8,155,64</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27215">wave 27</a> at height 64.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28480"></span>28480</td>
+<td class="instruction">DEFB 8,141,64</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27085">wave 13</a> at height 64.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28483"></span>28483</td>
+<td class="instruction">DEFB 12,151,0</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27163">wave 23</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28486"></span>28486</td>
+<td class="instruction">DEFB 4,132,128</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#26985">wave 4</a> at height 128.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28489"></span>28489</td>
+<td class="instruction">DEFB 8,141,64</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27085">wave 13</a> at height 64.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28492"></span>28492</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28459">28459</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28494"></span>28494</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28496"></span>28496</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28498"></span>28498</td>
+<td class="instruction">DEFW <a href="27533.html#28459">28459</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28500"></span>28500</td>
+<td class="instruction">DEFB 10,131,0</td>
+<td class="comment-1" rowspan="1">Wait 10, then create <a href="26947.html#26973">wave 3</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28503"></span>28503</td>
+<td class="instruction">DEFB 16,131,0</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#26973">wave 3</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28506"></span>28506</td>
+<td class="instruction">DEFB 20,141,64</td>
+<td class="comment-1" rowspan="1">Wait 20, then create <a href="26947.html#27085">wave 13</a> at height 64.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28509"></span>28509</td>
+<td class="instruction">DEFB 8,141,64</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27085">wave 13</a> at height 64.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28512"></span>28512</td>
+<td class="instruction">DEFB 52,2</td>
+<td class="comment-1" rowspan="1">Wait 52, then stop the landscape scrolling.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28514"></span>28514</td>
+<td class="instruction">DEFB 1,15</td>
+<td class="comment-1" rowspan="1">Wait 1, then freeze the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28516"></span>28516</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 8 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28518"></span>28518</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28520"></span>28520</td>
+<td class="instruction">DEFW 8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28522"></span>28522</td>
+<td class="instruction">DEFB 4,155,64</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27215">wave 27</a> at height 64.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28525"></span>28525</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28522">28522</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28527"></span>28527</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28529"></span>28529</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28531"></span>28531</td>
+<td class="instruction">DEFW <a href="27533.html#28522">28522</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="28533"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the enemies to go, but not for ever.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28533"></span>28533</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Allow up to 60 attempts for the enemies to be cleared from the screen, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28535"></span>28535</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28537"></span>28537</td>
+<td class="instruction">DEFW 60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28539"></span>28539</td>
+<td class="instruction">DEFB 5,17</td>
+<td class="comment-1" rowspan="1">Wait 5, then test if there are any enemies left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28541"></span>28541</td>
+<td class="instruction">DEFB 0,66</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27533.html#28551">28551</a> if there are.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28543"></span>28543</td>
+<td class="instruction">DEFW <a href="27533.html#28551">28551</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28545"></span>28545</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">There aren't any, so make this the last attempt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28547"></span>28547</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28549"></span>28549</td>
+<td class="instruction">DEFW 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28551"></span>28551</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28539">28539</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28553"></span>28553</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28555"></span>28555</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28557"></span>28557</td>
+<td class="instruction">DEFW <a href="27533.html#28539">28539</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="28559"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the enemies to go, but not for ever.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28559"></span>28559</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Allow up to 60 attempts for the enemies to be cleared from the screen, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28561"></span>28561</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28563"></span>28563</td>
+<td class="instruction">DEFW 60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28565"></span>28565</td>
+<td class="instruction">DEFB 5,17</td>
+<td class="comment-1" rowspan="1">Wait 5, then test if there are any enemies left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28567"></span>28567</td>
+<td class="instruction">DEFB 0,66</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27533.html#28577">28577</a> if there are.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28569"></span>28569</td>
+<td class="instruction">DEFW <a href="27533.html#28577">28577</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28571"></span>28571</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">There aren't any, so make this the last attempt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28573"></span>28573</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28575"></span>28575</td>
+<td class="instruction">DEFW 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28577"></span>28577</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28565">28565</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28579"></span>28579</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28581"></span>28581</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28583"></span>28583</td>
+<td class="instruction">DEFW <a href="27533.html#28565">28565</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28585"></span>28585</td>
+<td class="instruction">DEFB 1,138,0</td>
+<td class="comment-1" rowspan="1">Wait 1, then create <a href="26947.html#27053">wave 10</a> at height 0.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="28588"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the enemies to go, but not for ever.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28588"></span>28588</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Allow up to 60 attempts for the enemies to be cleared from the screen, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28590"></span>28590</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28592"></span>28592</td>
+<td class="instruction">DEFW 60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28594"></span>28594</td>
+<td class="instruction">DEFB 5,17</td>
+<td class="comment-1" rowspan="1">Wait 5, then test if there are any enemies left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28596"></span>28596</td>
+<td class="instruction">DEFB 0,66</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27533.html#28606">28606</a> if there are.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28598"></span>28598</td>
+<td class="instruction">DEFW <a href="27533.html#28606">28606</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28600"></span>28600</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">There aren't any, so make this the last attempt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28602"></span>28602</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28604"></span>28604</td>
+<td class="instruction">DEFW 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28606"></span>28606</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28594">28594</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28608"></span>28608</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28610"></span>28610</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28612"></span>28612</td>
+<td class="instruction">DEFW <a href="27533.html#28594">28594</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28614"></span>28614</td>
+<td class="instruction">DEFB 6,5</td>
+<td class="comment-1" rowspan="1">Wait 6, then complete the level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28616"></span>28616</td>
+<td class="instruction">DEFB 255,0</td>
+<td class="comment-1" rowspan="1">Do nothing else while the level finishes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="28618"></span>
+<div class="comments">
+<div class="paragraph">
+Level 5.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28618"></span>28618</td>
+<td class="instruction">DEFB 4,139,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27067">wave 11</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28621"></span>28621</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 3 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28623"></span>28623</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28625"></span>28625</td>
+<td class="instruction">DEFW 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28627"></span>28627</td>
+<td class="instruction">DEFB 12,153,24</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27187">wave 25</a> at height 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28630"></span>28630</td>
+<td class="instruction">DEFB 16,137,0</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27043">wave 9</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28633"></span>28633</td>
+<td class="instruction">DEFB 12,153,104</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27187">wave 25</a> at height 104.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28636"></span>28636</td>
+<td class="instruction">DEFB 16,137,0</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27043">wave 9</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28639"></span>28639</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28627">28627</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28641"></span>28641</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28643"></span>28643</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28645"></span>28645</td>
+<td class="instruction">DEFW <a href="27533.html#28627">28627</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28647"></span>28647</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 4 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28649"></span>28649</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28651"></span>28651</td>
+<td class="instruction">DEFW 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28653"></span>28653</td>
+<td class="instruction">DEFB 8,139,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27067">wave 11</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28656"></span>28656</td>
+<td class="instruction">DEFB 8,137,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27043">wave 9</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28659"></span>28659</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28653">28653</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28661"></span>28661</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28663"></span>28663</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28665"></span>28665</td>
+<td class="instruction">DEFW <a href="27533.html#28653">28653</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28667"></span>28667</td>
+<td class="instruction">DEFB 0,14</td>
+<td class="comment-1" rowspan="1">Save a restart point.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28669"></span>28669</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 6 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28671"></span>28671</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28673"></span>28673</td>
+<td class="instruction">DEFW 6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28675"></span>28675</td>
+<td class="instruction">DEFB 16,133,0</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#26995">wave 5</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28678"></span>28678</td>
+<td class="instruction">DEFB 16,150,0</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27151">wave 22</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28681"></span>28681</td>
+<td class="instruction">DEFB 12,131,0</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#26973">wave 3</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28684"></span>28684</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28675">28675</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28686"></span>28686</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28688"></span>28688</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28690"></span>28690</td>
+<td class="instruction">DEFW <a href="27533.html#28675">28675</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28692"></span>28692</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 4 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28694"></span>28694</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28696"></span>28696</td>
+<td class="instruction">DEFW 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28698"></span>28698</td>
+<td class="instruction">DEFB 12,155,104</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27215">wave 27</a> at height 104.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28701"></span>28701</td>
+<td class="instruction">DEFB 12,139,0</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27067">wave 11</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28704"></span>28704</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28698">28698</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28706"></span>28706</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28708"></span>28708</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28710"></span>28710</td>
+<td class="instruction">DEFW <a href="27533.html#28698">28698</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="28712"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the enemies to go, but not for ever.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28712"></span>28712</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Allow up to 60 attempts for the enemies to be cleared from the screen, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28714"></span>28714</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28716"></span>28716</td>
+<td class="instruction">DEFW 60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28718"></span>28718</td>
+<td class="instruction">DEFB 5,17</td>
+<td class="comment-1" rowspan="1">Wait 5, then test if there are any enemies left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28720"></span>28720</td>
+<td class="instruction">DEFB 0,66</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27533.html#28730">28730</a> if there are.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28722"></span>28722</td>
+<td class="instruction">DEFW <a href="27533.html#28730">28730</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28724"></span>28724</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">There aren't any, so make this the last attempt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28726"></span>28726</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28728"></span>28728</td>
+<td class="instruction">DEFW 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28730"></span>28730</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28718">28718</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28732"></span>28732</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28734"></span>28734</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28736"></span>28736</td>
+<td class="instruction">DEFW <a href="27533.html#28718">28718</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28738"></span>28738</td>
+<td class="instruction">DEFB 4,137,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27043">wave 9</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28741"></span>28741</td>
+<td class="instruction">DEFB 12,16</td>
+<td class="comment-1" rowspan="1">Wait 12, then remove the first enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28743"></span>28743</td>
+<td class="instruction">DEFB 1,145,64</td>
+<td class="comment-1" rowspan="1">Wait 1, then create <a href="26947.html#27115">wave 17</a> at height 64.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="28746"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the enemies to go, but not for ever.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28746"></span>28746</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Allow up to 60 attempts for the enemies to be cleared from the screen, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28748"></span>28748</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28750"></span>28750</td>
+<td class="instruction">DEFW 60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28752"></span>28752</td>
+<td class="instruction">DEFB 5,17</td>
+<td class="comment-1" rowspan="1">Wait 5, then test if there are any enemies left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28754"></span>28754</td>
+<td class="instruction">DEFB 0,66</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27533.html#28764">28764</a> if there are.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28756"></span>28756</td>
+<td class="instruction">DEFW <a href="27533.html#28764">28764</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28758"></span>28758</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">There aren't any, so make this the last attempt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28760"></span>28760</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28762"></span>28762</td>
+<td class="instruction">DEFW 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28764"></span>28764</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28752">28752</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28766"></span>28766</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28768"></span>28768</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28770"></span>28770</td>
+<td class="instruction">DEFW <a href="27533.html#28752">28752</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28772"></span>28772</td>
+<td class="instruction">DEFB 6,5</td>
+<td class="comment-1" rowspan="1">Wait 6, then complete the level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28774"></span>28774</td>
+<td class="instruction">DEFB 255,0</td>
+<td class="comment-1" rowspan="1">Do nothing else while the level finishes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="28776"></span>
+<div class="comments">
+<div class="paragraph">
+Level 6.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28776"></span>28776</td>
+<td class="instruction">DEFB 1,153,24</td>
+<td class="comment-1" rowspan="1">Wait 1, then create <a href="26947.html#27187">wave 25</a> at height 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28779"></span>28779</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 3 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28781"></span>28781</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28783"></span>28783</td>
+<td class="instruction">DEFW 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28785"></span>28785</td>
+<td class="instruction">DEFB 16,153,32</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27187">wave 25</a> at height 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28788"></span>28788</td>
+<td class="instruction">DEFB 16,135,40</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27019">wave 7</a> at height 40.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28791"></span>28791</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28785">28785</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28793"></span>28793</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28795"></span>28795</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28797"></span>28797</td>
+<td class="instruction">DEFW <a href="27533.html#28785">28785</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28799"></span>28799</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 4 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28801"></span>28801</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28803"></span>28803</td>
+<td class="instruction">DEFW 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28805"></span>28805</td>
+<td class="instruction">DEFB 4,128,8</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html">wave 0</a> at height 8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28808"></span>28808</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28805">28805</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28810"></span>28810</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28812"></span>28812</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28814"></span>28814</td>
+<td class="instruction">DEFW <a href="27533.html#28805">28805</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28816"></span>28816</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 10 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28818"></span>28818</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28820"></span>28820</td>
+<td class="instruction">DEFW 10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28822"></span>28822</td>
+<td class="instruction">DEFB 12,132,128</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#26985">wave 4</a> at height 128.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28825"></span>28825</td>
+<td class="instruction">DEFB 4,128,16</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html">wave 0</a> at height 16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28828"></span>28828</td>
+<td class="instruction">DEFB 2,128,8</td>
+<td class="comment-1" rowspan="1">Wait 2, then create <a href="26947.html">wave 0</a> at height 8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28831"></span>28831</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28822">28822</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28833"></span>28833</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28835"></span>28835</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28837"></span>28837</td>
+<td class="instruction">DEFW <a href="27533.html#28822">28822</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28839"></span>28839</td>
+<td class="instruction">DEFB 0,14</td>
+<td class="comment-1" rowspan="1">Save a restart point.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28841"></span>28841</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 4 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28843"></span>28843</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28845"></span>28845</td>
+<td class="instruction">DEFW 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28847"></span>28847</td>
+<td class="instruction">DEFB 16,134,16</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27005">wave 6</a> at height 16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28850"></span>28850</td>
+<td class="instruction">DEFB 16,136,24</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27031">wave 8</a> at height 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28853"></span>28853</td>
+<td class="instruction">DEFB 12,136,8</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27031">wave 8</a> at height 8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28856"></span>28856</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28847">28847</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28858"></span>28858</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28860"></span>28860</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28862"></span>28862</td>
+<td class="instruction">DEFW <a href="27533.html#28847">28847</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28864"></span>28864</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 6 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28866"></span>28866</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28868"></span>28868</td>
+<td class="instruction">DEFW 6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28870"></span>28870</td>
+<td class="instruction">DEFB 4,155,48</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27215">wave 27</a> at height 48.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28873"></span>28873</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28870">28870</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28875"></span>28875</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28877"></span>28877</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28879"></span>28879</td>
+<td class="instruction">DEFW <a href="27533.html#28870">28870</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28881"></span>28881</td>
+<td class="instruction">DEFB 23,2</td>
+<td class="comment-1" rowspan="1">Wait 23, then stop the landscape scrolling.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28883"></span>28883</td>
+<td class="instruction">DEFB 1,15</td>
+<td class="comment-1" rowspan="1">Wait 1, then freeze the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28885"></span>28885</td>
+<td class="instruction">DEFB 7,148,32</td>
+<td class="comment-1" rowspan="1">Wait 7, then create <a href="26947.html#27139">wave 20</a> at height 32.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="28888"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the enemies to go, but not for ever.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28888"></span>28888</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Allow up to 60 attempts for the enemies to be cleared from the screen, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28890"></span>28890</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28892"></span>28892</td>
+<td class="instruction">DEFW 60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28894"></span>28894</td>
+<td class="instruction">DEFB 5,17</td>
+<td class="comment-1" rowspan="1">Wait 5, then test if there are any enemies left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28896"></span>28896</td>
+<td class="instruction">DEFB 0,66</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27533.html#28906">28906</a> if there are.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28898"></span>28898</td>
+<td class="instruction">DEFW <a href="27533.html#28906">28906</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28900"></span>28900</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">There aren't any, so make this the last attempt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28902"></span>28902</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28904"></span>28904</td>
+<td class="instruction">DEFW 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28906"></span>28906</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28894">28894</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28908"></span>28908</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28910"></span>28910</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28912"></span>28912</td>
+<td class="instruction">DEFW <a href="27533.html#28894">28894</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28914"></span>28914</td>
+<td class="instruction">DEFB 6,5</td>
+<td class="comment-1" rowspan="1">Wait 6, then complete the level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28916"></span>28916</td>
+<td class="instruction">DEFB 255,0</td>
+<td class="comment-1" rowspan="1">Do nothing else while the level finishes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="28918"></span>
+<div class="comments">
+<div class="paragraph">
+Level 7.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28918"></span>28918</td>
+<td class="instruction">DEFB 4,150,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27151">wave 22</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28921"></span>28921</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 4 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28923"></span>28923</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28925"></span>28925</td>
+<td class="instruction">DEFW 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28927"></span>28927</td>
+<td class="instruction">DEFB 8,155,88</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27215">wave 27</a> at height 88.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28930"></span>28930</td>
+<td class="instruction">DEFB 12,132,128</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#26985">wave 4</a> at height 128.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28933"></span>28933</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28927">28927</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28935"></span>28935</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28937"></span>28937</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28939"></span>28939</td>
+<td class="instruction">DEFW <a href="27533.html#28927">28927</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28941"></span>28941</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 2 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28943"></span>28943</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28945"></span>28945</td>
+<td class="instruction">DEFW 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28947"></span>28947</td>
+<td class="instruction">DEFB 8,137,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27043">wave 9</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28950"></span>28950</td>
+<td class="instruction">DEFB 12,153,120</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27187">wave 25</a> at height 120.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28953"></span>28953</td>
+<td class="instruction">DEFB 12,153,16</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27187">wave 25</a> at height 16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28956"></span>28956</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28947">28947</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28958"></span>28958</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28960"></span>28960</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28962"></span>28962</td>
+<td class="instruction">DEFW <a href="27533.html#28947">28947</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28964"></span>28964</td>
+<td class="instruction">DEFB 0,14</td>
+<td class="comment-1" rowspan="1">Save a restart point.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28966"></span>28966</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 6 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28968"></span>28968</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28970"></span>28970</td>
+<td class="instruction">DEFW 6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28972"></span>28972</td>
+<td class="instruction">DEFB 16,130,64</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#26963">wave 2</a> at height 64.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28975"></span>28975</td>
+<td class="instruction">DEFB 16,153,48</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27187">wave 25</a> at height 48.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28978"></span>28978</td>
+<td class="instruction">DEFB 12,137,0</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27043">wave 9</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28981"></span>28981</td>
+<td class="instruction">DEFB 12,135,32</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27019">wave 7</a> at height 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28984"></span>28984</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28972">28972</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28986"></span>28986</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28988"></span>28988</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28990"></span>28990</td>
+<td class="instruction">DEFW <a href="27533.html#28972">28972</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28992"></span>28992</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 3 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28994"></span>28994</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28996"></span>28996</td>
+<td class="instruction">DEFW 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28998"></span>28998</td>
+<td class="instruction">DEFB 14,152,0</td>
+<td class="comment-1" rowspan="1">Wait 14, then create <a href="26947.html#27175">wave 24</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29001"></span>29001</td>
+<td class="instruction">DEFB 8,129,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#26953">wave 1</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29004"></span>29004</td>
+<td class="instruction">DEFB 7,153,0</td>
+<td class="comment-1" rowspan="1">Wait 7, then create <a href="26947.html#27187">wave 25</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29007"></span>29007</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#28998">28998</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29009"></span>29009</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29011"></span>29011</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29013"></span>29013</td>
+<td class="instruction">DEFW <a href="27533.html#28998">28998</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29015"></span>29015</td>
+<td class="instruction">DEFB 21,131,0</td>
+<td class="comment-1" rowspan="1">Wait 21, then create <a href="26947.html#26973">wave 3</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29018"></span>29018</td>
+<td class="instruction">DEFB 1,2</td>
+<td class="comment-1" rowspan="1">Wait 1, then stop the landscape scrolling.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29020"></span>29020</td>
+<td class="instruction">DEFB 1,15</td>
+<td class="comment-1" rowspan="1">Wait 1, then freeze the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29022"></span>29022</td>
+<td class="instruction">DEFB 8,16</td>
+<td class="comment-1" rowspan="1">Wait 8, then remove the first enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29024"></span>29024</td>
+<td class="instruction">DEFB 1,149,48</td>
+<td class="comment-1" rowspan="1">Wait 1, then create <a href="26947.html#27145">wave 21</a> at height 48.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29027"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the enemies to go, but not for ever.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29027"></span>29027</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Allow up to 60 attempts for the enemies to be cleared from the screen, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29029"></span>29029</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29031"></span>29031</td>
+<td class="instruction">DEFW 60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29033"></span>29033</td>
+<td class="instruction">DEFB 5,17</td>
+<td class="comment-1" rowspan="1">Wait 5, then test if there are any enemies left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29035"></span>29035</td>
+<td class="instruction">DEFB 0,66</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27533.html#29045">29045</a> if there are.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29037"></span>29037</td>
+<td class="instruction">DEFW <a href="27533.html#29045">29045</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29039"></span>29039</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">There aren't any, so make this the last attempt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29041"></span>29041</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29043"></span>29043</td>
+<td class="instruction">DEFW 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29045"></span>29045</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#29033">29033</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29047"></span>29047</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29049"></span>29049</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29051"></span>29051</td>
+<td class="instruction">DEFW <a href="27533.html#29033">29033</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29053"></span>29053</td>
+<td class="instruction">DEFB 6,5</td>
+<td class="comment-1" rowspan="1">Wait 6, then complete the level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29055"></span>29055</td>
+<td class="instruction">DEFB 255,0</td>
+<td class="comment-1" rowspan="1">Do nothing else while the level finishes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29057"></span>
+<div class="comments">
+<div class="paragraph">
+Level 8.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29057"></span>29057</td>
+<td class="instruction">DEFB 4,134,96</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27005">wave 6</a> at height 96.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29060"></span>29060</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 4 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29062"></span>29062</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29064"></span>29064</td>
+<td class="instruction">DEFW 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29066"></span>29066</td>
+<td class="instruction">DEFB 8,137,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27043">wave 9</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29069"></span>29069</td>
+<td class="instruction">DEFB 12,132,128</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#26985">wave 4</a> at height 128.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29072"></span>29072</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#29066">29066</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29074"></span>29074</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29076"></span>29076</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29078"></span>29078</td>
+<td class="instruction">DEFW <a href="27533.html#29066">29066</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29080"></span>29080</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 2 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29082"></span>29082</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29084"></span>29084</td>
+<td class="instruction">DEFW 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29086"></span>29086</td>
+<td class="instruction">DEFB 8,137,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27043">wave 9</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29089"></span>29089</td>
+<td class="instruction">DEFB 12,136,12</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27031">wave 8</a> at height 12.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29092"></span>29092</td>
+<td class="instruction">DEFB 12,136,32</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27031">wave 8</a> at height 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29095"></span>29095</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#29086">29086</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29097"></span>29097</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29099"></span>29099</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29101"></span>29101</td>
+<td class="instruction">DEFW <a href="27533.html#29086">29086</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29103"></span>29103</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 6 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29105"></span>29105</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29107"></span>29107</td>
+<td class="instruction">DEFW 6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29109"></span>29109</td>
+<td class="instruction">DEFB 16,136,8</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27031">wave 8</a> at height 8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29112"></span>29112</td>
+<td class="instruction">DEFB 0,14</td>
+<td class="comment-1" rowspan="1">Save a restart point.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29114"></span>29114</td>
+<td class="instruction">DEFB 16,153,88</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27187">wave 25</a> at height 88.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29117"></span>29117</td>
+<td class="instruction">DEFB 6,128,32</td>
+<td class="comment-1" rowspan="1">Wait 6, then create <a href="26947.html">wave 0</a> at height 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29120"></span>29120</td>
+<td class="instruction">DEFB 6,128,24</td>
+<td class="comment-1" rowspan="1">Wait 6, then create <a href="26947.html">wave 0</a> at height 24.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29123"></span>29123</td>
+<td class="instruction">DEFB 12,136,32</td>
+<td class="comment-1" rowspan="1">Wait 12, then create <a href="26947.html#27031">wave 8</a> at height 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29126"></span>29126</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#29109">29109</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29128"></span>29128</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29130"></span>29130</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29132"></span>29132</td>
+<td class="instruction">DEFW <a href="27533.html#29109">29109</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29134"></span>29134</td>
+<td class="instruction">DEFB 16,134,72</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#27005">wave 6</a> at height 72.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29137"></span>29137</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 3 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29139"></span>29139</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29141"></span>29141</td>
+<td class="instruction">DEFW 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29143"></span>29143</td>
+<td class="instruction">DEFB 7,129,0</td>
+<td class="comment-1" rowspan="1">Wait 7, then create <a href="26947.html#26953">wave 1</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29146"></span>29146</td>
+<td class="instruction">DEFB 7,129,0</td>
+<td class="comment-1" rowspan="1">Wait 7, then create <a href="26947.html#26953">wave 1</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29149"></span>29149</td>
+<td class="instruction">DEFB 7,129,0</td>
+<td class="comment-1" rowspan="1">Wait 7, then create <a href="26947.html#26953">wave 1</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29152"></span>29152</td>
+<td class="instruction">DEFB 8,150,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27151">wave 22</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29155"></span>29155</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#29143">29143</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29157"></span>29157</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29159"></span>29159</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29161"></span>29161</td>
+<td class="instruction">DEFW <a href="27533.html#29143">29143</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29163"></span>29163</td>
+<td class="instruction">DEFB 13,2</td>
+<td class="comment-1" rowspan="1">Wait 13, then stop the landscape scrolling.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29165"></span>29165</td>
+<td class="instruction">DEFB 1,15</td>
+<td class="comment-1" rowspan="1">Wait 1, then freeze the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29167"></span>29167</td>
+<td class="instruction">DEFB 6,16</td>
+<td class="comment-1" rowspan="1">Wait 6, then remove the first enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29169"></span>29169</td>
+<td class="instruction">DEFB 1,148,16</td>
+<td class="comment-1" rowspan="1">Wait 1, then create <a href="26947.html#27139">wave 20</a> at height 16.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29172"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the enemies to go, but not for ever.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29172"></span>29172</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Allow up to 60 attempts for the enemies to be cleared from the screen, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29174"></span>29174</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29176"></span>29176</td>
+<td class="instruction">DEFW 60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29178"></span>29178</td>
+<td class="instruction">DEFB 5,17</td>
+<td class="comment-1" rowspan="1">Wait 5, then test if there are any enemies left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29180"></span>29180</td>
+<td class="instruction">DEFB 0,66</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27533.html#29190">29190</a> if there are.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29182"></span>29182</td>
+<td class="instruction">DEFW <a href="27533.html#29190">29190</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29184"></span>29184</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">There aren't any, so make this the last attempt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29186"></span>29186</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29188"></span>29188</td>
+<td class="instruction">DEFW 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29190"></span>29190</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#29178">29178</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29192"></span>29192</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29194"></span>29194</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29196"></span>29196</td>
+<td class="instruction">DEFW <a href="27533.html#29178">29178</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29198"></span>29198</td>
+<td class="instruction">DEFB 6,5</td>
+<td class="comment-1" rowspan="1">Wait 6, then complete the level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29200"></span>29200</td>
+<td class="instruction">DEFB 255,0</td>
+<td class="comment-1" rowspan="1">Do nothing else while the level finishes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29202"></span>
+<div class="comments">
+<div class="paragraph">
+Level 10.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29202"></span>29202</td>
+<td class="instruction">DEFB 4,128,48</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html">wave 0</a> at height 48.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29205"></span>29205</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 2 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29207"></span>29207</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29209"></span>29209</td>
+<td class="instruction">DEFW 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29211"></span>29211</td>
+<td class="instruction">DEFB 8,152,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27175">wave 24</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29214"></span>29214</td>
+<td class="instruction">DEFB 16,130,0</td>
+<td class="comment-1" rowspan="1">Wait 16, then create <a href="26947.html#26963">wave 2</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29217"></span>29217</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#29211">29211</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29219"></span>29219</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29221"></span>29221</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29223"></span>29223</td>
+<td class="instruction">DEFW <a href="27533.html#29211">29211</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29225"></span>29225</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 6 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29227"></span>29227</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29229"></span>29229</td>
+<td class="instruction">DEFW 6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29231"></span>29231</td>
+<td class="instruction">DEFB 4,129,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#26953">wave 1</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29234"></span>29234</td>
+<td class="instruction">DEFB 8,151,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27163">wave 23</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29237"></span>29237</td>
+<td class="instruction">DEFB 4,129,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#26953">wave 1</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29240"></span>29240</td>
+<td class="instruction">DEFB 8,132,128</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#26985">wave 4</a> at height 128.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29243"></span>29243</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#29231">29231</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29245"></span>29245</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29247"></span>29247</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29249"></span>29249</td>
+<td class="instruction">DEFW <a href="27533.html#29231">29231</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29251"></span>29251</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 4 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29253"></span>29253</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29255"></span>29255</td>
+<td class="instruction">DEFW 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29257"></span>29257</td>
+<td class="instruction">DEFB 4,129,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#26953">wave 1</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29260"></span>29260</td>
+<td class="instruction">DEFB 4,155,48</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27215">wave 27</a> at height 48.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29263"></span>29263</td>
+<td class="instruction">DEFB 4,137,0</td>
+<td class="comment-1" rowspan="1">Wait 4, then create <a href="26947.html#27043">wave 9</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29266"></span>29266</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#29257">29257</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29268"></span>29268</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29270"></span>29270</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29272"></span>29272</td>
+<td class="instruction">DEFW <a href="27533.html#29257">29257</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29274"></span>29274</td>
+<td class="instruction">DEFB 0,14</td>
+<td class="comment-1" rowspan="1">Save a restart point.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29276"></span>29276</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Repeat the next part 8 times, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29278"></span>29278</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29280"></span>29280</td>
+<td class="instruction">DEFW 8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29282"></span>29282</td>
+<td class="instruction">DEFB 8,151,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27163">wave 23</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29285"></span>29285</td>
+<td class="instruction">DEFB 8,155,72</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27215">wave 27</a> at height 72.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29288"></span>29288</td>
+<td class="instruction">DEFB 8,136,48</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27031">wave 8</a> at height 48.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29291"></span>29291</td>
+<td class="instruction">DEFB 8,137,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27043">wave 9</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29294"></span>29294</td>
+<td class="instruction">DEFB 8,136,32</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27031">wave 8</a> at height 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29297"></span>29297</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#29282">29282</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29299"></span>29299</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29301"></span>29301</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29303"></span>29303</td>
+<td class="instruction">DEFW <a href="27533.html#29282">29282</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29305"></span>29305</td>
+<td class="instruction">DEFB 16,2</td>
+<td class="comment-1" rowspan="1">Wait 16, then stop the landscape scrolling.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29307"></span>29307</td>
+<td class="instruction">DEFB 1,15</td>
+<td class="comment-1" rowspan="1">Wait 1, then freeze the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29309"></span>29309</td>
+<td class="instruction">DEFB 1,137,0</td>
+<td class="comment-1" rowspan="1">Wait 1, then create <a href="26947.html#27043">wave 9</a> at random heights.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29312"></span>29312</td>
+<td class="instruction">DEFB 8,151,0</td>
+<td class="comment-1" rowspan="1">Wait 8, then create <a href="26947.html#27163">wave 23</a> at height 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29315"></span>29315</td>
+<td class="instruction">DEFB 8,16</td>
+<td class="comment-1" rowspan="1">Wait 8, then remove the first enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29317"></span>29317</td>
+<td class="instruction">DEFB 2,148,32</td>
+<td class="comment-1" rowspan="1">Wait 2, then create <a href="26947.html#27139">wave 20</a> at height 32.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29320"></span>29320</td>
+<td class="instruction">DEFB 6,155,64</td>
+<td class="comment-1" rowspan="1">Wait 6, then create <a href="26947.html#27215">wave 27</a> at height 64.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29323"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the enemies to go, but not for ever.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29323"></span>29323</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">Allow up to 60 attempts for the enemies to be cleared from the screen, using *<a href="33239.html#33252">LevelScript_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29325"></span>29325</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29327"></span>29327</td>
+<td class="instruction">DEFW 60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29329"></span>29329</td>
+<td class="instruction">DEFB 5,17</td>
+<td class="comment-1" rowspan="1">Wait 5, then test if there are any enemies left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29331"></span>29331</td>
+<td class="instruction">DEFB 0,66</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27533.html#29341">29341</a> if there are.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29333"></span>29333</td>
+<td class="instruction">DEFW <a href="27533.html#29341">29341</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29335"></span>29335</td>
+<td class="instruction">DEFB 0,7</td>
+<td class="comment-1" rowspan="3">There aren't any, so make this the last attempt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29337"></span>29337</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29339"></span>29339</td>
+<td class="instruction">DEFW 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29341"></span>29341</td>
+<td class="instruction">DEFB 0,9</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="33239.html#33252">LevelScript_RepeatCounter</a> and loop back to <a href="27533.html#29329">29329</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29343"></span>29343</td>
+<td class="instruction">DEFW <a href="33239.html#33252">LevelScript_RepeatCounter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29345"></span>29345</td>
+<td class="instruction">DEFB 0,66</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29347"></span>29347</td>
+<td class="instruction">DEFW <a href="27533.html#29329">29329</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29349"></span>29349</td>
+<td class="instruction">DEFB 6,5</td>
+<td class="comment-1" rowspan="1">Wait 6, then complete the level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29351"></span>29351</td>
+<td class="instruction">DEFB 255,0</td>
+<td class="comment-1" rowspan="1">Do nothing else while the level finishes.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="27437.html">27437</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#27533">Map</a></td>
+<td class="next">
+Next: <a href="29353.html">29353</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/6B8D.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

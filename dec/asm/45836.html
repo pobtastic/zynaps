@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 45836</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 45836. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 45836" />
+<meta property="og:description" content="Zynaps: Routine at 45836. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/45836.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/45836.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 45836",
+"name": "Zynaps: Routine at 45836",
+"description": "Zynaps: Routine at 45836. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/45836.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 45836"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/45836.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45808.html">45808</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45836">Map</a></td>
+<td class="next">
+Next: <a href="46150.html">46150</a>
+</td>
+</tr>
+</table>
+<div class="description">45836: Play Sound</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="44143.html">Task_PlaySound</a>.
+</div>
+<div class="paragraph">
+Plays the current sound effect from <a href="32346.html">Data_SoundEffects</a> until it finishes, or something more important needs doing. The interrupts carry on running the game, and are used to time the sound.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound</td>
+<td class="address-2"><span id="45836"></span>45836</td>
+<td class="instruction">LD A,(32663)</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="32663.html">CurrentSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45839"></span>45839</td>
+<td class="instruction">AND %00011111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4, for the sound number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45841"></span>45841</td>
+<td class="instruction">JP Z,<a href="45836.html#46145">Play_Sound_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="45836.html#46145">Play_Sound_Finish</a> if there isn't a sound.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45844"></span>45844</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="8">Point <span class="register">HL</span> at the sound in <a href="32346.html">Data_SoundEffects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45845"></span>45845</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45846"></span>45846</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45847"></span>45847</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45848"></span>45848</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45849"></span>45849</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45851"></span>45851</td>
+<td class="instruction">LD HL,32346</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45854"></span>45854</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45855"></span>45855</td>
+<td class="instruction">LD DE,32650</td>
+<td class="comment-1" rowspan="3">Copy the first seven bytes to <a href="32650.html">Sound_FirstPitch</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45858"></span>45858</td>
+<td class="instruction">LD BC,7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45861"></span>45861</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45863"></span>45863</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the last byte, with the lengths.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45864"></span>45864</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45866"></span>45866</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="2">Store the length for the first pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45867"></span>45867</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45868"></span>45868</td>
+<td class="instruction">XOR (HL)</td>
+<td class="comment-1" rowspan="6">Store the length for the second pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45869"></span>45869</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45870"></span>45870</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45871"></span>45871</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45872"></span>45872</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45873"></span>45873</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45874"></span>45874</td>
+<td class="instruction">LD HL,32656</td>
+<td class="comment-1" rowspan="2">Fetch the flags from *<a href="32650.html#32656">Sound_Flags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45877"></span>45877</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45878"></span>45878</td>
+<td class="instruction">LD HL,32659</td>
+<td class="comment-1" rowspan="6">Start with both pitches from the sound.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45881"></span>45881</td>
+<td class="instruction">LD A,(32650)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45884"></span>45884</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45885"></span>45885</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45886"></span>45886</td>
+<td class="instruction">LD A,(32652)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45889"></span>45889</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45890"></span>45890</td>
+<td class="instruction">LD A,(32657)</td>
+<td class="comment-1" rowspan="2">Set *<a href="32650.html#32661">Sound_FramesLeft</a> to the length of the first section.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45893"></span>45893</td>
+<td class="instruction">LD (32661),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45896"></span>
+<div class="comments">
+<div class="paragraph">
+If bit 7 of the flags is set, the two pitches are used together, with one for each half of the wave. Otherwise, only one of them is used at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45896"></span>45896</td>
+<td class="instruction">BIT 7,C</td>
+<td class="comment-1" rowspan="6">Use the first pitch for both halves of the wave, and jump to <a href="45836.html#45909">Play_Sound_Start</a> if the pitches aren't used together.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45898"></span>45898</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45899"></span>45899</td>
+<td class="instruction">LD HL,32659</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45902"></span>45902</td>
+<td class="instruction">LD E,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45903"></span>45903</td>
+<td class="instruction">LD D,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45904"></span>45904</td>
+<td class="instruction">JR Z,<a href="45836.html#45909">Play_Sound_Start</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45906"></span>45906</td>
+<td class="instruction">LD DE,32660</td>
+<td class="comment-1" rowspan="1">Use the second pitch for the other half.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45909"></span>
+<div class="comments">
+<div class="paragraph">
+The first section always starts with the first pitch.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_Start</td>
+<td class="address-2"><span id="45909"></span>45909</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="2">Show that this is the first pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45910"></span>45910</td>
+<td class="instruction">LD B,1</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_WaveLoop</td>
+<td class="address-2"><span id="45912"></span>45912</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="2">Set a counter for the two halves of the wave.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45913"></span>45913</td>
+<td class="instruction">LD C,2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45915"></span>45915</td>
+<td class="instruction">LD A,24</td>
+<td class="comment-1" rowspan="1">Turn the speaker on for the first half.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45917"></span>
+<div class="comments">
+<div class="paragraph">
+This runs twice, once with the speaker on and once with it off.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_HalfWave</td>
+<td class="address-2"><span id="45917"></span>45917</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch the pitch, and set the speaker.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45918"></span>45918</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_DelayLoop</td>
+<td class="address-2"><span id="45920"></span>45920</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="4">Decrease the pitch and loop back to <a href="45836.html#45920">Play_Sound_DelayLoop</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45921"></span>45921</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45922"></span>45922</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45923"></span>45923</td>
+<td class="instruction">DJNZ <a href="45836.html#45920">Play_Sound_DelayLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45925"></span>45925</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="2">Swap the pitches, and turn the speaker off for the second half.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45926"></span>45926</td>
+<td class="instruction">LD A,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45928"></span>45928</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Loop back to <a href="45836.html#45917">Play_Sound_HalfWave</a> for the second half.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45929"></span>45929</td>
+<td class="instruction">JR NZ,<a href="45836.html#45917">Play_Sound_HalfWave</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45931"></span>45931</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="4">Jump back to <a href="45836.html#45912">Play_Sound_WaveLoop</a> until *<a href="32662.html">InterruptFlag</a> shows that there's been an interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45932"></span>45932</td>
+<td class="instruction">LD A,(32662)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45935"></span>45935</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45936"></span>45936</td>
+<td class="instruction">JR Z,<a href="45836.html#45912">Play_Sound_WaveLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45938"></span>
+<div class="comments">
+<div class="paragraph">
+Give the other tasks a chance to run.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45938"></span>45938</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="9">Call <a href="44039.html">Run_WaitingTask</a>, keeping all of the registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45939"></span>45939</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45940"></span>45940</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45941"></span>45941</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45942"></span>45942</td>
+<td class="instruction">CALL <a href="44039.html">Run_WaitingTask</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45945"></span>45945</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45946"></span>45946</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45947"></span>45947</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45948"></span>45948</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45949"></span>45949</td>
+<td class="instruction">JP C,<a href="45836.html#46145">Play_Sound_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="45836.html#46145">Play_Sound_Finish</a> to stop the sound if there was a task to run.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45952"></span>45952</td>
+<td class="instruction">LD HL,32662</td>
+<td class="comment-1" rowspan="3">Fetch *<a href="32662.html">InterruptFlag</a>, and clear it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45955"></span>45955</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45956"></span>45956</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45958"></span>45958</td>
+<td class="instruction">CP 128</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="45836.html">Play_Sound</a> if a new sound has been requested.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45960"></span>45960</td>
+<td class="instruction">JR Z,<a href="45836.html#45836">Play_Sound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45962"></span>45962</td>
+<td class="instruction">BIT 7,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="45836.html#45982">Play_Sound_ChangeOnePitch</a> if the pitches aren't used together.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45964"></span>45964</td>
+<td class="instruction">JR Z,<a href="45836.html#45982">Play_Sound_ChangeOnePitch</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45966"></span>45966</td>
+<td class="instruction">LD HL,32659</td>
+<td class="comment-1" rowspan="4">Change the first pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45969"></span>45969</td>
+<td class="instruction">LD A,(32651)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45972"></span>45972</td>
+<td class="instruction">ADD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45973"></span>45973</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45974"></span>45974</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Change the second pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45975"></span>45975</td>
+<td class="instruction">LD A,(32653)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45978"></span>45978</td>
+<td class="instruction">ADD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45979"></span>45979</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45980"></span>45980</td>
+<td class="instruction">JR <a href="45836.html#46000">Play_Sound_TestSection</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="45836.html#46000">Play_Sound_TestSection</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45982"></span>
+<div class="comments">
+<div class="paragraph">
+Only change the pitch which is being used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_ChangeOnePitch</td>
+<td class="address-2"><span id="45982"></span>45982</td>
+<td class="instruction">LD HL,32659</td>
+<td class="comment-1" rowspan="4">Jump to <a href="45836.html#45998">Play_Sound_StorePitch</a> if it's the first pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45985"></span>45985</td>
+<td class="instruction">LD A,(32651)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45988"></span>45988</td>
+<td class="instruction">BIT 0,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45990"></span>45990</td>
+<td class="instruction">JR NZ,<a href="45836.html#45998">Play_Sound_StorePitch</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45992"></span>45992</td>
+<td class="instruction">LD HL,32660</td>
+<td class="comment-1" rowspan="2">Use the second pitch instead.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45995"></span>45995</td>
+<td class="instruction">LD A,(32653)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45998"></span>
+<div class="comments">
+<div class="paragraph">
+One of the two pitches has been chosen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_StorePitch</td>
+<td class="address-2"><span id="45998"></span>45998</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="2">Change the pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45999"></span>45999</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46000"></span>
+<div class="comments">
+<div class="paragraph">
+The pitches have been changed for this frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_TestSection</td>
+<td class="address-2"><span id="46000"></span>46000</td>
+<td class="instruction">LD HL,32661</td>
+<td class="comment-1" rowspan="3">Take one from *<a href="32650.html#32661">Sound_FramesLeft</a>, and jump back to <a href="45836.html#45912">Play_Sound_WaveLoop</a> if there's more of this section.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46003"></span>46003</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46004"></span>46004</td>
+<td class="instruction">JR NZ,<a href="45836.html#45912">Play_Sound_WaveLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46006"></span>46006</td>
+<td class="instruction">LD HL,32655</td>
+<td class="comment-1" rowspan="3">Take one from *<a href="32650.html#32655">Sound_SectionsLeft</a>, and jump to <a href="45836.html#46145">Play_Sound_Finish</a> if that was the last one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46009"></span>46009</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46010"></span>46010</td>
+<td class="instruction">JP Z,<a href="45836.html#46145">Play_Sound_Finish</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46013"></span>
+<div class="comments">
+<div class="paragraph">
+Get ready for the next section.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46013"></span>46013</td>
+<td class="instruction">LD HL,32654</td>
+<td class="comment-1" rowspan="2">Fetch *<a href="32650.html#32654">Sound_ChangeAdjustment</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46016"></span>46016</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46017"></span>46017</td>
+<td class="instruction">LD HL,32651</td>
+<td class="comment-1" rowspan="4">Add it to *<a href="32650.html#32651">Sound_FirstPitch_Change</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46020"></span>46020</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46021"></span>46021</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46022"></span>46022</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46023"></span>46023</td>
+<td class="instruction">LD HL,32653</td>
+<td class="comment-1" rowspan="4">Add it to *<a href="32650.html#32653">Sound_SecondPitch_Change</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46026"></span>46026</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46027"></span>46027</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46028"></span>46028</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46029"></span>46029</td>
+<td class="instruction">BIT 5,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="45836.html#46041">Play_Sound_TestFirstReverse</a> unless bit 5 of the flags is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46031"></span>46031</td>
+<td class="instruction">JR Z,<a href="45836.html#46041">Play_Sound_TestFirstReverse</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46033"></span>46033</td>
+<td class="instruction">LD HL,32657</td>
+<td class="comment-1" rowspan="3">Make the sections with the first pitch one frame shorter, and jump to <a href="45836.html#46041">Play_Sound_TestFirstReverse</a> if there's anything left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46036"></span>46036</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46037"></span>46037</td>
+<td class="instruction">JR NZ,<a href="45836.html#46041">Play_Sound_TestFirstReverse</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46039"></span>46039</td>
+<td class="instruction">LD (HL),1</td>
+<td class="comment-1" rowspan="1">Use at least one frame.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46041"></span>
+<div class="comments">
+<div class="paragraph">
+The section lengths are ready, so see which way each pitch should go.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_TestFirstReverse</td>
+<td class="address-2"><span id="46041"></span>46041</td>
+<td class="instruction">BIT 3,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="45836.html#46060">Play_Sound_TestSecondReverse</a> unless bit 3 of the flags is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46043"></span>46043</td>
+<td class="instruction">JR Z,<a href="45836.html#46060">Play_Sound_TestSecondReverse</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46045"></span>46045</td>
+<td class="instruction">BIT 7,C</td>
+<td class="comment-1" rowspan="4">Jump to <a href="45836.html#46060">Play_Sound_TestSecondReverse</a> if the pitches aren't used together, and it's the second pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46047"></span>46047</td>
+<td class="instruction">JR NZ,<a href="45836.html#46053">Play_Sound_ReverseFirst</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46049"></span>46049</td>
+<td class="instruction">BIT 0,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46051"></span>46051</td>
+<td class="instruction">JR Z,<a href="45836.html#46060">Play_Sound_TestSecondReverse</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46053"></span>
+<div class="comments">
+<div class="paragraph">
+This makes the pitch go up and down in turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_ReverseFirst</td>
+<td class="address-2"><span id="46053"></span>46053</td>
+<td class="instruction">LD HL,32651</td>
+<td class="comment-1" rowspan="4">Reverse the change to the first pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46056"></span>46056</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46057"></span>46057</td>
+<td class="instruction">NEG</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46059"></span>46059</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46060"></span>
+<div class="comments">
+<div class="paragraph">
+The second pitch has its own flag, so they don't have to do the same thing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_TestSecondReverse</td>
+<td class="address-2"><span id="46060"></span>46060</td>
+<td class="instruction">BIT 4,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="45836.html#46079">Play_Sound_TestReset</a> unless bit 4 of the flags is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46062"></span>46062</td>
+<td class="instruction">JR Z,<a href="45836.html#46079">Play_Sound_TestReset</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46064"></span>46064</td>
+<td class="instruction">BIT 7,C</td>
+<td class="comment-1" rowspan="4">Jump to <a href="45836.html#46079">Play_Sound_TestReset</a> if the pitches aren't used together, and it's the first pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46066"></span>46066</td>
+<td class="instruction">JR NZ,<a href="45836.html#46072">Play_Sound_ReverseSecond</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46068"></span>46068</td>
+<td class="instruction">BIT 0,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46070"></span>46070</td>
+<td class="instruction">JR NZ,<a href="45836.html#46079">Play_Sound_TestReset</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46072"></span>
+<div class="comments">
+<div class="paragraph">
+This makes the pitch go up and down in turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_ReverseSecond</td>
+<td class="address-2"><span id="46072"></span>46072</td>
+<td class="instruction">LD HL,32653</td>
+<td class="comment-1" rowspan="4">Reverse the change to the second pitch.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46075"></span>46075</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46076"></span>46076</td>
+<td class="instruction">NEG</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46078"></span>46078</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46079"></span>
+<div class="comments">
+<div class="paragraph">
+Without this, the pitch carries on from where the last section finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_TestReset</td>
+<td class="address-2"><span id="46079"></span>46079</td>
+<td class="instruction">BIT 6,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="45836.html#46095">Play_Sound_ChoosePitch</a> unless bit 6 of the flags is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46081"></span>46081</td>
+<td class="instruction">JR Z,<a href="45836.html#46095">Play_Sound_ChoosePitch</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46083"></span>46083</td>
+<td class="instruction">LD HL,32659</td>
+<td class="comment-1" rowspan="6">Go back to the original pitches.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46086"></span>46086</td>
+<td class="instruction">LD A,(32650)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46089"></span>46089</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46090"></span>46090</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46091"></span>46091</td>
+<td class="instruction">LD A,(32652)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46094"></span>46094</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46095"></span>
+<div class="comments">
+<div class="paragraph">
+The changes are finished, so set up the next section.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_ChoosePitch</td>
+<td class="address-2"><span id="46095"></span>46095</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="5">Start with the first pitch and its length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46096"></span>46096</td>
+<td class="instruction">LD HL,32659</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46099"></span>46099</td>
+<td class="instruction">LD DE,32660</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46102"></span>46102</td>
+<td class="instruction">LD A,(32657)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46105"></span>46105</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46106"></span>46106</td>
+<td class="instruction">BIT 7,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="45836.html#46139">Play_Sound_StartSection</a> if the pitches are used together.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46108"></span>46108</td>
+<td class="instruction">JR NZ,<a href="45836.html#46139">Play_Sound_StartSection</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46110"></span>
+<div class="comments">
+<div class="paragraph">
+Bits 0-2 of the flags choose which pitch to use. Bit 0 is for when there's an even number of sections left, bit 2 is for the last one and bit 1 is for the others.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46110"></span>46110</td>
+<td class="instruction">LD A,(32655)</td>
+<td class="comment-1" rowspan="2">Fetch *<a href="32650.html#32655">Sound_SectionsLeft</a> and the flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46113"></span>46113</td>
+<td class="instruction">LD B,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46114"></span>46114</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="45836.html#46124">Play_Sound_TestPitch</a> if there's an even number left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46116"></span>46116</td>
+<td class="instruction">JR NC,<a href="45836.html#46124">Play_Sound_TestPitch</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46118"></span>46118</td>
+<td class="instruction">JR NZ,<a href="45836.html#46122">Play_Sound_NextFlag</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="45836.html#46122">Play_Sound_NextFlag</a> unless this is the last one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46120"></span>46120</td>
+<td class="instruction">RR B</td>
+<td class="comment-1" rowspan="1">Move past bit 0.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46122"></span>
+<div class="comments">
+<div class="paragraph">
+The right bit is found by moving the others out of the way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_NextFlag</td>
+<td class="address-2"><span id="46122"></span>46122</td>
+<td class="instruction">RR B</td>
+<td class="comment-1" rowspan="1">Move to the next bit.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46124"></span>
+<div class="comments">
+<div class="paragraph">
+The bit for this section is now at the end.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_TestPitch</td>
+<td class="address-2"><span id="46124"></span>46124</td>
+<td class="instruction">BIT 0,B</td>
+<td class="comment-1" rowspan="4">Jump to <a href="45836.html#46136">Play_Sound_SetPitch</a> with the length for the first pitch if the bit is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46126"></span>46126</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46127"></span>46127</td>
+<td class="instruction">LD A,(32657)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46130"></span>46130</td>
+<td class="instruction">JR NZ,<a href="45836.html#46136">Play_Sound_SetPitch</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46132"></span>46132</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="2">Use the second pitch and its length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46133"></span>46133</td>
+<td class="instruction">LD A,(32658)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46136"></span>
+<div class="comments">
+<div class="paragraph">
+One pitch has been chosen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_SetPitch</td>
+<td class="address-2"><span id="46136"></span>46136</td>
+<td class="instruction">LD E,L</td>
+<td class="comment-1" rowspan="3">Use the same pitch for both halves of the wave.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46137"></span>46137</td>
+<td class="instruction">LD D,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46138"></span>46138</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46139"></span>
+<div class="comments">
+<div class="paragraph">
+The length and the pitches are ready.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_StartSection</td>
+<td class="address-2"><span id="46139"></span>46139</td>
+<td class="instruction">LD (32661),A</td>
+<td class="comment-1" rowspan="1">Write the length to *<a href="32650.html#32661">Sound_FramesLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46142"></span>46142</td>
+<td class="instruction">JP <a href="45836.html#45912">Play_Sound_WaveLoop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="45836.html#45912">Play_Sound_WaveLoop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46145"></span>
+<div class="comments">
+<div class="paragraph">
+The sound has finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_Sound_Finish</td>
+<td class="address-2"><span id="46145"></span>46145</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="32663.html">CurrentSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46146"></span>46146</td>
+<td class="instruction">LD (32663),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46149"></span>46149</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45808.html">45808</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45836">Map</a></td>
+<td class="next">
+Next: <a href="46150.html">46150</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/B30C.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

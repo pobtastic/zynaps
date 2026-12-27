@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Pokes</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Pokes. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Pokes" />
+<meta property="og:description" content="Zynaps: Pokes. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/reference/pokes.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/reference/pokes.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Pokes",
+"name": "Zynaps: Pokes",
+"description": "Zynaps: Pokes. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/reference/pokes.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Pokes"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/reference/pokes.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Pokes">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Pokes</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#infinite_lives">Infinite Lives</a></li>
+<li><a href="#immunity">Immunity</a></li>
+<li><a href="#invulnerable">Invulnerable</a></li>
+<li><a href="#enemies_dont_shoot">Enemies don't shoot</a></li>
+<li><a href="#enemies_dont_shoot_alt">Enemies don't shoot (alt)</a></li>
+<li><a href="#picks_up_power_ups_automatically">Picks up power-ups automatically</a></li>
+</ul>
+<div><span id="infinite_lives"></span></div>
+<div class="box box-1">
+<div class="box-title">Infinite Lives</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/45385.html#45424">45425</a>,182</div>
+</code>
+</div>
+<div class="paragraph">
+<a href="../asm/45385.html">Start_NextTurn</a> takes one life from the player each time that a new turn starts. This
+changes the instruction to one which only looks at the number of lives.
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/45385.html#45424">45424</a></td>
+<td class="instruction">DEC (<span class="register">IX</span>+4)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/45385.html#45424">45424</a></td>
+<td class="instruction">OR (<span class="register">IX</span>+4)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div><span id="immunity"></span></div>
+<div class="box box-2">
+<div class="box-title">Immunity</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/39515.html#39775">39775</a>,201</div>
+</code>
+</div>
+<div class="paragraph">
+Returns from <a href="../asm/39515.html">Object_UpdateShip</a> just before the ship is destroyed, so hitting something
+doesn't do anything.
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/39515.html#39775">39775</a></td>
+<td class="instruction">LD <span class="register">A</span>,22</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/39515.html#39775">39777</a></td>
+<td class="instruction">LD (<a href="../asm/32635.html">32635</a>),<span class="register">A</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/39515.html#39775">39775</a></td>
+<td class="instruction">RET</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+This has the same effect as <a href="pokes.html#invulnerable">Invulnerable</a>.
+</div>
+</div>
+<div><span id="invulnerable"></span></div>
+<div class="box box-1">
+<div class="box-title">Invulnerable</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/39515.html#39739">39739</a>,201</div>
+</code>
+</div>
+<div class="paragraph">
+Returns from <a href="../asm/39515.html">Object_UpdateShip</a> before it checks if the ship has hit the landscape, an
+enemy or a shot.
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/39515.html#39739">39739</a></td>
+<td class="instruction">CALL <a href="../asm/39381.html">39381</a></td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/39515.html#39739">39742</a></td>
+<td class="instruction">JR C,<a href="../asm/39515.html#39756">39756</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/39515.html#39739">39739</a></td>
+<td class="instruction">RET</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+This has the same effect as <a href="pokes.html#immunity">Immunity</a>.
+</div>
+</div>
+<div><span id="enemies_dont_shoot"></span></div>
+<div class="box box-2">
+<div class="box-title">Enemies don't shoot</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/41195.html#41251">41255</a>,32</div>
+</code>
+</div>
+<div class="paragraph">
+When an enemy fires, <a href="../asm/41195.html">Fire_EnemyShot</a> looks for a shot which isn't being used. This
+reverses the test, so it never finds one.
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/41195.html#41251">41251</a></td>
+<td class="instruction">BIT 7,(<span class="register">IX</span>+8)</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/41195.html#41251">41255</a></td>
+<td class="instruction">JR Z,<a href="../asm/41195.html#41261">41261</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/41195.html#41251">41251</a></td>
+<td class="instruction">BIT 7,(<span class="register">IX</span>+8)</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/41195.html#41251">41255</a></td>
+<td class="instruction">JR NZ,<a href="../asm/41195.html#41261">41261</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+The code carries on past the end of the enemy shots and uses one of the ship's
+laser shots instead. This happens three times on each life, and lets the player
+have all four laser shots on-screen whatever their laser power.
+<a href="pokes.html#enemies_dont_shoot_alt">The other version</a> doesn't do this.
+</div>
+</div>
+<div><span id="enemies_dont_shoot_alt"></span></div>
+<div class="box box-1">
+<div class="box-title">Enemies don't shoot (alt)</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/41195.html">41195</a>,201</div>
+</code>
+</div>
+<div class="paragraph">
+Returns from <a href="../asm/41195.html">Fire_EnemyShot</a> straight away, so the enemies never try to fire. Unlike
+<a href="pokes.html#enemies_dont_shoot">the other version</a>, this doesn't change how many
+laser shots the player can have.
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/41195.html">41195</a></td>
+<td class="instruction">LD <span class="register">A</span>,(<span class="register">IY</span>+24)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/41195.html">41195</a></td>
+<td class="instruction">RET</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div><span id="picks_up_power_ups_automatically"></span></div>
+<div class="box box-2">
+<div class="box-title">Picks up power-ups automatically</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/41469.html">41475</a>,32</div>
+</code>
+</div>
+<div class="paragraph">
+<a href="../asm/41469.html">Object_UpdatePowerUp</a> checks if the ship is touching a power-up. This reverses the test, so
+each one is picked up as soon as it appears, wherever the ship is.
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/41469.html">41472</a></td>
+<td class="instruction">AND (<span class="register">IY</span>+36)</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/41469.html">41475</a></td>
+<td class="instruction">JR Z,<a href="../asm/41469.html#41548">41548</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/41469.html">41472</a></td>
+<td class="instruction">AND (<span class="register">IY</span>+36)</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/41469.html">41475</a></td>
+<td class="instruction">JR NZ,<a href="../asm/41469.html#41548">41548</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+As in the normal game, this moves the selection to the next power-up, or gives
+the player the selected one if fire is being held down.
+</div>
+</div>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../reference/pokes.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

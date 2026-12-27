@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 36218</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 36218. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 36218" />
+<meta property="og:description" content="Zynaps: Routine at 36218. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/36218.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/36218.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 36218",
+"name": "Zynaps: Routine at 36218",
+"description": "Zynaps: Routine at 36218. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/36218.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 36218"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/36218.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36210.html">36210</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36218">Map</a></td>
+<td class="next">
+Next: <a href="36298.html">36298</a>
+</td>
+</tr>
+</table>
+<div class="description">36218: Draw Landscape Layout</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="36210.html">Draw_Landscape</a>.
+</div>
+<div class="paragraph">
+Works through one of the layouts from <a href="29487.html">Data_LandscapeLayouts</a>.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Layout number</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_LandscapeLayout</td>
+<td class="address-2"><span id="36218"></span>36218</td>
+<td class="instruction">LD HL,29409</td>
+<td class="comment-1" rowspan="9">Look up the layout in <a href="29409.html">Table_LandscapeLayouts</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36221"></span>36221</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36222"></span>36222</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36223"></span>36223</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36225"></span>36225</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36226"></span>36226</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36227"></span>36227</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36228"></span>36228</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36229"></span>36229</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_LandscapeLayout_Loop</td>
+<td class="address-2"><span id="36230"></span>36230</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the next byte, and jump to <a href="36218.html#36250">Draw_LandscapeLayout_Instruction</a> if it isn't a piece number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36231"></span>36231</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36232"></span>36232</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36233"></span>36233</td>
+<td class="instruction">JP M,<a href="36218.html#36250">Draw_LandscapeLayout_Instruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36236"></span>36236</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Call <a href="36298.html">Draw_LandscapePiece</a>, keeping the layout pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36237"></span>36237</td>
+<td class="instruction">CALL <a href="36298.html">Draw_LandscapePiece</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36240"></span>36240</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Clear *<a href="32800.html">LandscapeDrawingFlag</a>, as the piece is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36241"></span>36241</td>
+<td class="instruction">LD (32800),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36244"></span>36244</td>
+<td class="instruction">CALL <a href="36201.html">Pause_Landscape</a></td>
+<td class="comment-1" rowspan="1">Call <a href="36201.html">Pause_Landscape</a> to wait until the next piece is needed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36247"></span>36247</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the layout pointer from the stack and jump to <a href="36218.html#36230">Draw_LandscapeLayout_Loop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36248"></span>36248</td>
+<td class="instruction">JR <a href="36218.html#36230">Draw_LandscapeLayout_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36250"></span>
+<div class="comments">
+<div class="paragraph">
+This is an instruction rather than a piece.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_LandscapeLayout_Instruction</td>
+<td class="address-2"><span id="36250"></span>36250</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="2">Return if this is the end of the layout.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36252"></span>36252</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36253"></span>36253</td>
+<td class="instruction">AND %01111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36255"></span>36255</td>
+<td class="instruction">JR Z,<a href="36218.html#36281">Draw_LandscapeLayout_Nested</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="36218.html#36281">Draw_LandscapeLayout_Nested</a> if this uses another layout.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36257"></span>36257</td>
+<td class="instruction">BIT 5,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="36218.html#36272">Draw_LandscapeLayout_Colours</a> if this chooses some colours.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36259"></span>36259</td>
+<td class="instruction">JR Z,<a href="36218.html#36272">Draw_LandscapeLayout_Colours</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36261"></span>36261</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3, for the optional parts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36263"></span>36263</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="5">Move them to the upper half of the byte, and write them to *<a href="32801.html">OptionalParts</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36264"></span>36264</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36265"></span>36265</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36266"></span>36266</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36267"></span>36267</td>
+<td class="instruction">LD (32801),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36270"></span>36270</td>
+<td class="instruction">JR <a href="36218.html#36230">Draw_LandscapeLayout_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="36218.html#36230">Draw_LandscapeLayout_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36272"></span>
+<div class="comments">
+<div class="paragraph">
+Choose a set of colours.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_LandscapeLayout_Colours</td>
+<td class="address-2"><span id="36272"></span>36272</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, for the set number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36274"></span>36274</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="3">Call <a href="36549.html">Set_LandscapeColours</a>, keeping the layout pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36275"></span>36275</td>
+<td class="instruction">CALL <a href="36549.html">Set_LandscapeColours</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36278"></span>36278</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36279"></span>36279</td>
+<td class="instruction">JR <a href="36218.html#36230">Draw_LandscapeLayout_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="36218.html#36230">Draw_LandscapeLayout_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36281"></span>
+<div class="comments">
+<div class="paragraph">
+Use another layout, then carry on with this one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_LandscapeLayout_Nested</td>
+<td class="address-2"><span id="36281"></span>36281</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Fetch the layout number, and stash the pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36282"></span>36282</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36283"></span>36283</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36284"></span>36284</td>
+<td class="instruction">LD HL,(32800)</td>
+<td class="comment-1" rowspan="2">Stash *<a href="32801.html">OptionalParts</a> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36287"></span>36287</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36288"></span>36288</td>
+<td class="instruction">CALL <a href="36218.html#36218">Draw_LandscapeLayout</a></td>
+<td class="comment-1" rowspan="1">Call <a href="36218.html">Draw_LandscapeLayout</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36291"></span>36291</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="3">Restore *<a href="32801.html">OptionalParts</a> and the pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36292"></span>36292</td>
+<td class="instruction">LD (32801),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36295"></span>36295</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36296"></span>36296</td>
+<td class="instruction">JR <a href="36218.html#36230">Draw_LandscapeLayout_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="36218.html#36230">Draw_LandscapeLayout_Loop</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36210.html">36210</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36218">Map</a></td>
+<td class="next">
+Next: <a href="36298.html">36298</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/8D7A.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

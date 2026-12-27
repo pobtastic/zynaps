@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 8AED</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 8AED. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 8AED" />
+<meta property="og:description" content="Zynaps: Routine at 8AED. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/8AED.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/8AED.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 8AED",
+"name": "Zynaps: Routine at 8AED",
+"description": "Zynaps: Routine at 8AED. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/8AED.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 8AED"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/8AED.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8ADF.html">8ADF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8aed">Map</a></td>
+<td class="next">
+Next: <a href="8C1C.html">8C1C</a>
+</td>
+</tr>
+</table>
+<div class="description">8AED: Scroll Landscape</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="A9ED.html">Interrupt_Playing</a> and <a href="AF49.html">Prepare_Landscape</a>.
+</div>
+<div class="paragraph">
+Moves every row of the landscape one column to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Landscape</td>
+<td class="address-2"><span id="8aed"></span>8AED</td>
+<td class="instruction">LD HL,$81DA</td>
+<td class="comment-1" rowspan="3">Return if the landscape isn't scrolling.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8af0"></span>8AF0</td>
+<td class="instruction">BIT 5,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8af2"></span>8AF2</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8af3"></span>8AF3</td>
+<td class="instruction">LD HL,($81DB)</td>
+<td class="comment-1" rowspan="3">Add 01 to *<a href="81D7.html#81db">LandscapeDistance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8af6"></span>8AF6</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8af7"></span>8AF7</td>
+<td class="instruction">LD ($81DB),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8afa"></span>8AFA</td>
+<td class="instruction">LD HL,$801F</td>
+<td class="comment-1" rowspan="2">Add 01 to *<a href="801F.html">ColumnsScrolled</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8afd"></span>8AFD</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8afe"></span>8AFE</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="7F70.html">EmptyRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8aff"></span>8AFF</td>
+<td class="instruction">LD ($7F70),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b02"></span>8B02</td>
+<td class="instruction">LD IX,$F12C</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="F12C.html">PlayingAreaRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b06"></span>8B06</td>
+<td class="instruction">LD C,$12</td>
+<td class="comment-1" rowspan="1">Set a counter for 12 rows.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8b08"></span>
+<div class="comments">
+<div class="paragraph">
+Each row scrolls separately, as they all have different runs of tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Landscape_Row</td>
+<td class="address-2"><span id="8b08"></span>8B08</td>
+<td class="instruction">LD A,(IX+$0A)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8AED.html#8ba8">Scroll_Landscape_EmptyRow</a> if this row doesn't have any runs of tiles.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b0b"></span>8B0B</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b0c"></span>8B0C</td>
+<td class="instruction">JP Z,<a href="8AED.html#8ba8">Scroll_Landscape_EmptyRow</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8b0f"></span>
+<div class="comments">
+<div class="paragraph">
+Everything in the row is positioned after the first run, so only its gap needs to change.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Landscape_FirstRun</td>
+<td class="address-2"><span id="8b0f"></span>8B0F</td>
+<td class="instruction">LD L,(IX+$06)</td>
+<td class="comment-1" rowspan="4">Point <span class="register">IY</span> at the first run (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b12"></span>8B12</td>
+<td class="instruction">LD H,(IX+$07)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b15"></span>8B15</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b16"></span>8B16</td>
+<td class="instruction">POP IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b18"></span>8B18</td>
+<td class="instruction">DEC (IY+$03)</td>
+<td class="comment-1" rowspan="2">Make the gap before it one column smaller, and jump to <a href="8AED.html#8b3d">Scroll_Landscape_ReleaseTile</a> if there wasn't one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b1b"></span>8B1B</td>
+<td class="instruction">JP M,<a href="8AED.html#8b3d">Scroll_Landscape_ReleaseTile</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b1e"></span>8B1E</td>
+<td class="instruction">JR NZ,<a href="8AED.html#8b8a">Scroll_Landscape_TestNewTile</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8AED.html#8b8a">Scroll_Landscape_TestNewTile</a> if there's still a gap.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8b20"></span>
+<div class="comments">
+<div class="paragraph">
+The first tile has reached the left-hand edge, so it will be the next one to go. Work out where its bit is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b20"></span>8B20</td>
+<td class="instruction">LD A,(IY+$02)</td>
+<td class="comment-1" rowspan="2">Fetch the first tile of the run.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b23"></span>8B23</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b24"></span>8B24</td>
+<td class="instruction">AND %00011111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b26"></span>8B26</td>
+<td class="instruction">ADD A,$E0</td>
+<td class="comment-1" rowspan="2">Store the low byte of the address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b28"></span>8B28</td>
+<td class="instruction">LD (IX+$0C),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b2b"></span>8B2B</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Fetch the tile again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b2c"></span>8B2C</td>
+<td class="instruction">AND %11100000</td>
+<td class="comment-1" rowspan="1">Keep only bits 5-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b2e"></span>8B2E</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="5">Set a counter for the bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b2f"></span>8B2F</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b30"></span>8B30</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b31"></span>8B31</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b32"></span>8B32</td>
+<td class="instruction">INC B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b33"></span>8B33</td>
+<td class="instruction">LD A,$80</td>
+<td class="comment-1" rowspan="1">Start before bit 0.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8b35"></span>
+<div class="comments">
+<div class="paragraph">
+Turn the bit number into a single bit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Landscape_FindBit</td>
+<td class="address-2"><span id="8b35"></span>8B35</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="2">Move to the next bit, and loop back to <a href="8AED.html#8b35">Scroll_Landscape_FindBit</a> until it's the right one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b36"></span>8B36</td>
+<td class="instruction">DJNZ <a href="8AED.html#8b35">Scroll_Landscape_FindBit</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b38"></span>8B38</td>
+<td class="instruction">LD (IX+$0B),A</td>
+<td class="comment-1" rowspan="1">Store the bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b3b"></span>8B3B</td>
+<td class="instruction">JR <a href="8AED.html#8b8a">Scroll_Landscape_TestNewTile</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8AED.html#8b8a">Scroll_Landscape_TestNewTile</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8b3d"></span>
+<div class="comments">
+<div class="paragraph">
+The first tile has gone off the left-hand edge, so it can be used again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Landscape_ReleaseTile</td>
+<td class="address-2"><span id="8b3d"></span>8B3D</td>
+<td class="instruction">LD (IY+$03),$00</td>
+<td class="comment-1" rowspan="1">Put the gap back to zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b41"></span>8B41</td>
+<td class="instruction">LD A,(IX+$0B)</td>
+<td class="comment-1" rowspan="6">Reset the bit for the tile in <a href="FFE0.html">UsedTiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b44"></span>8B44</td>
+<td class="instruction">LD L,(IX+$0C)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b47"></span>8B47</td>
+<td class="instruction">LD H,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b49"></span>8B49</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b4a"></span>8B4A</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b4b"></span>8B4B</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b4c"></span>8B4C</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="2">Move to the next byte, and jump to <a href="8AED.html#8b55">Scroll_Landscape_RemoveTile</a> unless that was the last one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b4d"></span>8B4D</td>
+<td class="instruction">JR NZ,<a href="8AED.html#8b55">Scroll_Landscape_RemoveTile</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b4f"></span>8B4F</td>
+<td class="instruction">LD L,$E0</td>
+<td class="comment-1" rowspan="2">Go back to the first byte, and move to the next bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b51"></span>8B51</td>
+<td class="instruction">RLC (IX+$0B)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8b55"></span>
+<div class="comments">
+<div class="paragraph">
+The tile is no longer needed, so take it out of the run as well.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Landscape_RemoveTile</td>
+<td class="address-2"><span id="8b55"></span>8B55</td>
+<td class="instruction">LD (IX+$0C),L</td>
+<td class="comment-1" rowspan="1">Store the new position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b58"></span>8B58</td>
+<td class="instruction">DEC (IX+$08)</td>
+<td class="comment-1" rowspan="1">Take one from the number of tiles in the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b5b"></span>8B5B</td>
+<td class="instruction">DEC (IY+$06)</td>
+<td class="comment-1" rowspan="2">Take one from the number of tiles in the run, and jump to <a href="8AED.html#8b84">Scroll_Landscape_ShortenRun</a> if there are any left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b5e"></span>8B5E</td>
+<td class="instruction">JR NZ,<a href="8AED.html#8b84">Scroll_Landscape_ShortenRun</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8b60"></span>
+<div class="comments">
+<div class="paragraph">
+That was the last tile in the run.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b60"></span>8B60</td>
+<td class="instruction">LD L,(IY+$04)</td>
+<td class="comment-1" rowspan="4">Make the next run the first in the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b63"></span>8B63</td>
+<td class="instruction">LD H,(IY+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b66"></span>8B66</td>
+<td class="instruction">LD (IX+$06),L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b69"></span>8B69</td>
+<td class="instruction">LD (IX+$07),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b6c"></span>8B6C</td>
+<td class="instruction">PUSH IY</td>
+<td class="comment-1" rowspan="3">Call <a href="8ADF.html">Release_Run</a> to release this one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b6e"></span>8B6E</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b6f"></span>8B6F</td>
+<td class="instruction">CALL <a href="8ADF.html">Release_Run</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b72"></span>8B72</td>
+<td class="instruction">DEC (IX+$0A)</td>
+<td class="comment-1" rowspan="2">Take one from the number of runs, and jump back to <a href="8AED.html#8b0f">Scroll_Landscape_FirstRun</a> to move the next one if there is one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b75"></span>8B75</td>
+<td class="instruction">JR NZ,<a href="8AED.html#8b0f">Scroll_Landscape_FirstRun</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b77"></span>8B77</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="6">Set the row up to have a new run added.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b79"></span>8B79</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b7a"></span>8B7A</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b7b"></span>8B7B</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b7c"></span>8B7C</td>
+<td class="instruction">LD (IX+$0D),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b7f"></span>8B7F</td>
+<td class="instruction">LD (IX+$0E),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b82"></span>8B82</td>
+<td class="instruction">JR <a href="8AED.html#8bac">Scroll_Landscape_Colour</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8AED.html#8bac">Scroll_Landscape_Colour</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8b84"></span>
+<div class="comments">
+<div class="paragraph">
+The run is one tile shorter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Landscape_ShortenRun</td>
+<td class="address-2"><span id="8b84"></span>8B84</td>
+<td class="instruction">CALL <a href="8C1C.html">Set_RunRoutine</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8C1C.html">Set_RunRoutine</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b87"></span>8B87</td>
+<td class="instruction">INC (IY+$02)</td>
+<td class="comment-1" rowspan="1">Start the run at the next tile.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8b8a"></span>
+<div class="comments">
+<div class="paragraph">
+See if <a href="89C9.html">Make_ScrollingTile</a> has made a new tile for this row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Landscape_TestNewTile</td>
+<td class="address-2"><span id="8b8a"></span>8B8A</td>
+<td class="instruction">BIT 6,(IX+$14)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8AED.html#8bac">Scroll_Landscape_Colour</a> if there isn't a new tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b8e"></span>8B8E</td>
+<td class="instruction">JR Z,<a href="8AED.html#8bac">Scroll_Landscape_Colour</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b90"></span>8B90</td>
+<td class="instruction">LD L,(IX+$0D)</td>
+<td class="comment-1" rowspan="4">Point <span class="register">IY</span> at the last run (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b93"></span>8B93</td>
+<td class="instruction">LD H,(IX+$0E)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b96"></span>8B96</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b97"></span>8B97</td>
+<td class="instruction">POP IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b99"></span>8B99</td>
+<td class="instruction">INC (IX+$08)</td>
+<td class="comment-1" rowspan="2">Add one to the number of tiles in the row and the run.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b9c"></span>8B9C</td>
+<td class="instruction">INC (IY+$06)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8b9f"></span>8B9F</td>
+<td class="instruction">CALL <a href="8C1C.html">Set_RunRoutine</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8C1C.html">Set_RunRoutine</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ba2"></span>8BA2</td>
+<td class="instruction">RES 6,(IX+$14)</td>
+<td class="comment-1" rowspan="1">Show that the new tile has been added.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ba6"></span>8BA6</td>
+<td class="instruction">JR <a href="8AED.html#8bac">Scroll_Landscape_Colour</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8AED.html#8bac">Scroll_Landscape_Colour</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8ba8"></span>
+<div class="comments">
+<div class="paragraph">
+This row is empty.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Landscape_EmptyRow</td>
+<td class="address-2"><span id="8ba8"></span>8BA8</td>
+<td class="instruction">LD HL,$7F70</td>
+<td class="comment-1" rowspan="2">Add 01 to *<a href="7F70.html">EmptyRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bab"></span>8BAB</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8bac"></span>
+<div class="comments">
+<div class="paragraph">
+The new column shows parts of two tiles, so its colour depends on both of them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Landscape_Colour</td>
+<td class="address-2"><span id="8bac"></span>8BAC</td>
+<td class="instruction">LD L,(IX+$00)</td>
+<td class="comment-1" rowspan="5">Fetch the colours of the last two columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8baf"></span>8BAF</td>
+<td class="instruction">LD H,(IX+$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bb2"></span>8BB2</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bb3"></span>8BB3</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bb4"></span>8BB4</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bb5"></span>8BB5</td>
+<td class="instruction">BIT 2,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8AED.html#8bd4">Scroll_Landscape_NoTile</a> if the new column doesn't have a tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bb7"></span>8BB7</td>
+<td class="instruction">JR Z,<a href="8AED.html#8bd4">Scroll_Landscape_NoTile</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bb9"></span>8BB9</td>
+<td class="instruction">BIT 7,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8AED.html#8bce">Scroll_Landscape_SetPaper</a> if the run has ended.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bbb"></span>8BBB</td>
+<td class="instruction">JR NZ,<a href="8AED.html#8bce">Scroll_Landscape_SetPaper</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bbd"></span>8BBD</td>
+<td class="instruction">RES 6,E</td>
+<td class="comment-1" rowspan="4">Use the BRIGHT setting from the new tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bbf"></span>8BBF</td>
+<td class="instruction">BIT 6,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bc1"></span>8BC1</td>
+<td class="instruction">JR Z,<a href="8AED.html#8bc5">Scroll_Landscape_SetInk</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bc3"></span>8BC3</td>
+<td class="instruction">SET 6,E</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8bc5"></span>
+<div class="comments">
+<div class="paragraph">
+The landscape map keeps its colours in the PAPER, which leaves the lower bits free for flags.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Landscape_SetInk</td>
+<td class="address-2"><span id="8bc5"></span>8BC5</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="4">Move the new tile's colour from the PAPER to the INK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bc6"></span>8BC6</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bc7"></span>8BC7</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bc8"></span>8BC8</td>
+<td class="instruction">XOR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bc9"></span>8BC9</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bcb"></span>8BCB</td>
+<td class="instruction">XOR E</td>
+<td class="comment-1" rowspan="1">Combine it with the old colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bcc"></span>8BCC</td>
+<td class="instruction">JR <a href="8AED.html#8bdc">Scroll_Landscape_StoreColour</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8AED.html#8bdc">Scroll_Landscape_StoreColour</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8bce"></span>
+<div class="comments">
+<div class="paragraph">
+Use the new tile's colour for the PAPER.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Landscape_SetPaper</td>
+<td class="address-2"><span id="8bce"></span>8BCE</td>
+<td class="instruction">XOR E</td>
+<td class="comment-1" rowspan="1">Combine the two colours.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bcf"></span>8BCF</td>
+<td class="instruction">AND %01111000</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bd1"></span>8BD1</td>
+<td class="instruction">XOR E</td>
+<td class="comment-1" rowspan="1">Combine it with the old colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bd2"></span>8BD2</td>
+<td class="instruction">JR <a href="8AED.html#8bdc">Scroll_Landscape_StoreColour</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8AED.html#8bdc">Scroll_Landscape_StoreColour</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8bd4"></span>
+<div class="comments">
+<div class="paragraph">
+There isn't a new tile, but there might be the end of the previous one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Landscape_NoTile</td>
+<td class="address-2"><span id="8bd4"></span>8BD4</td>
+<td class="instruction">BIT 7,A</td>
+<td class="comment-1" rowspan="5">Use the old colour, unless the run has ended.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bd6"></span>8BD6</td>
+<td class="instruction">LD A,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bd8"></span>8BD8</td>
+<td class="instruction">JR NZ,<a href="8AED.html#8bdb">Scroll_Landscape_0</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bda"></span>8BDA</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Landscape_0</td>
+<td class="address-2"><span id="8bdb"></span>8BDB</td>
+<td class="instruction">AND E</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8bdc"></span>
+<div class="comments">
+<div class="paragraph">
+The colour is ready, whichever way it was chosen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Landscape_StoreColour</td>
+<td class="address-2"><span id="8bdc"></span>8BDC</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Write the colour for the new column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bdd"></span>8BDD</td>
+<td class="instruction">INC (IX+$00)</td>
+<td class="comment-1" rowspan="1">Move the row's colours along by one column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8be0"></span>8BE0</td>
+<td class="instruction">LD DE,$0020</td>
+<td class="comment-1" rowspan="4">Move to the next row, and loop back to <a href="8AED.html#8b08">Scroll_Landscape_Row</a> until all of the rows are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8be3"></span>8BE3</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8be5"></span>8BE5</td>
+<td class="instruction">DEC C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8be6"></span>8BE6</td>
+<td class="instruction">JP NZ,<a href="8AED.html#8b08">Scroll_Landscape_Row</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8be9"></span>8BE9</td>
+<td class="instruction">LD HL,$801C</td>
+<td class="comment-1" rowspan="4">Add 01 to *<a href="801C.html">NewColumn_Pointer</a> and *<a href="8022.html">CollisionColumn_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bec"></span>8BEC</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bed"></span>8BED</td>
+<td class="instruction">LD HL,$8022</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bf0"></span>8BF0</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8bf1"></span>
+<div class="comments">
+<div class="paragraph">
+The landscape map goes round and round, so clear a column which will soon be used again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bf1"></span>8BF1</td>
+<td class="instruction">LD HL,($801C)</td>
+<td class="comment-1" rowspan="3">Look 1F columns ahead of *<a href="801C.html">NewColumn_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bf4"></span>8BF4</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bf5"></span>8BF5</td>
+<td class="instruction">ADD A,$1F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bf7"></span>8BF7</td>
+<td class="instruction">AND %00111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-5, which is one row of the map.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bf9"></span>8BF9</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="2">Store the column, and load an empty byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bfa"></span>8BFA</td>
+<td class="instruction">LD C,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bfc"></span>8BFC</td>
+<td class="instruction">LD B,$09</td>
+<td class="comment-1" rowspan="1">Set a counter for 09 pages, with two rows in each.</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Landscape_ClearLoop</td>
+<td class="address-2"><span id="8bfe"></span>8BFE</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="8">Clear the tile and colour for both rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8bff"></span>8BFF</td>
+<td class="instruction">SET 6,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c01"></span>8C01</td>
+<td class="instruction">LD (HL),C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c02"></span>8C02</td>
+<td class="instruction">SET 7,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c04"></span>8C04</td>
+<td class="instruction">LD (HL),C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c05"></span>8C05</td>
+<td class="instruction">RES 6,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c07"></span>8C07</td>
+<td class="instruction">LD (HL),C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c08"></span>8C08</td>
+<td class="instruction">RES 7,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c0a"></span>8C0A</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="2">Move to the next page, and loop back to <a href="8AED.html#8bfe">Scroll_Landscape_ClearLoop</a> until the whole column is clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c0b"></span>8C0B</td>
+<td class="instruction">DJNZ <a href="8AED.html#8bfe">Scroll_Landscape_ClearLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8c0d"></span>
+<div class="comments">
+<div class="paragraph">
+Empty rows take less time, so make up the difference.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c0d"></span>8C0D</td>
+<td class="instruction">LD A,($7F70)</td>
+<td class="comment-1" rowspan="4">Return if *<a href="7F70.html">EmptyRows</a> isn't more than 09.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c10"></span>8C10</td>
+<td class="instruction">SUB $09</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c12"></span>8C12</td>
+<td class="instruction">RET M</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c13"></span>8C13</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8c14"></span>
+<div class="comments">
+<div class="paragraph">
+There's time to use up for each empty row after the first 09.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Landscape_Wait</td>
+<td class="address-2"><span id="8c14"></span>8C14</td>
+<td class="instruction">LD B,$13</td>
+<td class="comment-1" rowspan="1">Set a short delay.</td>
+</tr>
+<tr>
+<td class="asm-label">Scroll_Landscape_WaitLoop</td>
+<td class="address-2"><span id="8c16"></span>8C16</td>
+<td class="instruction">DJNZ <a href="8AED.html#8c16">Scroll_Landscape_WaitLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the delay and loop back to <a href="8AED.html#8c16">Scroll_Landscape_WaitLoop</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c18"></span>8C18</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Loop back to <a href="8AED.html#8c14">Scroll_Landscape_Wait</a> for each extra row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c19"></span>8C19</td>
+<td class="instruction">JR NZ,<a href="8AED.html#8c14">Scroll_Landscape_Wait</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c1b"></span>8C1B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8ADF.html">8ADF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8aed">Map</a></td>
+<td class="next">
+Next: <a href="8C1C.html">8C1C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/35565.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

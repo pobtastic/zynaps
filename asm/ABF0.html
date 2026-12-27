@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at ABF0</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at ABF0. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at ABF0" />
+<meta property="og:description" content="Zynaps: Routine at ABF0. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/ABF0.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/ABF0.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at ABF0",
+"name": "Zynaps: Routine at ABF0",
+"description": "Zynaps: Routine at ABF0. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/ABF0.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at ABF0"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/ABF0.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="ABD5.html">ABD5</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#abf0">Map</a></td>
+<td class="next">
+Next: <a href="AC07.html">AC07</a>
+</td>
+</tr>
+</table>
+<div class="description">ABF0: Stop Sound</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="ABD5.html">Test_PauseAndStop</a> and <a href="B197.html">Pause_Game</a>.
+</div>
+<div class="paragraph">
+Stops the current sound effect, and waits for <a href="B30C.html">Play_Sound</a> to notice.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Stop_Sound</td>
+<td class="address-2"><span id="abf0"></span>ABF0</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Call <a href="B2F0.html">Request_Sound</a> with no sound.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abf1"></span>ABF1</td>
+<td class="instruction">CALL <a href="B2F0.html">Request_Sound</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="abf4"></span>
+<div class="comments">
+<div class="paragraph">
+This is called from an interrupt, so another one has to be allowed to happen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abf4"></span>ABF4</td>
+<td class="instruction">LD DE,($FDFE)</td>
+<td class="comment-1" rowspan="3">Keep the current interrupt routine, and use <a href="A9E4.html">Interrupt_Waiting</a> for now.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abf8"></span>ABF8</td>
+<td class="instruction">LD HL,$A9E4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abfb"></span>ABFB</td>
+<td class="instruction">LD ($FDFE),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abfe"></span>ABFE</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="4">Wait for two frames.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="abff"></span>ABFF</td>
+<td class="instruction">HALT</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac00"></span>AC00</td>
+<td class="instruction">HALT</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac01"></span>AC01</td>
+<td class="instruction">DI</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac02"></span>AC02</td>
+<td class="instruction">LD ($FDFE),DE</td>
+<td class="comment-1" rowspan="1">Put the interrupt routine back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ac06"></span>AC06</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="ABD5.html">ABD5</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#abf0">Map</a></td>
+<td class="next">
+Next: <a href="AC07.html">AC07</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/44016.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

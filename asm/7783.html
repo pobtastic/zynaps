@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Data at 7783</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Data at 7783. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Data at 7783" />
+<meta property="og:description" content="Zynaps: Data at 7783. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/7783.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/7783.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Data at 7783",
+"name": "Zynaps: Data at 7783",
+"description": "Zynaps: Data at 7783. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/7783.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 7783"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/7783.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7514.html">7514</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7783">Map</a></td>
+<td class="next">
+Next: <a href="7821.html">7821</a>
+</td>
+</tr>
+</table>
+<div class="description">7783: Landscape Block Pointers</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The address of each block in <a href="7821.html">Data_LandscapeBlocks</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_LandscapeBlocks</td>
+<td class="address-1"><span id="7783"></span>7783</td>
+<td class="instruction">DEFW <a href="7821.html">Data_LandscapeBlocks</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7785"></span>7785</td>
+<td class="instruction">DEFW $783A</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7787"></span>7787</td>
+<td class="instruction">DEFW <a href="7821.html#7861">$7861</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7789"></span>7789</td>
+<td class="instruction">DEFW $7876</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="778b"></span>778B</td>
+<td class="instruction">DEFW <a href="7821.html#7891">$7891</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="778d"></span>778D</td>
+<td class="instruction">DEFW $789C</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="778f"></span>778F</td>
+<td class="instruction">DEFW $78A7</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7791"></span>7791</td>
+<td class="instruction">DEFW $78B2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7793"></span>7793</td>
+<td class="instruction">DEFW $78BD</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7795"></span>7795</td>
+<td class="instruction">DEFW $78C8</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7797"></span>7797</td>
+<td class="instruction">DEFW $78DD</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7799"></span>7799</td>
+<td class="instruction">DEFW $78DD</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="779b"></span>779B</td>
+<td class="instruction">DEFW $78DD</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="779d"></span>779D</td>
+<td class="instruction">DEFW $78DD</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="779f"></span>779F</td>
+<td class="instruction">DEFW $78F2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77a1"></span>77A1</td>
+<td class="instruction">DEFW $7907</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77a3"></span>77A3</td>
+<td class="instruction">DEFW <a href="7821.html#7911">$7911</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77a5"></span>77A5</td>
+<td class="instruction">DEFW $791B</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77a7"></span>77A7</td>
+<td class="instruction">DEFW $792E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77a9"></span>77A9</td>
+<td class="instruction">DEFW <a href="7821.html#7941">$7941</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77ab"></span>77AB</td>
+<td class="instruction">DEFW $7946</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77ad"></span>77AD</td>
+<td class="instruction">DEFW <a href="7821.html#7969">$7969</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77af"></span>77AF</td>
+<td class="instruction">DEFW $7982</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77b1"></span>77B1</td>
+<td class="instruction">DEFW $7982</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77b3"></span>77B3</td>
+<td class="instruction">DEFW $7982</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77b5"></span>77B5</td>
+<td class="instruction">DEFW $799B</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77b7"></span>77B7</td>
+<td class="instruction">DEFW $799B</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77b9"></span>77B9</td>
+<td class="instruction">DEFW $79CA</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77bb"></span>77BB</td>
+<td class="instruction">DEFW $79E6</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77bd"></span>77BD</td>
+<td class="instruction">DEFW $79FB</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77bf"></span>77BF</td>
+<td class="instruction">DEFW $7A10</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77c1"></span>77C1</td>
+<td class="instruction">DEFW <a href="7821.html#7a11">$7A11</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77c3"></span>77C3</td>
+<td class="instruction">DEFW $7A12</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77c5"></span>77C5</td>
+<td class="instruction">DEFW $7A27</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77c7"></span>77C7</td>
+<td class="instruction">DEFW $7A3B</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77c9"></span>77C9</td>
+<td class="instruction">DEFW $7A58</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77cb"></span>77CB</td>
+<td class="instruction">DEFW $7A76</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77cd"></span>77CD</td>
+<td class="instruction">DEFW $7A90</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77cf"></span>77CF</td>
+<td class="instruction">DEFW $7AA5</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77d1"></span>77D1</td>
+<td class="instruction">DEFW $7AC7</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77d3"></span>77D3</td>
+<td class="instruction">DEFW $7AF2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77d5"></span>77D5</td>
+<td class="instruction">DEFW $7B16</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77d7"></span>77D7</td>
+<td class="instruction">DEFW <a href="7821.html#7b41">$7B41</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77d9"></span>77D9</td>
+<td class="instruction">DEFW $7B52</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77db"></span>77DB</td>
+<td class="instruction">DEFW $7B65</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77dd"></span>77DD</td>
+<td class="instruction">DEFW <a href="7821.html#7b79">$7B79</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77df"></span>77DF</td>
+<td class="instruction">DEFW <a href="7821.html#7b89">$7B89</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77e1"></span>77E1</td>
+<td class="instruction">DEFW <a href="7821.html#7b99">$7B99</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77e3"></span>77E3</td>
+<td class="instruction">DEFW $7BA3</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77e5"></span>77E5</td>
+<td class="instruction">DEFW <a href="7821.html#7bd9">$7BD9</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77e7"></span>77E7</td>
+<td class="instruction">DEFW <a href="7821.html#7bd9">$7BD9</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77e9"></span>77E9</td>
+<td class="instruction">DEFW <a href="7821.html#7bd9">$7BD9</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77eb"></span>77EB</td>
+<td class="instruction">DEFW <a href="7821.html#7bd9">$7BD9</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77ed"></span>77ED</td>
+<td class="instruction">DEFW <a href="7821.html#7bd9">$7BD9</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77ef"></span>77EF</td>
+<td class="instruction">DEFW <a href="7821.html#7bd9">$7BD9</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77f1"></span>77F1</td>
+<td class="instruction">DEFW <a href="7821.html#7bd9">$7BD9</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77f3"></span>77F3</td>
+<td class="instruction">DEFW $7BF8</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77f5"></span>77F5</td>
+<td class="instruction">DEFW $7C13</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77f7"></span>77F7</td>
+<td class="instruction">DEFW <a href="7821.html#7c31">$7C31</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77f9"></span>77F9</td>
+<td class="instruction">DEFW $7C5E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77fb"></span>77FB</td>
+<td class="instruction">DEFW $7C6D</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77fd"></span>77FD</td>
+<td class="instruction">DEFW $7C86</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="77ff"></span>77FF</td>
+<td class="instruction">DEFW $7CA3</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7801"></span>7801</td>
+<td class="instruction">DEFW $7CC0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7803"></span>7803</td>
+<td class="instruction">DEFW <a href="7821.html#7ce1">$7CE1</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7805"></span>7805</td>
+<td class="instruction">DEFW <a href="7821.html#7d09">$7D09</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7807"></span>7807</td>
+<td class="instruction">DEFW $7D1E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7809"></span>7809</td>
+<td class="instruction">DEFW $7D42</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="780b"></span>780B</td>
+<td class="instruction">DEFW $7D5C</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="780d"></span>780D</td>
+<td class="instruction">DEFW <a href="7821.html#7d71">$7D71</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="780f"></span>780F</td>
+<td class="instruction">DEFW $7D90</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7811"></span>7811</td>
+<td class="instruction">DEFW $7DB5</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7813"></span>7813</td>
+<td class="instruction">DEFW $7DDA</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7815"></span>7815</td>
+<td class="instruction">DEFW $7DEF</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7817"></span>7817</td>
+<td class="instruction">DEFW $7DFC</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7819"></span>7819</td>
+<td class="instruction">DEFW <a href="7821.html#7e11">$7E11</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="781b"></span>781B</td>
+<td class="instruction">DEFW $7E1F</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="781d"></span>781D</td>
+<td class="instruction">DEFW $7E34</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="781f"></span>781F</td>
+<td class="instruction">DEFW <a href="7821.html#7e49">$7E49</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="7514.html">7514</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7783">Map</a></td>
+<td class="next">
+Next: <a href="7821.html">7821</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/30595.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

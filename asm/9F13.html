@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 9F13</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 9F13. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 9F13" />
+<meta property="og:description" content="Zynaps: Routine at 9F13. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/9F13.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/9F13.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 9F13",
+"name": "Zynaps: Routine at 9F13",
+"description": "Zynaps: Routine at 9F13. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/9F13.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 9F13"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/9F13.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9ED7.html">9ED7</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9f13">Map</a></td>
+<td class="next">
+Next: <a href="9F88.html">9F88</a>
+</td>
+</tr>
+</table>
+<div class="description">9F13: Object: Seeker Missile</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Moves the seeker missile after each of the enemies in turn. When there aren't any left, it follows the ship.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Pointer to the missile</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateSeekerMissile</td>
+<td class="address-2"><span id="9f13"></span>9F13</td>
+<td class="instruction">CALL <a href="9A4C.html">Flash_Object</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9A4C.html">Flash_Object</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f16"></span>9F16</td>
+<td class="instruction">LD L,(IY+$29)</td>
+<td class="comment-1" rowspan="4">Point <span class="register">IX</span> at the target (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f19"></span>9F19</td>
+<td class="instruction">LD H,(IY+$2A)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f1c"></span>9F1C</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f1d"></span>9F1D</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f1f"></span>9F1F</td>
+<td class="instruction">BIT 7,(IX+$08)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9F13.html#9f50">Object_UpdateSeekerMissile_NextTarget</a> if the target isn't active.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f23"></span>9F23</td>
+<td class="instruction">JR Z,<a href="9F13.html#9f50">Object_UpdateSeekerMissile_NextTarget</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9f25"></span>
+<div class="comments">
+<div class="paragraph">
+Only object type 02 can be chased. It's tested twice, so the second test never makes a difference.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f25"></span>9F25</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9F13.html#9f30">Object_UpdateSeekerMissile_Move</a> if the target is an enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f28"></span>9F28</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f2a"></span>9F2A</td>
+<td class="instruction">JR Z,<a href="9F13.html#9f30">Object_UpdateSeekerMissile_Move</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f2c"></span>9F2C</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9F13.html#9f50">Object_UpdateSeekerMissile_NextTarget</a> if it isn't.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f2e"></span>9F2E</td>
+<td class="instruction">JR NZ,<a href="9F13.html#9f50">Object_UpdateSeekerMissile_NextTarget</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9f30"></span>
+<div class="comments">
+<div class="paragraph">
+There's something to follow, even if it's only the ship.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateSeekerMissile_Move</td>
+<td class="address-2"><span id="9f30"></span>9F30</td>
+<td class="instruction">LD HL,$80E5</td>
+<td class="comment-1" rowspan="4">Add the enemies it's touching to *<a href="80E5.html">EnemiesHitByWeapon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f33"></span>9F33</td>
+<td class="instruction">LD A,(IY+$0D)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f36"></span>9F36</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f37"></span>9F37</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f38"></span>9F38</td>
+<td class="instruction">CALL <a href="96E2.html">Movement_Chase</a></td>
+<td class="comment-1" rowspan="1">Call <a href="96E2.html">Movement_Chase</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f3b"></span>9F3B</td>
+<td class="instruction">CALL <a href="9A13.html">Limit_VerticalPosition</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9A13.html">Limit_VerticalPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f3e"></span>9F3E</td>
+<td class="instruction">CALL <a href="99A9.html">Test_Landscape_OneBlock</a></td>
+<td class="comment-1" rowspan="2">Call <a href="99A9.html">Test_Landscape_OneBlock</a>, and jump to <a href="9F13.html#9f4b">Object_UpdateSeekerMissile_Remove</a> if it's hit the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f41"></span>9F41</td>
+<td class="instruction">JR C,<a href="9F13.html#9f4b">Object_UpdateSeekerMissile_Remove</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f43"></span>9F43</td>
+<td class="instruction">LD A,(IY+$04)</td>
+<td class="comment-1" rowspan="4">Return if it's still on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f46"></span>9F46</td>
+<td class="instruction">SUB $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f48"></span>9F48</td>
+<td class="instruction">CP $20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f4a"></span>9F4A</td>
+<td class="instruction">RET C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9f4b"></span>
+<div class="comments">
+<div class="paragraph">
+Unlike the bombs, the missile can't touch the landscape.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateSeekerMissile_Remove</td>
+<td class="address-2"><span id="9f4b"></span>9F4B</td>
+<td class="instruction">RES 7,(IY+$08)</td>
+<td class="comment-1" rowspan="1">Make the missile inactive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f4f"></span>9F4F</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9f50"></span>
+<div class="comments">
+<div class="paragraph">
+The target has gone, so look for another one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateSeekerMissile_NextTarget</td>
+<td class="address-2"><span id="9f50"></span>9F50</td>
+<td class="instruction">LD A,(IY+$26)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9F13.html#9f30">Object_UpdateSeekerMissile_Move</a> if it's already following the ship.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f53"></span>9F53</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f54"></span>9F54</td>
+<td class="instruction">JR Z,<a href="9F13.html#9f30">Object_UpdateSeekerMissile_Move</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f56"></span>9F56</td>
+<td class="instruction">LD DE,$002C</td>
+<td class="comment-1" rowspan="1">Set the size of an object.</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateSeekerMissile_FindLoop</td>
+<td class="address-2"><span id="9f59"></span>9F59</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="3">Move to the next enemy, and jump to <a href="9F13.html#9f65">Object_UpdateSeekerMissile_TestEnemy</a> unless they've all been checked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f5a"></span>9F5A</td>
+<td class="instruction">CP $06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f5c"></span>9F5C</td>
+<td class="instruction">JR NZ,<a href="9F13.html#9f65">Object_UpdateSeekerMissile_TestEnemy</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f5e"></span>9F5E</td>
+<td class="instruction">LD HL,$F36C</td>
+<td class="comment-1" rowspan="3">Follow <a href="F36C.html">Object_Ship</a> (the ship) and jump to <a href="9F13.html#9f7d">Object_UpdateSeekerMissile_SetTarget</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f61"></span>9F61</td>
+<td class="instruction">LD C,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f63"></span>9F63</td>
+<td class="instruction">JR <a href="9F13.html#9f7d">Object_UpdateSeekerMissile_SetTarget</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9f65"></span>
+<div class="comments">
+<div class="paragraph">
+See if this enemy can be chased.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateSeekerMissile_TestEnemy</td>
+<td class="address-2"><span id="9f65"></span>9F65</td>
+<td class="instruction">ADD IX,DE</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="9F13.html#9f59">Object_UpdateSeekerMissile_FindLoop</a> if it isn't active.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f67"></span>9F67</td>
+<td class="instruction">BIT 7,(IX+$08)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f6b"></span>9F6B</td>
+<td class="instruction">JR Z,<a href="9F13.html#9f59">Object_UpdateSeekerMissile_FindLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f6d"></span>9F6D</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="4">Jump to <a href="9F13.html#9f7a">Object_UpdateSeekerMissile_FoundEnemy</a> if it's an enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f6e"></span>9F6E</td>
+<td class="instruction">LD A,(IX+$07)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f71"></span>9F71</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f73"></span>9F73</td>
+<td class="instruction">JR Z,<a href="9F13.html#9f7a">Object_UpdateSeekerMissile_FoundEnemy</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f75"></span>9F75</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="9F13.html#9f59">Object_UpdateSeekerMissile_FindLoop</a> if it isn't.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f77"></span>9F77</td>
+<td class="instruction">LD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f78"></span>9F78</td>
+<td class="instruction">JR NZ,<a href="9F13.html#9f59">Object_UpdateSeekerMissile_FindLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9f7a"></span>
+<div class="comments">
+<div class="paragraph">
+This enemy is the next one to chase.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateSeekerMissile_FoundEnemy</td>
+<td class="address-2"><span id="9f7a"></span>9F7A</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the enemy (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f7c"></span>9F7C</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9f7d"></span>
+<div class="comments">
+<div class="paragraph">
+The number shows which enemy to carry on from the next time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Object_UpdateSeekerMissile_SetTarget</td>
+<td class="address-2"><span id="9f7d"></span>9F7D</td>
+<td class="instruction">LD (IY+$29),L</td>
+<td class="comment-1" rowspan="3">Store the target and its number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f80"></span>9F80</td>
+<td class="instruction">LD (IY+$2A),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f83"></span>9F83</td>
+<td class="instruction">LD (IY+$26),C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f86"></span>9F86</td>
+<td class="instruction">JR <a href="9F13.html#9f30">Object_UpdateSeekerMissile_Move</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9F13.html#9f30">Object_UpdateSeekerMissile_Move</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9ED7.html">9ED7</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9f13">Map</a></td>
+<td class="next">
+Next: <a href="9F88.html">9F88</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/40723.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

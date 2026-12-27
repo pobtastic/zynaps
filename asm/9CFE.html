@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 9CFE</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 9CFE. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 9CFE" />
+<meta property="og:description" content="Zynaps: Routine at 9CFE. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/9CFE.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/9CFE.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 9CFE",
+"name": "Zynaps: Routine at 9CFE",
+"description": "Zynaps: Routine at 9CFE. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/9CFE.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 9CFE"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/9CFE.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9CCA.html">9CCA</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9cfe">Map</a></td>
+<td class="next">
+Next: <a href="9D4C.html">9D4C</a>
+</td>
+</tr>
+</table>
+<div class="description">9CFE: Fire Seeker Missile</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Fires the seeker missile, or sends it after the enemies again if it's come back to the ship.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Pointer to the ship</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_SeekerMissile</td>
+<td class="address-2"><span id="9cfe"></span>9CFE</td>
+<td class="instruction">LD A,($8184)</td>
+<td class="comment-1" rowspan="3">Return unless *<a href="8184.html">FireTimer</a> is exactly 07.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d01"></span>9D01</td>
+<td class="instruction">CP $07</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d03"></span>9D03</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d04"></span>9D04</td>
+<td class="instruction">LD IX,($7F99)</td>
+<td class="comment-1" rowspan="4">Return unless the player has the seeker missile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d08"></span>9D08</td>
+<td class="instruction">LD A,(IX+$08)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d0b"></span>9D0B</td>
+<td class="instruction">CP $04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d0d"></span>9D0D</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d0e"></span>9D0E</td>
+<td class="instruction">LD IX,$F5D4</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9CFE.html#9d1f">Fire_SeekerMissile_Create</a> if <a href="F36C.html#f5d4">Object_SpecialWeapon_First</a> isn't active.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d12"></span>9D12</td>
+<td class="instruction">BIT 7,(IX+$08)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d16"></span>9D16</td>
+<td class="instruction">JR Z,<a href="9CFE.html#9d1f">Fire_SeekerMissile_Create</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d18"></span>9D18</td>
+<td class="instruction">LD A,(IX+$26)</td>
+<td class="comment-1" rowspan="3">Return if it's already looking for enemies.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d1b"></span>9D1B</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d1c"></span>9D1C</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d1d"></span>9D1D</td>
+<td class="instruction">JR <a href="9CFE.html#9d3e">Fire_SeekerMissile_FirstTarget</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9CFE.html#9d3e">Fire_SeekerMissile_FirstTarget</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9d1f"></span>
+<div class="comments">
+<div class="paragraph">
+Fire a new one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_SeekerMissile_Create</td>
+<td class="address-2"><span id="9d1f"></span>9D1F</td>
+<td class="instruction">CALL <a href="9C83.html#9cb0">Set_WeaponPosition</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9C83.html#9cb0">Set_WeaponPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d22"></span>9D22</td>
+<td class="instruction">SET 7,(IX+$08)</td>
+<td class="comment-1" rowspan="1">Make the missile active.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d26"></span>9D26</td>
+<td class="instruction">LD A,(IX+$28)</td>
+<td class="comment-1" rowspan="2">Reset the turning timer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d29"></span>9D29</td>
+<td class="instruction">LD (IX+$27),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d2c"></span>9D2C</td>
+<td class="instruction">PUSH IY</td>
+<td class="comment-1" rowspan="3">Stash the ship pointer on the stack, and point <span class="register">IY</span> at the missile (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d2e"></span>9D2E</td>
+<td class="instruction">PUSH IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d30"></span>9D30</td>
+<td class="instruction">POP IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d32"></span>9D32</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Point it to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d33"></span>9D33</td>
+<td class="instruction">LD (IX+$16),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d36"></span>9D36</td>
+<td class="instruction">LD B,(IX+$17)</td>
+<td class="comment-1" rowspan="2">Call <a href="98F1.html">Set_Speed</a> with the missile's speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d39"></span>9D39</td>
+<td class="instruction">CALL <a href="98F1.html">Set_Speed</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d3c"></span>9D3C</td>
+<td class="instruction">POP IY</td>
+<td class="comment-1" rowspan="1">Restore the ship pointer from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9d3e"></span>
+<div class="comments">
+<div class="paragraph">
+The missile looks for enemies in order, whether it's new or has come back to the ship.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_SeekerMissile_FirstTarget</td>
+<td class="address-2"><span id="9d3e"></span>9D3E</td>
+<td class="instruction">LD (IX+$26),$01</td>
+<td class="comment-1" rowspan="4">Start with the first enemy, at <a href="F36C.html#f398">Object_Enemies</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d42"></span>9D42</td>
+<td class="instruction">LD HL,$F398</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d45"></span>9D45</td>
+<td class="instruction">LD (IX+$29),L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d48"></span>9D48</td>
+<td class="instruction">LD (IX+$2A),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9d4b"></span>9D4B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9CCA.html">9CCA</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9cfe">Map</a></td>
+<td class="next">
+Next: <a href="9D4C.html">9D4C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/40190.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at B2AA</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at B2AA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at B2AA" />
+<meta property="og:description" content="Zynaps: Routine at B2AA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/B2AA.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/B2AA.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at B2AA",
+"name": "Zynaps: Routine at B2AA",
+"description": "Zynaps: Routine at B2AA. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/B2AA.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B2AA"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/B2AA.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B28B.html">B28B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b2aa">Map</a></td>
+<td class="next">
+Next: <a href="B2CF.html">B2CF</a>
+</td>
+</tr>
+</table>
+<div class="description">B2AA: Reset Enemy Shots</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="B28B.html">Reset_Enemies</a>.
+</div>
+<div class="paragraph">
+Clears everything which the enemies have fired.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_EnemyShots</td>
+<td class="address-2"><span id="b2aa"></span>B2AA</td>
+<td class="instruction">LD B,$03</td>
+<td class="comment-1" rowspan="1">Set a counter for 03 shots.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b2ac"></span>B2AC</td>
+<td class="instruction">LD IY,$F474</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at <a href="F36C.html#f474">Object_EnemyShots</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_EnemyShots_Loop</td>
+<td class="address-2"><span id="b2b0"></span>B2B0</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b2b1"></span>B2B1</td>
+<td class="instruction">LD (IY+$25),$48</td>
+<td class="comment-1" rowspan="1">Write 48 to the shot's colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b2b5"></span>B2B5</td>
+<td class="instruction">LD (IY+$07),$05</td>
+<td class="comment-1" rowspan="1">Set the object type to 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b2b9"></span>B2B9</td>
+<td class="instruction">RES 7,(IY+$08)</td>
+<td class="comment-1" rowspan="1">Make the shot inactive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b2bd"></span>B2BD</td>
+<td class="instruction">LD BC,$F36C</td>
+<td class="comment-1" rowspan="3">Point its target at <a href="F36C.html">Object_Ship</a> (the ship).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b2c0"></span>B2C0</td>
+<td class="instruction">LD (IY+$29),C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b2c3"></span>B2C3</td>
+<td class="instruction">LD (IY+$2A),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b2c6"></span>B2C6</td>
+<td class="instruction">LD BC,$002C</td>
+<td class="comment-1" rowspan="2">Move to the next shot.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b2c9"></span>B2C9</td>
+<td class="instruction">ADD IY,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b2cb"></span>B2CB</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the counter from the stack, and loop back to <a href="B2AA.html#b2b0">Reset_EnemyShots_Loop</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b2cc"></span>B2CC</td>
+<td class="instruction">DJNZ <a href="B2AA.html#b2b0">Reset_EnemyShots_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b2ce"></span>B2CE</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B28B.html">B28B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b2aa">Map</a></td>
+<td class="next">
+Next: <a href="B2CF.html">B2CF</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/45738.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

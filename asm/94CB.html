@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 94CB</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 94CB. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 94CB" />
+<meta property="og:description" content="Zynaps: Routine at 94CB. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/94CB.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/94CB.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 94CB",
+"name": "Zynaps: Routine at 94CB",
+"description": "Zynaps: Routine at 94CB. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/94CB.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 94CB"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/94CB.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9463.html">9463</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#94cb">Map</a></td>
+<td class="next">
+Next: <a href="9509.html">9509</a>
+</td>
+</tr>
+</table>
+<div class="description">94CB: Move Enemy</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="9F88.html">Object_UpdateEnemy</a>, <a href="9FC8.html">Object_UpdateTargetEnemy</a> and <a href="A03E.html">Object_UpdateLargeEnemy</a>.
+</div>
+<div class="paragraph">
+Moves an enemy by following its movement pattern from <a href="681C.html">Data_MovementPatterns</a>.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Pointer to the enemy</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="94cb"></span>
+<div class="comments">
+<div class="paragraph">
+A timer of 00 never runs out by itself, so the command has to say when it's finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Enemy</td>
+<td class="address-2"><span id="94cb"></span>94CB</td>
+<td class="instruction">DEC (IY+$1B)</td>
+<td class="comment-1" rowspan="2">Take one from the timer, and jump to <a href="94CB.html#94e6">Move_Enemy_NextCommand</a> if the command has finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94ce"></span>94CE</td>
+<td class="instruction">JR Z,<a href="94CB.html#94e6">Move_Enemy_NextCommand</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94d0"></span>94D0</td>
+<td class="instruction">JP P,<a href="94CB.html#94d6">Move_Enemy_CurrentCommand</a></td>
+<td class="comment-1" rowspan="2">Put the timer back to 00 if it was already there.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94d3"></span>94D3</td>
+<td class="instruction">INC (IY+$1B)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="94d6"></span>
+<div class="comments">
+<div class="paragraph">
+The current command still has some time left, or doesn't have a time limit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Enemy_CurrentCommand</td>
+<td class="address-2"><span id="94d6"></span>94D6</td>
+<td class="instruction">LD A,(IY+$1C)</td>
+<td class="comment-1" rowspan="1">Fetch the current command.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="94d9"></span>
+<div class="comments">
+<div class="paragraph">
+New commands join in here, so that they start straight away.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Enemy_RunCommand</td>
+<td class="address-2"><span id="94d9"></span>94D9</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Keep the whole command in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94da"></span>94DA</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94dc"></span>94DC</td>
+<td class="instruction">LD HL,$8114</td>
+<td class="comment-1" rowspan="2">Call <a href="91E2.html">Run_RoutineFromTable</a> to run the routine from <a href="8114.html">JumpTable_MovementCommands</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94df"></span>94DF</td>
+<td class="instruction">CALL <a href="91E2.html">Run_RoutineFromTable</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94e2"></span>94E2</td>
+<td class="instruction">RET NC</td>
+<td class="comment-1" rowspan="1">Return if that was enough for this time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94e3"></span>94E3</td>
+<td class="instruction">JP <a href="94CB.html#94cb">Move_Enemy</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="94CB.html">Move_Enemy</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="94e6"></span>
+<div class="comments">
+<div class="paragraph">
+Fetch the next command. It only lasts for one turn, unless there's a timer before it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Enemy_NextCommand</td>
+<td class="address-2"><span id="94e6"></span>94E6</td>
+<td class="instruction">LD (IY+$1B),$01</td>
+<td class="comment-1" rowspan="1">Set the timer to one turn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94ea"></span>94EA</td>
+<td class="instruction">LD L,(IY+$1D)</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the position in the pattern.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94ed"></span>94ED</td>
+<td class="instruction">LD H,(IY+$1E)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="94f0"></span>
+<div class="comments">
+<div class="paragraph">
+A command can have a timer in front of it, so there might be two bytes to fetch.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Enemy_FetchCommand</td>
+<td class="address-2"><span id="94f0"></span>94F0</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the next byte, and jump to <a href="94CB.html#94fd">Move_Enemy_StoreCommand</a> if it's a command.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94f1"></span>94F1</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94f2"></span>94F2</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94f3"></span>94F3</td>
+<td class="instruction">JP P,<a href="94CB.html#94fd">Move_Enemy_StoreCommand</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94f6"></span>94F6</td>
+<td class="instruction">AND %01111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-6, for the timer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94f8"></span>94F8</td>
+<td class="instruction">LD (IY+$1B),A</td>
+<td class="comment-1" rowspan="2">Set the timer and jump to <a href="94CB.html#94f0">Move_Enemy_FetchCommand</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94fb"></span>94FB</td>
+<td class="instruction">JR <a href="94CB.html#94f0">Move_Enemy_FetchCommand</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="94fd"></span>
+<div class="comments">
+<div class="paragraph">
+This is the command.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Enemy_StoreCommand</td>
+<td class="address-2"><span id="94fd"></span>94FD</td>
+<td class="instruction">LD (IY+$1C),A</td>
+<td class="comment-1" rowspan="3">Store the command and the new position in the pattern.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9500"></span>9500</td>
+<td class="instruction">LD (IY+$1D),L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9503"></span>9503</td>
+<td class="instruction">LD (IY+$1E),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9506"></span>9506</td>
+<td class="instruction">JP <a href="94CB.html#94d9">Move_Enemy_RunCommand</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="94CB.html#94d9">Move_Enemy_RunCommand</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9463.html">9463</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#94cb">Map</a></td>
+<td class="next">
+Next: <a href="9509.html">9509</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/38091.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

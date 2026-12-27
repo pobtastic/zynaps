@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 96E2</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 96E2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 96E2" />
+<meta property="og:description" content="Zynaps: Routine at 96E2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/96E2.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/96E2.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 96E2",
+"name": "Zynaps: Routine at 96E2",
+"description": "Zynaps: Routine at 96E2. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/96E2.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 96E2"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/96E2.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="96D0.html">96D0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#96e2">Map</a></td>
+<td class="next">
+Next: <a href="972E.html">972E</a>
+</td>
+</tr>
+</table>
+<div class="description">96E2: Movement: Chase</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="95FC.html">Movement_ChaseShip</a>, <a href="9ED7.html">Object_UpdateHomingMissile</a>, <a href="9F13.html">Object_UpdateSeekerMissile</a> and <a href="A263.html">Object_UpdateEnemyShot</a>.
+</div>
+<div class="paragraph">
+Turns an object towards its target when it's due, then moves it.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Pointer to the object</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_Chase</td>
+<td class="address-2"><span id="96e2"></span>96E2</td>
+<td class="instruction">DEC (IY+$27)</td>
+<td class="comment-1" rowspan="2">Take one from the turning timer, and jump to <a href="96E2.html#9729">Movement_Chase_Move</a> if it isn't time to turn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96e5"></span>96E5</td>
+<td class="instruction">JR NZ,<a href="96E2.html#9729">Movement_Chase_Move</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96e7"></span>96E7</td>
+<td class="instruction">LD A,(IY+$28)</td>
+<td class="comment-1" rowspan="2">Reset the timer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96ea"></span>96EA</td>
+<td class="instruction">LD (IY+$27),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96ed"></span>96ED</td>
+<td class="instruction">LD L,(IY+$29)</td>
+<td class="comment-1" rowspan="5">Call <a href="989F.html">Get_Direction</a> to find the direction of the target.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96f0"></span>96F0</td>
+<td class="instruction">LD H,(IY+$2A)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96f3"></span>96F3</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96f4"></span>96F4</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96f6"></span>96F6</td>
+<td class="instruction">CALL <a href="989F.html">Get_Direction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96f9"></span>96F9</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="2">Keep the direction, and fetch how far the object can turn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96fa"></span>96FA</td>
+<td class="instruction">LD D,(IY+$2B)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96fd"></span>96FD</td>
+<td class="instruction">SUB (IY+$16)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="96E2.html#9729">Movement_Chase_Move</a> if it's already going the right way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9700"></span>9700</td>
+<td class="instruction">JR Z,<a href="96E2.html#9729">Movement_Chase_Move</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9702"></span>9702</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="2">Keep the difference, and jump to <a href="96E2.html#9708">Movement_Chase_TestDifference</a> if it's positive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9703"></span>9703</td>
+<td class="instruction">JP P,<a href="96E2.html#9708">Movement_Chase_TestDifference</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9706"></span>9706</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1">Make it positive.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9708"></span>
+<div class="comments">
+<div class="paragraph">
+The difference is now how far there is to turn, whichever way it goes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_Chase_TestDifference</td>
+<td class="address-2"><span id="9708"></span>9708</td>
+<td class="instruction">CP D</td>
+<td class="comment-1" rowspan="2">Jump to <a href="96E2.html#970e">Movement_Chase_ChooseTurn</a> if it can't turn that far in one go.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9709"></span>9709</td>
+<td class="instruction">JR NC,<a href="96E2.html#970e">Movement_Chase_ChooseTurn</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="970b"></span>970B</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="2">Use the direction of the target and jump to <a href="96E2.html#9720">Movement_Chase_SetDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="970c"></span>970C</td>
+<td class="instruction">JR <a href="96E2.html#9720">Movement_Chase_SetDirection</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="970e"></span>
+<div class="comments">
+<div class="paragraph">
+Turn whichever way is shorter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_Chase_ChooseTurn</td>
+<td class="address-2"><span id="970e"></span>970E</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="2">Find how far it is to turn anticlockwise.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="970f"></span>970F</td>
+<td class="instruction">NEG</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9711"></span>9711</td>
+<td class="instruction">AND %00111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9713"></span>9713</td>
+<td class="instruction">CP $20</td>
+<td class="comment-1" rowspan="3">Fetch the current direction, and jump to <a href="96E2.html#971d">Movement_Chase_Clockwise</a> if it's shorter to go clockwise.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9715"></span>9715</td>
+<td class="instruction">LD A,(IY+$16)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9718"></span>9718</td>
+<td class="instruction">JR NC,<a href="96E2.html#971d">Movement_Chase_Clockwise</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="971a"></span>971A</td>
+<td class="instruction">SUB D</td>
+<td class="comment-1" rowspan="2">Turn anticlockwise and jump to <a href="96E2.html#971e">Movement_Chase_WrapDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="971b"></span>971B</td>
+<td class="instruction">JR <a href="96E2.html#971e">Movement_Chase_WrapDirection</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="971d"></span>
+<div class="comments">
+<div class="paragraph">
+Go the other way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_Chase_Clockwise</td>
+<td class="address-2"><span id="971d"></span>971D</td>
+<td class="instruction">ADD A,D</td>
+<td class="comment-1" rowspan="1">Turn clockwise.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="971e"></span>
+<div class="comments">
+<div class="paragraph">
+Directions go round in a circle, so 40 is the same as 00.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_Chase_WrapDirection</td>
+<td class="address-2"><span id="971e"></span>971E</td>
+<td class="instruction">AND %00111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-5.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9720"></span>
+<div class="comments">
+<div class="paragraph">
+The new direction is ready, so work out the speed for it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_Chase_SetDirection</td>
+<td class="address-2"><span id="9720"></span>9720</td>
+<td class="instruction">LD (IY+$16),A</td>
+<td class="comment-1" rowspan="1">Store the new direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9723"></span>9723</td>
+<td class="instruction">LD B,(IY+$17)</td>
+<td class="comment-1" rowspan="2">Call <a href="98F1.html">Set_Speed</a> with the object's speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9726"></span>9726</td>
+<td class="instruction">CALL <a href="98F1.html">Set_Speed</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9729"></span>
+<div class="comments">
+<div class="paragraph">
+The object keeps moving whether or not it turned.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_Chase_Move</td>
+<td class="address-2"><span id="9729"></span>9729</td>
+<td class="instruction">CALL <a href="96A8.html">Movement_Move</a></td>
+<td class="comment-1" rowspan="1">Call <a href="96A8.html">Movement_Move</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="972c"></span>972C</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag, as that's enough for this time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="972d"></span>972D</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="96D0.html">96D0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#96e2">Map</a></td>
+<td class="next">
+Next: <a href="972E.html">972E</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/38626.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

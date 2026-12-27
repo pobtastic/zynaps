@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 35899</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 35899. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 35899" />
+<meta property="og:description" content="Zynaps: Routine at 35899. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/35899.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/35899.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 35899",
+"name": "Zynaps: Routine at 35899",
+"description": "Zynaps: Routine at 35899. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/35899.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 35899"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/35899.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="35889.html">35889</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#35899">Map</a></td>
+<td class="next">
+Next: <a href="36149.html">36149</a>
+</td>
+</tr>
+</table>
+<div class="description">35899: Clear Landscape</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="44873.html">Prepare_Landscape</a>.
+</div>
+<div class="paragraph">
+Empties the landscape, ready to draw it from the beginning of a level. This also resets the enemies and the stars.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="35899"></span>
+<div class="comments">
+<div class="paragraph">
+Link all of the runs together, as none of them are being used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Landscape</td>
+<td class="address-2"><span id="35899"></span>35899</td>
+<td class="instruction">LD HL,63488</td>
+<td class="comment-1" rowspan="2">Point *<a href="32616.html">FreeRun_Pointer</a> at <a href="63488.html">LandscapeRuns</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35902"></span>35902</td>
+<td class="instruction">LD (32616),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35905"></span>35905</td>
+<td class="instruction">LD B,95</td>
+<td class="comment-1" rowspan="2">Set a counter for 95 runs.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35907"></span>35907</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Landscape_RunLoop</td>
+<td class="address-2"><span id="35908"></span>35908</td>
+<td class="instruction">LD HL,8</td>
+<td class="comment-1" rowspan="6">Point each run at the next one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35911"></span>35911</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35912"></span>35912</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35913"></span>35913</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35914"></span>35914</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35915"></span>35915</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35916"></span>35916</td>
+<td class="instruction">DJNZ <a href="35899.html#35908">Clear_Landscape_RunLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter and loop back to <a href="35899.html#35908">Clear_Landscape_RunLoop</a> until the last run.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35918"></span>35918</td>
+<td class="instruction">LD HL,65535</td>
+<td class="comment-1" rowspan="2">Mark the end of the list.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35921"></span>35921</td>
+<td class="instruction">LD (64248),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35924"></span>35924</td>
+<td class="instruction">LD HL,61740</td>
+<td class="comment-1" rowspan="5">Clear <a href="61740.html">PlayingAreaRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35927"></span>35927</td>
+<td class="instruction">LD DE,61741</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35930"></span>35930</td>
+<td class="instruction">LD BC,575</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35933"></span>35933</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35935"></span>35935</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35937"></span>35937</td>
+<td class="instruction">LD A,18</td>
+<td class="comment-1" rowspan="1">Set a counter for 18 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35939"></span>35939</td>
+<td class="instruction">LD IX,61740</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="61740.html">PlayingAreaRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35943"></span>35943</td>
+<td class="instruction">LD HL,16416</td>
+<td class="comment-1" rowspan="2">Load the screen address of the first row, and the end of a list of runs.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35946"></span>35946</td>
+<td class="instruction">LD BC,34276</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35949"></span>35949</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35950"></span>35950</td>
+<td class="instruction">LD HL,22591</td>
+<td class="comment-1" rowspan="2">Load the attribute buffer address of the first row, and the size of a row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35953"></span>35953</td>
+<td class="instruction">LD DE,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35956"></span>35956</td>
+<td class="instruction">LD BC,46879</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at the colours for the first row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35959"></span>35959</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch the registers back.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="35960"></span>
+<div class="comments">
+<div class="paragraph">
+Set up every row with no runs, and a gap as wide as the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Landscape_RowLoop</td>
+<td class="address-2"><span id="35960"></span>35960</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="2">Stash the row counter on the stack, and switch to the shadow registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35961"></span>35961</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35962"></span>35962</td>
+<td class="instruction">LD (IX+2),L</td>
+<td class="comment-1" rowspan="3">Store the attribute buffer address, and move it to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35965"></span>35965</td>
+<td class="instruction">LD (IX+3),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35968"></span>35968</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35969"></span>35969</td>
+<td class="instruction">LD (IX+0),C</td>
+<td class="comment-1" rowspan="8">Store the address of the colours, and move it to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35972"></span>35972</td>
+<td class="instruction">LD (IX+1),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35975"></span>35975</td>
+<td class="instruction">LD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35976"></span>35976</td>
+<td class="instruction">ADD A,128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35978"></span>35978</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35979"></span>35979</td>
+<td class="instruction">LD A,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35981"></span>35981</td>
+<td class="instruction">ADC A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35982"></span>35982</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35983"></span>35983</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="3">Switch the registers back, and store the screen address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35984"></span>35984</td>
+<td class="instruction">LD (IX+4),L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35987"></span>35987</td>
+<td class="instruction">LD (IX+5),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35990"></span>35990</td>
+<td class="instruction">LD (IX+6),C</td>
+<td class="comment-1" rowspan="2">Start with an empty list of runs.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35993"></span>35993</td>
+<td class="instruction">LD (IX+7),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35996"></span>35996</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="6">Set the row up to have its first run added.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35998"></span>35998</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35999"></span>35999</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36000"></span>36000</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36001"></span>36001</td>
+<td class="instruction">LD (IX+13),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36004"></span>36004</td>
+<td class="instruction">LD (IX+14),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36007"></span>36007</td>
+<td class="instruction">LD (IX+19),32</td>
+<td class="comment-1" rowspan="1">Start with a gap as wide as the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36011"></span>36011</td>
+<td class="instruction">LD (IX+18),1</td>
+<td class="comment-1" rowspan="1">Make the first tile start a new run.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36015"></span>36015</td>
+<td class="instruction">LD DE,1824</td>
+<td class="comment-1" rowspan="3">Move the screen address to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36018"></span>36018</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36019"></span>36019</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36020"></span>36020</td>
+<td class="instruction">AND %11111000</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-7, as each row starts on the first line of a character block.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36022"></span>36022</td>
+<td class="instruction">LD H,A</td>
+<td class="comment-1" rowspan="3">Move to the next row in <a href="61740.html">PlayingAreaRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36023"></span>36023</td>
+<td class="instruction">LD DE,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36026"></span>36026</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36028"></span>36028</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="3">Restore the row counter from the stack, and loop back to <a href="35899.html#35960">Clear_Landscape_RowLoop</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36029"></span>36029</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36030"></span>36030</td>
+<td class="instruction">JR NZ,<a href="35899.html#35960">Clear_Landscape_RowLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36032"></span>36032</td>
+<td class="instruction">LD HL,46848</td>
+<td class="comment-1" rowspan="5">Clear the landscape map from <a href="46847.html">46848</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36035"></span>36035</td>
+<td class="instruction">LD DE,46849</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36038"></span>36038</td>
+<td class="instruction">LD BC,2303</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36041"></span>36041</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36043"></span>36043</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36045"></span>36045</td>
+<td class="instruction">LD HL,46944</td>
+<td class="comment-1" rowspan="2">Point *<a href="32796.html">NewColumn_Pointer</a> at the column after the right-hand edge of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36048"></span>36048</td>
+<td class="instruction">LD (32796),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36051"></span>36051</td>
+<td class="instruction">LD HL,46896</td>
+<td class="comment-1" rowspan="2">Reset *<a href="32802.html">CollisionColumn_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36054"></span>36054</td>
+<td class="instruction">LD (32802),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36057"></span>36057</td>
+<td class="instruction">LD HL,65504</td>
+<td class="comment-1" rowspan="5">Mark every tile as unused, from <a href="65504.html">UsedTiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36060"></span>36060</td>
+<td class="instruction">LD DE,65505</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36063"></span>36063</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36065"></span>36065</td>
+<td class="instruction">LD BC,31</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36068"></span>36068</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36070"></span>
+<div class="comments">
+<div class="paragraph">
+Fill a table with every byte written backwards, for mirrored graphics.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36070"></span>36070</td>
+<td class="instruction">LD HL,64256</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="64256.html">MirroredBytes</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36073"></span>
+<div class="comments">
+<div class="paragraph">
+The table has an entry for every possible byte.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Landscape_MirrorByte</td>
+<td class="address-2"><span id="36073"></span>36073</td>
+<td class="instruction">LD A,128</td>
+<td class="comment-1" rowspan="1">Load a marker, to show when all eight bits have been moved.</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Landscape_MirrorLoop</td>
+<td class="address-2"><span id="36075"></span>36075</td>
+<td class="instruction">RLC L</td>
+<td class="comment-1" rowspan="3">Move one bit across, and loop back to <a href="35899.html#36075">Clear_Landscape_MirrorLoop</a> until the marker comes out.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36077"></span>36077</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36078"></span>36078</td>
+<td class="instruction">JR NC,<a href="35899.html#36075">Clear_Landscape_MirrorLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36080"></span>36080</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="3">Store the byte, and loop back to <a href="35899.html#36073">Clear_Landscape_MirrorByte</a> until the table is full.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36081"></span>36081</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36082"></span>36082</td>
+<td class="instruction">JR NZ,<a href="35899.html#36073">Clear_Landscape_MirrorByte</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36084"></span>
+<div class="comments">
+<div class="paragraph">
+Reset everything about the enemies.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36084"></span>36084</td>
+<td class="instruction">LD HL,32885</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at <a href="32885.html">ActiveWaves</a>, and set a counter for 6 waves.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36087"></span>36087</td>
+<td class="instruction">LD DE,3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36090"></span>36090</td>
+<td class="instruction">LD B,6</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Landscape_WaveLoop</td>
+<td class="address-2"><span id="36092"></span>36092</td>
+<td class="instruction">LD (HL),255</td>
+<td class="comment-1" rowspan="3">Mark the wave as unused, and loop back to <a href="35899.html#36092">Clear_Landscape_WaveLoop</a> until they're all done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36094"></span>36094</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36095"></span>36095</td>
+<td class="instruction">DJNZ <a href="35899.html#36092">Clear_Landscape_WaveLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36097"></span>36097</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="2">Write 5 to *<a href="32882.html">EnemiesAvailable</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36099"></span>36099</td>
+<td class="instruction">LD (32882),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36102"></span>36102</td>
+<td class="instruction">LD A,6</td>
+<td class="comment-1" rowspan="2">Write 6 to *<a href="32883.html">WavesAvailable</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36104"></span>36104</td>
+<td class="instruction">LD (32883),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36107"></span>36107</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="2">Write 3 to *<a href="32884.html">EnemyShotsAvailable</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36109"></span>36109</td>
+<td class="instruction">LD (32884),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36112"></span>36112</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="4">Write 0 to *<a href="32903.html">EnemyGraphicsMemory</a>, *<a href="32804.html">GraphicsQueue_Next</a> and *<a href="32804.html#32805">GraphicsQueue_Free</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36113"></span>36113</td>
+<td class="instruction">LD (32903),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36116"></span>36116</td>
+<td class="instruction">LD (32804),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36119"></span>36119</td>
+<td class="instruction">LD (32805),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36122"></span>36122</td>
+<td class="instruction">LD (32957),A</td>
+<td class="comment-1" rowspan="2">Clear both bytes at <a href="32957.html">PowerUpsShowing</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36125"></span>36125</td>
+<td class="instruction">LD (32958),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36128"></span>36128</td>
+<td class="instruction">LD B,6</td>
+<td class="comment-1" rowspan="3">Set a counter for 6 sprites, and point <span class="register">HL</span> at the number of enemies using the first one in <a href="32482.html#32498">Sprite_Enemies</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36130"></span>36130</td>
+<td class="instruction">LD HL,32511</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36133"></span>36133</td>
+<td class="instruction">LD DE,16</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Landscape_SpriteLoop</td>
+<td class="address-2"><span id="36136"></span>36136</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="3">Mark the sprite as unused, and loop back to <a href="35899.html#36136">Clear_Landscape_SpriteLoop</a> until they're all done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36137"></span>36137</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36138"></span>36138</td>
+<td class="instruction">DJNZ <a href="35899.html#36136">Clear_Landscape_SpriteLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36140"></span>36140</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts, as these routines use the stack pointer to write data.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36141"></span>36141</td>
+<td class="instruction">CALL <a href="37318.html">Clear_EnemyPositions</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37318.html">Clear_EnemyPositions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36144"></span>36144</td>
+<td class="instruction">CALL <a href="34886.html">Create_Stars</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34886.html">Create_Stars</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36147"></span>36147</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36148"></span>36148</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="35889.html">35889</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#35899">Map</a></td>
+<td class="next">
+Next: <a href="36149.html">36149</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/8C3B.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

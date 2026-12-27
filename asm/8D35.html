@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 8D35</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 8D35. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 8D35" />
+<meta property="og:description" content="Zynaps: Routine at 8D35. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/8D35.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/8D35.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 8D35",
+"name": "Zynaps: Routine at 8D35",
+"description": "Zynaps: Routine at 8D35. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/8D35.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 8D35"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/8D35.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8C3B.html">8C3B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8d35">Map</a></td>
+<td class="next">
+Next: <a href="8D69.html">8D69</a>
+</td>
+</tr>
+</table>
+<div class="description">8D35: Start Landscape</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="AF49.html">Prepare_Landscape</a>.
+</div>
+<div class="paragraph">
+Starts drawing the landscape from the beginning. The routine at <a href="8D72.html">Draw_Landscape</a> has its own stack, so it can stop in the middle and carry on later.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_Landscape</td>
+<td class="address-2"><span id="8d35"></span>8D35</td>
+<td class="instruction">LD HL,$FDFB</td>
+<td class="comment-1" rowspan="2">Point *<a href="801A.html">LandscapeStack_Pointer</a> at a new stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d38"></span>8D38</td>
+<td class="instruction">LD ($801A),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d3b"></span>8D3B</td>
+<td class="instruction">LD HL,$8D72</td>
+<td class="comment-1" rowspan="2">Put <a href="8D72.html">Draw_Landscape</a> on it, so that's where it will start.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d3e"></span>8D3E</td>
+<td class="instruction">LD ($FDFB),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d41"></span>8D41</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Clear *<a href="8020.html">LandscapeDrawingFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d42"></span>8D42</td>
+<td class="instruction">LD ($8020),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8d45"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="A9ED.html">Interrupt_Playing</a> and <a href="AF49.html">Prepare_Landscape</a>.
+</div>
+<div class="paragraph">
+This is called regularly to draw a bit more of the landscape. It draws one block each time, until the piece is finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Continue_Landscape</td>
+<td class="address-2"><span id="8d45"></span>8D45</td>
+<td class="instruction">LD HL,$8020</td>
+<td class="comment-1" rowspan="4">Jump to <a href="8D35.html#8d60">Continue_Landscape_SwitchStack</a> if a piece is already being drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d48"></span>8D48</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d49"></span>8D49</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d4a"></span>8D4A</td>
+<td class="instruction">JR NZ,<a href="8D35.html#8d60">Continue_Landscape_SwitchStack</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d4c"></span>8D4C</td>
+<td class="instruction">LD A,($801F)</td>
+<td class="comment-1" rowspan="4">Fetch *<a href="801F.html">ColumnsScrolled</a>, and return if fewer than 10 columns have scrolled since the last piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d4f"></span>8D4F</td>
+<td class="instruction">SUB $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d51"></span>8D51</td>
+<td class="instruction">RET C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d52"></span>8D52</td>
+<td class="instruction">LD ($801F),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d55"></span>8D55</td>
+<td class="instruction">LD A,($801E)</td>
+<td class="comment-1" rowspan="3">Add 10 to *<a href="801E.html">LandscapeColumn</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d58"></span>8D58</td>
+<td class="instruction">ADD A,$10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d5a"></span>8D5A</td>
+<td class="instruction">LD ($801E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d5d"></span>8D5D</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="2">Set *<a href="8020.html">LandscapeDrawingFlag</a>, as a new piece is being drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d5f"></span>8D5F</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8d60"></span>
+<div class="comments">
+<div class="paragraph">
+The drawing code runs on its own stack, so that it can stop at any point.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Continue_Landscape_SwitchStack</td>
+<td class="address-2"><span id="8d60"></span>8D60</td>
+<td class="instruction">LD ($8018),SP</td>
+<td class="comment-1" rowspan="1">Store the stack pointer in *<a href="8018.html">MainStack_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d64"></span>8D64</td>
+<td class="instruction">LD SP,($801A)</td>
+<td class="comment-1" rowspan="1">Switch to the stack from *<a href="801A.html">LandscapeStack_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d68"></span>8D68</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return to wherever <a href="8D69.html">Pause_Landscape</a> was called.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8C3B.html">8C3B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8d35">Map</a></td>
+<td class="next">
+Next: <a href="8D69.html">8D69</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/36149.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

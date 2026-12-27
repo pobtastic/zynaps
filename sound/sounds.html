@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Sounds</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Sounds. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Sounds" />
+<meta property="og:description" content="Zynaps: Sounds. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/sound/sounds.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/sound/sounds.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Sounds",
+"name": "Zynaps: Sounds",
+"description": "Zynaps: Sounds. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/sound/sounds.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Sounds"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/sound/sounds.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Sounds">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Sounds</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#title-music">Title Music</a></li>
+<li><a href="#enemy-shot">Enemy Shot</a></li>
+<li><a href="#laser">Laser</a></li>
+<li><a href="#bomb-bounce">Bomb Bounce</a></li>
+<li><a href="#power-up-appears">Power-Up Appears</a></li>
+<li><a href="#select-power-up">Select Power-Up</a></li>
+<li><a href="#get-power-up">Get Power-Up</a></li>
+<li><a href="#explosion">Explosion</a></li>
+</ul>
+<div><span id="title-music"></span></div>
+<div class="box box-1">
+<div class="box-title">Title Music</div>
+<div class="paragraph">
+Played by <a href="../asm/B446.html">Play_TitleMusic</a> on the title screen, with two notes at once.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/title-music.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/title-music.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="enemy-shot"></span></div>
+<div class="box box-2">
+<div class="box-title">Enemy Shot</div>
+<div class="paragraph">
+Played by <a href="../asm/A0EB.html">Fire_EnemyShot</a> when an enemy fires. As with all of the sound effects, the
+gaps are where the interrupts are busy running the game.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/enemy-shot.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/enemy-shot.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="laser"></span></div>
+<div class="box box-1">
+<div class="box-title">Laser</div>
+<div class="paragraph">
+Played by <a href="../asm/9C1D.html">Fire_Laser</a> when the ship's laser fires.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/laser.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/laser.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="bomb-bounce"></span></div>
+<div class="box box-2">
+<div class="box-title">Bomb Bounce</div>
+<div class="paragraph">
+Played by <a href="../asm/9E67.html">Object_UpdateBomb</a> when a bomb bounces off the landscape.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/bomb-bounce.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/bomb-bounce.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="power-up-appears"></span></div>
+<div class="box box-1">
+<div class="box-title">Power-Up Appears</div>
+<div class="paragraph">
+Played by <a href="../asm/A2D6.html">Start_PowerUp</a> when an explosion turns into a power-up.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/power-up-appears.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/power-up-appears.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="select-power-up"></span></div>
+<div class="box box-2">
+<div class="box-title">Select Power-Up</div>
+<div class="paragraph">
+Played by <a href="../asm/A1FD.html">Object_UpdatePowerUp</a> when the ship touches a power-up, which moves the selection
+on.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/select-power-up.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/select-power-up.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="get-power-up"></span></div>
+<div class="box box-1">
+<div class="box-title">Get Power-Up</div>
+<div class="paragraph">
+Played by <a href="../asm/A1FD.html">Object_UpdatePowerUp</a> when the player gets the selected power-up, by touching one
+while fire is held down.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/get-power-up.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/get-power-up.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="explosion"></span></div>
+<div class="box box-2">
+<div class="box-title">Explosion</div>
+<div class="paragraph">
+Started by <a href="../asm/A293.html">Start_Explosion</a> when an enemy is destroyed. This one is different, as it's
+made by the drawing routines using <a href="../asm/7F7E.html">Noise_Rows_Speaker</a> instead of being a sound effect from
+<a href="../asm/7E5A.html">Data_SoundEffects</a>.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/explosion.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/explosion.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/sound/sounds.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

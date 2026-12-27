@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Game status buffer</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Game status buffer. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Game status buffer" />
+<meta property="og:description" content="Zynaps: Game status buffer. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/buffers/gbuffer.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/buffers/gbuffer.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Game status buffer",
+"name": "Zynaps: Game status buffer",
+"description": "Zynaps: Game status buffer. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/buffers/gbuffer.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/buffers/gbuffer.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="GameStatusBuffer">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<div class="map-intro"></div>
+<table class="map">
+<tr>
+<th>Address</th>
+<th class="map-length">Length</th>
+<th>Description</th>
+</tr>
+<tr>
+<td class="map-g"><span id="23552"></span><a href="../asm/23552.html">23552</a></td>
+<td class="map-length">2048</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23552.html">Landscape Tile Buffer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Where <a href="../asm/46847.html">Initialise_Data</a> puts the landscape tiles from <a href="../asm/48128.html">Graphics_LandscapeTiles</a>. Until then, the first part holds the system variables.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="25600"></span><a href="../asm/25600.html">25600</a></td>
+<td class="map-length">1024</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/25600.html">Enemy Tile Buffer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Where <a href="../asm/46847.html">Initialise_Data</a> puts the enemy tiles from <a href="../asm/50176.html">Graphics_Enemies</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32482"></span><a href="../asm/32482.html">32482</a></td>
+<td class="map-length">128</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32482.html">Enemy Sprites</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The same as <a href="../asm/32404.html">Sprite_Ship</a>, with three more bytes: the number of enemies using it, the graphic it holds (with bit 7 set until it's ready) and the memory it uses. Their graphics are made as they're needed by <a href="../asm/44198.html">Task_PrepareEnemyGraphics</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32610"></span><a href="../asm/32610.html">32610</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32610.html">Interrupt Counter</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Goes up by one on every interrupt.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32611"></span><a href="../asm/32611.html">32611</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32611.html">Rotating Bit</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+A single bit which moves along on every interrupt, for things which only happen on one in eight.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32612"></span><a href="../asm/32612.html">32612</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32612.html">Interrupt Depth</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts how many copies of <a href="../asm/43501.html">Interrupt_Playing</a> are running, as one can interrupt another.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32613"></span><a href="../asm/32613.html">32613</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32613.html">Frame Step</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts the interrupts, so that <a href="../asm/43501.html">Interrupt_Playing</a> can spread its work over several of them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32614"></span><a href="../asm/32614.html">32614</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32614.html">Interrupt Work Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the part of <a href="../asm/43501.html#43754">Interrupt_Playing_FirstPart</a> to run on this interrupt.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32616"></span><a href="../asm/32616.html">32616</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32616.html">Free Run Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The first unused entry in <a href="../asm/63488.html">LandscapeRuns</a>. Each unused entry points to the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32618"></span><a href="../asm/32618.html">32618</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32618.html">Scroll Position</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+High byte of the set of tiles to draw with. The tiles are stored at four different pixel positions, and switching between them makes the landscape scroll smoothly.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32619"></span><a href="../asm/32619.html">32619</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32619.html">Scroll Position Toggle</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The bits to flip in *<a href="../asm/32618.html">ScrollPosition</a> for the next step of the scrolling.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32620"></span><a href="../asm/32620.html">32620</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32620.html">Landscape Moved Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set to 255 if the landscape moved on this interrupt, or 0 if it didn't.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32621"></span><a href="../asm/32621.html">32621</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32621.html">Landscape Tiles Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The address of the landscape tiles, which <a href="../asm/46847.html">Initialise_Data</a> moves to <a href="../asm/23552.html">LandscapeTileBuffer</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32623"></span><a href="../asm/32623.html">32623</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32623.html">Rows Left To Draw</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down the rows of the playing area in <a href="../asm/34250.html">Draw_PlayingArea</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32624"></span><a href="../asm/32624.html">32624</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32624.html">Empty Rows</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How many rows <a href="../asm/35565.html">Scroll_Landscape</a> found with no landscape in them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32625"></span><a href="../asm/32625.html">32625</a></td>
+<td class="map-length">5</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32625.html">Random Number Seeds</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Used by <a href="../asm/34116.html">Get_RandomNumber</a> to generate random numbers.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32630"></span><a href="../asm/32630.html">32630</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32630.html">Skip Landscape Drawing Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+When bit 0 is set the landscape is scrolled without being drawn, which gets the player back to their last restart point more quickly.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32631"></span><a href="../asm/32631.html">32631</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32631.html">Panel Pulse Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down while a pulse of colour closes in on the middle of the status panel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32632"></span><a href="../asm/32632.html">32632</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32632.html">Emblem Frame</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Which frame of the two spinning emblems to show next.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32633"></span><a href="../asm/32633.html">32633</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32633.html">Emblem Colour</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The colour of the two spinning emblems.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32634"></span><a href="../asm/32634.html">32634</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32634.html">Emblem Colour Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Added to *<a href="../asm/32633.html">EmblemColour</a> to change the colour. It's either 1 or 255.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32635"></span><a href="../asm/32635.html">32635</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32635.html">Ship Explosion Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Holds 255 while the ship is in one piece. Otherwise, it counts down until the explosion has finished.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32636"></span><a href="../asm/32636.html">32636</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32636.html">Stop Request</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Why play should stop. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Value</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="left" colspan="1" rowspan="1">Keep playing</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">1</td>
+<td class="left" colspan="1" rowspan="1">The ship was destroyed</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="left" colspan="1" rowspan="1">The level is complete</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="left" colspan="1" rowspan="1">The player quit</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32637"></span><a href="../asm/32637.html">32637</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32637.html">Stop Reason</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+A copy of *<a href="../asm/32636.html">StopRequest</a>, made by the interrupt routine to tell <a href="../asm/45492.html">Play_Game</a> that play has stopped.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32638"></span><a href="../asm/32638.html">32638</a></td>
+<td class="map-length">12</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32638.html">Noise Patterns</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Makes a noise without stopping the game. Three routines switch the speaker on and off as they work, but only on interrupts where the bit shifted out of their pattern is set.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32650"></span><a href="../asm/32650.html">32650</a></td>
+<td class="map-length">12</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32650.html">Sound State</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The sound effect which is playing. The first seven bytes are copied from <a href="../asm/32346.html">Data_SoundEffects</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32662"></span><a href="../asm/32662.html">32662</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32662.html">Interrupt Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set by the interrupt routines, so that a sound effect can tell when an interrupt has happened.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32663"></span><a href="../asm/32663.html">32663</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32663.html">Current Sound</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The sound effect which is playing, or 0 if there isn't one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32664"></span><a href="../asm/32664.html">32664</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32664.html">Current Player</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Either 1 or 2.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32665"></span><a href="../asm/32665.html">32665</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32665.html">Current Player Data Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to either <a href="../asm/32668.html">Player1_Data</a> or <a href="../asm/32716.html">Player2_Data</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32667"></span><a href="../asm/32667.html">32667</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32667.html">Number Of Players</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set from the title screen by <a href="../asm/42888.html">Choose_OnePlayer</a> and <a href="../asm/42893.html">Choose_TwoPlayers</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32668"></span><a href="../asm/32668.html">32668</a></td>
+<td class="map-length">48</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32668.html">Player 1 Data</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Everything which has to be remembered for player 1. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Offset</th>
+<th colspan="1" rowspan="1">Contents</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="left" colspan="1" rowspan="1">Score, as eight BCD digits (four bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="left" colspan="1" rowspan="1">Lives left</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">5</td>
+<td class="left" colspan="1" rowspan="1">Lives lost on this level</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">6</td>
+<td class="left" colspan="1" rowspan="1">Position in the level order at <a href="../asm/32771.html">LevelOrder</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">7</td>
+<td class="left" colspan="1" rowspan="1">Selected power-up</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">8</td>
+<td class="left" colspan="1" rowspan="1">Special weapon, or 0 for none</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">9</td>
+<td class="left" colspan="1" rowspan="1">Strength of the special weapon</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">10</td>
+<td class="left" colspan="1" rowspan="1">Laser power</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">11</td>
+<td class="left" colspan="1" rowspan="1">Ship speed</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">12</td>
+<td class="left" colspan="1" rowspan="1">Extra lives awarded so far</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">13</td>
+<td class="left" colspan="1" rowspan="1">Saved copy of the level state at <a href="../asm/33239.html">LevelState</a> (35 bytes)</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32716"></span><a href="../asm/32716.html">32716</a></td>
+<td class="map-length">48</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32716.html">Player 2 Data</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The same as <a href="../asm/32668.html">Player1_Data</a>, but for player 2.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32764"></span><a href="../asm/32764.html">32764</a></td>
+<td class="map-length">4</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32764.html">Score Printing Buffer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Working copy of a score, used by <a href="../asm/42044.html">Print_Score</a> as the printing destroys it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32771"></span><a href="../asm/32771.html">32771</a></td>
+<td class="map-length">12</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32771.html">Level Order</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The order the levels are played in. The first three and the last three never change, but the six in the middle are shuffled for each new game by <a href="../asm/44983.html">Start_NewGame</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32789"></span><a href="../asm/32789.html">32789</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32789.html">Next Tile</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Where <a href="../asm/35090.html">Find_FreeTiles</a> starts looking for unused tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32790"></span><a href="../asm/32790.html">32790</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32790.html">Next Tile Position</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The place in <a href="../asm/65504.html">UsedTiles</a> for *<a href="../asm/32789.html">NextTile</a>, as the low byte of the address and the bit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32792"></span><a href="../asm/32792.html">32792</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32792.html">Main Stack Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The normal stack pointer, while <a href="../asm/36210.html">Draw_Landscape</a> is using its own.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32794"></span><a href="../asm/32794.html">32794</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32794.html">Landscape Stack Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The stack pointer for <a href="../asm/36210.html">Draw_Landscape</a>, while it's waiting.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32796"></span><a href="../asm/32796.html">32796</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32796.html">New Column Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the tiles for the next column to scroll onto the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32798"></span><a href="../asm/32798.html">32798</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32798.html">Landscape Column</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Where the next piece of the landscape will be drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32799"></span><a href="../asm/32799.html">32799</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32799.html">Columns Scrolled</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How many columns have scrolled since a piece of the landscape was last drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32800"></span><a href="../asm/32800.html">32800</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32800.html">Landscape Drawing Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set to 255 while a piece of the landscape is being drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32801"></span><a href="../asm/32801.html">32801</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32801.html">Optional Parts</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Which optional parts of the landscape pieces to draw.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32802"></span><a href="../asm/32802.html">32802</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32802.html">Collision Column Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Used to find the landscape which is behind an object.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32804"></span><a href="../asm/32804.html">32804</a></td>
+<td class="map-length">26</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32804.html">Graphics Queue</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Enemy graphics which are waiting for <a href="../asm/44198.html">Task_PrepareEnemyGraphics</a> to prepare them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32830"></span><a href="../asm/32830.html">32830</a></td>
+<td class="map-length">44</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32830.html">New Enemy</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+A template for the enemies in a new wave. <a href="../asm/37356.html">Create_EnemyWave</a> fills it in, then copies it for each one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32874"></span><a href="../asm/32874.html">32874</a></td>
+<td class="map-length">8</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32874.html">New Enemy Patterns</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The movement pattern for each enemy in a new wave.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32882"></span><a href="../asm/32882.html">32882</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32882.html">Enemies Available</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How many more enemies there's room for.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32883"></span><a href="../asm/32883.html">32883</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32883.html">Waves Available</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How many more waves there's room for.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32884"></span><a href="../asm/32884.html">32884</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32884.html">Enemy Shots Available</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How many more shots the enemies can have on-screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32885"></span><a href="../asm/32885.html">32885</a></td>
+<td class="map-length">18</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32885.html">Active Waves</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of enemies left (or 255 if it isn't in use), the bonus and the enemy type for each wave.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32903"></span><a href="../asm/32903.html">32903</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32903.html">Enemy Graphics Memory</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Has a bit set for each part of the enemy graphics memory which is in use.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32938"></span><a href="../asm/32938.html">32938</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32938.html">Print Position</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Address in the attribute buffer of the next character to print.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32940"></span><a href="../asm/32940.html">32940</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32940.html">Print Colour</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Attribute byte used for printing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32941"></span><a href="../asm/32941.html">32941</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32941.html">Print Control Code</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The last character which was printed. If it's below 32 it's a control code, which is waiting for its value.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32942"></span><a href="../asm/32942.html">32942</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32942.html">Text Colours Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The colours for <a href="../asm/42258.html">Interrupt_ColourText</a> to use, with one for each line of the picture.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32944"></span><a href="../asm/32944.html">32944</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32944.html">Text Colours Height</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How many lines of the picture <a href="../asm/42258.html">Interrupt_ColourText</a> colours in.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32945"></span><a href="../asm/32945.html">32945</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32945.html">Colour Pattern Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The pattern for <a href="../asm/42416.html">Make_TextColours</a> to use.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32953"></span><a href="../asm/32953.html">32953</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32953.html">Text Colours Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down the frames that a screen using <a href="../asm/42258.html">Interrupt_ColourText</a> has to stay up for.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32954"></span><a href="../asm/32954.html">32954</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32954.html">Laser Shots Available</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How many more laser shots the player can have on-screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32955"></span><a href="../asm/32955.html">32955</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32955.html">Enemies Hit</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Has a bit set for each enemy or enemy shot which the ship or its laser has hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32956"></span><a href="../asm/32956.html">32956</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32956.html">Power-Up Colour</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The colour of the power-ups, which changes between INK:BLACK, PAPER:BLUE, INK:BLACK, PAPER:RED and INK:BLACK, PAPER:MAGENTA on every interrupt.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32957"></span><a href="../asm/32957.html">32957</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32957.html">Power-Ups Showing</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Has a bit set for each enemy object which has turned into a power-up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32958"></span><a href="../asm/32958.html">32958</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32958.html">Explosions Showing</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Has a bit set for each enemy object which has turned into an explosion.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32959"></span><a href="../asm/32959.html">32959</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32959.html">Ship Trail Position</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Which entry of <a href="../asm/32960.html">ShipTrail</a> to use next.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32960"></span><a href="../asm/32960.html">32960</a></td>
+<td class="map-length">32</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32960.html">Ship Trail</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The last eight positions of the ship, as horizontal and vertical co-ordinates.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32992"></span><a href="../asm/32992.html">32992</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32992.html">Missile Target Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The enemy which the homing missiles are locked on to.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32994"></span><a href="../asm/32994.html">32994</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32994.html">Missile Target</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The bit for the enemy at *<a href="../asm/32992.html">MissileTarget_Pointer</a>, or 0 if there isn't a target.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32995"></span><a href="../asm/32995.html">32995</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32995.html">Enemies Hit By Missile</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Has a bit set for each enemy which the homing missile is touching.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32996"></span><a href="../asm/32996.html">32996</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32996.html">Enemies In Markers</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Has a bit set for each enemy which is inside the corner markers.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32997"></span><a href="../asm/32997.html">32997</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32997.html">Enemies Hit By Weapon</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Has a bit set for each enemy which the bombs or the seeker missile are touching.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32998"></span><a href="../asm/32998.html">32998</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32998.html">Power Down Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Each time this reaches 0 the ship loses some laser power and speed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="32999"></span><a href="../asm/32999.html">32999</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/32999.html">Enemy Fire Column</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+An enemy which reaches this column fires without leaving it to chance. It's 255 when the player isn't powerful enough for this to happen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="33000"></span><a href="../asm/33000.html">33000</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/33000.html">Enemy Fire Chance</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The higher this is, the more likely an enemy is to fire.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="33001"></span><a href="../asm/33001.html">33001</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/33001.html">Enemy Type Adjustment</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Added to the enemy type when a wave of enemies is created.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="33156"></span><a href="../asm/33156.html">33156</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/33156.html">Fire Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How long fire has been held down, or 0 if it isn't.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="33157"></span><a href="../asm/33157.html">33157</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/33157.html">Fire Changed Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set to 255 whenever fire is pressed or released.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="33158"></span><a href="../asm/33158.html">33158</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/33158.html">Direction Controls</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The directions being pressed. Bit 0 is right, bit 1 is left, bit 2 is down and bit 3 is up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="33159"></span><a href="../asm/33159.html">33159</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/33159.html">Control Flags</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Bit 0 is set if the player is using a joystick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="33160"></span><a href="../asm/33160.html">33160</a></td>
+<td class="map-length">10</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/33160.html">Defined Keys</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The port and bit of each key, for fire, up, down, left and right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="33221"></span><a href="../asm/33221.html">33221</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/33221.html">Waiting Tasks</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Each bit which is set asks <a href="../asm/44039.html">Run_WaitingTask</a> to run one of the tasks at <a href="../asm/33223.html">JumpTable_Tasks</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="33222"></span><a href="../asm/33222.html">33222</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/33222.html">Allowed Tasks</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Tasks whose bit is reset have to wait. A task uses this to stop itself being interrupted by less important ones.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="33239"></span><a href="../asm/33239.html">33239</a></td>
+<td class="map-length">35</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/33239.html">Level State</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How far the current player has got through their level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="38732"></span><a href="../asm/38732.html">38732</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/38732.html">Landing Attempts</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How many times <a href="../asm/38733.html">Movement_LandOnLandscape</a> has failed to find somewhere to put an enemy. Bit 7 is set once it's been tried in this turn, as it's slow.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="46253"></span><a href="../asm/46253.html">46253</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/46253.html">Title Music Note Length</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How long each note lasts. Only the high byte ever changes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="46895"></span><a href="../asm/46895.html">46895</a></td>
+<td class="map-length">1233</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/46895.html">Landscape Map</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Most of the landscape map, which runs from <a href="../asm/46847.html">46848</a> to <a href="../asm/48128.html">49151</a>. Each page holds two rows, with 64 colours and 64 tile numbers for each one. <a href="../asm/35899.html">Clear_Landscape</a> clears it, and <a href="../asm/36298.html">Draw_LandscapePiece</a> draws the landscape into it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="51200"></span><a href="../asm/51200.html">51200</a></td>
+<td class="map-length">6144</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/51200.html">Scrolling Tiles</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Most of the tiles made by <a href="../asm/35273.html">Make_ScrollingTile</a>, which run from <a href="../asm/48128.html">49152</a> to the end of this block. Each tile has a copy for each of its four positions. <a href="../asm/36620.html">Copy_LargeEnemy</a> uses the first half for the large enemies, once <a href="../asm/44771.html">ScriptCommand_FreezeLandscape</a> has stopped the landscape from being drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="61416"></span><a href="../asm/61416.html">61416</a></td>
+<td class="map-length">96</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/61416.html">Enemy Sprite Buffer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The end of the memory for the enemy sprites, which starts at <a href="../asm/59208.html">Graphics_StatusPanel</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="61740"></span><a href="../asm/61740.html">61740</a></td>
+<td class="map-length">576</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/61740.html">Playing Area Rows</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Everything needed to draw each of the 18 rows of the playing area, 32 bytes each. The landscape on each row is made up of runs of tiles from <a href="../asm/63488.html">LandscapeRuns</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Offset</th>
+<th colspan="1" rowspan="1">Contents</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="left" colspan="1" rowspan="1">Address of the colours in the landscape map (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="left" colspan="1" rowspan="1">Address in the attribute buffer (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="left" colspan="1" rowspan="1">Address in the screen buffer (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">6</td>
+<td class="left" colspan="1" rowspan="1">Address of the first run (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">8</td>
+<td class="left" colspan="1" rowspan="1">Number of tiles on the row</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">10</td>
+<td class="left" colspan="1" rowspan="1">Number of runs on the row</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">11</td>
+<td class="left" colspan="1" rowspan="1">Bit and address for the next tile to be removed (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">13</td>
+<td class="left" colspan="1" rowspan="1">Address of the last run (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">15</td>
+<td class="left" colspan="1" rowspan="1">The last tile which was made</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">16</td>
+<td class="left" colspan="1" rowspan="1">Bit and address for the next tile to be made (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">18</td>
+<td class="left" colspan="1" rowspan="1">Tiles left in the last run</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">19</td>
+<td class="left" colspan="1" rowspan="1">Gap since the last run</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">20</td>
+<td class="left" colspan="1" rowspan="1">Flags (bit 7 for being in a run, bit 6 for having a new tile)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">21</td>
+<td class="left" colspan="1" rowspan="1">Number of sprites on the row</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">22</td>
+<td class="left" colspan="1" rowspan="1">Address of the first sprite (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">24</td>
+<td class="left" colspan="1" rowspan="1">Speed of the star (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">26</td>
+<td class="left" colspan="1" rowspan="1">Position of the star (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">28</td>
+<td class="left" colspan="1" rowspan="1">Screen address and pixel of the star (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">30</td>
+<td class="left" colspan="1" rowspan="1">Flags and colour of the star (two bytes)</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="62316"></span><a href="../asm/62316.html">62316</a></td>
+<td class="map-length">704</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/62316.html">Objects</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Everything which moves around the screen. Each object uses 44 bytes. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Offset</th>
+<th colspan="1" rowspan="1">Contents</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="left" colspan="1" rowspan="1">Address of the sprite (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="left" colspan="1" rowspan="1">Animation frame</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">3</td>
+<td class="left" colspan="1" rowspan="1">Horizontal position (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">5</td>
+<td class="left" colspan="1" rowspan="1">Vertical position (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">7</td>
+<td class="left" colspan="1" rowspan="1">Type, which picks a routine from <a href="../asm/33018.html">JumpTable_Objects</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">8</td>
+<td class="left" colspan="1" rowspan="1">Flags (bit 7 for active, bit 5 for being on the screen)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">9</td>
+<td class="left" colspan="1" rowspan="1">Address of its entries in <a href="../asm/63020.html">SpriteDrawingEntries</a> (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">11</td>
+<td class="left" colspan="1" rowspan="1">A bit for each character row to draw</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">12</td>
+<td class="left" colspan="1" rowspan="1">Points for destroying it</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">13</td>
+<td class="left" colspan="1" rowspan="1">Hits left for an enemy, or a bit for each enemy being touched</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">14</td>
+<td class="left" colspan="1" rowspan="1">Horizontal speed (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">16</td>
+<td class="left" colspan="1" rowspan="1">Horizontal acceleration (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">18</td>
+<td class="left" colspan="1" rowspan="1">Vertical speed (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">20</td>
+<td class="left" colspan="1" rowspan="1">Vertical acceleration (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">22</td>
+<td class="left" colspan="1" rowspan="1">Direction, from 0 to 63</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">23</td>
+<td class="left" colspan="1" rowspan="1">Speed, for objects which use a direction</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">24</td>
+<td class="left" colspan="1" rowspan="1">Chance of firing</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">25</td>
+<td class="left" colspan="1" rowspan="1">Speed of its shots, and how far they can turn</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">26</td>
+<td class="left" colspan="1" rowspan="1">Entry number in <a href="../asm/32885.html">ActiveWaves</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">27</td>
+<td class="left" colspan="1" rowspan="1">Timer for the current movement command</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">28</td>
+<td class="left" colspan="1" rowspan="1">Current movement command</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">29</td>
+<td class="left" colspan="1" rowspan="1">Position in the movement pattern (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">31</td>
+<td class="left" colspan="1" rowspan="1">Repeat counter for the movement pattern</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">32</td>
+<td class="left" colspan="1" rowspan="1">How often its shots can turn</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">33</td>
+<td class="left" colspan="1" rowspan="1">How its shots are aimed</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">34</td>
+<td class="left" colspan="1" rowspan="1">How long its shots last</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">35</td>
+<td class="left" colspan="1" rowspan="1">The memory used by the sprite</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">36</td>
+<td class="left" colspan="1" rowspan="1">The object's own bit, for collisions</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">37</td>
+<td class="left" colspan="1" rowspan="1">Colour, which is in the PAPER as sprites are inverted</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">38</td>
+<td class="left" colspan="1" rowspan="1">Time left, bounces left, or the power-up in an explosion</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">39</td>
+<td class="left" colspan="1" rowspan="1">Turning timer, or the delay before an explosion</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">40</td>
+<td class="left" colspan="1" rowspan="1">How often it can turn</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">41</td>
+<td class="left" colspan="1" rowspan="1">Pointer to the object's target (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">43</td>
+<td class="left" colspan="1" rowspan="1">How far it can turn each time</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="63020"></span><a href="../asm/63020.html">63020</a></td>
+<td class="map-length">468</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/63020.html">Sprite Drawing Entries</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+One entry for each character row that an object might cover, filled in by <a href="../asm/36802.html">Place_Sprite</a> and drawn by <a href="../asm/34250.html">Draw_PlayingArea</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Offset</th>
+<th colspan="1" rowspan="1">Contents</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="left" colspan="1" rowspan="1">Address of the next entry for this object (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="left" colspan="1" rowspan="1">Address of <a href="../asm/34250.html#34307">Draw_Sprite</a>, which draws it (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="left" colspan="1" rowspan="1">Address of the graphics (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">6</td>
+<td class="left" colspan="1" rowspan="1">Colour and width (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">8</td>
+<td class="left" colspan="1" rowspan="1">Screen column and size of each column (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">10</td>
+<td class="left" colspan="1" rowspan="1">Address of the next sprite on the same row (two bytes)</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="63488"></span><a href="../asm/63488.html">63488</a></td>
+<td class="map-length">768</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/63488.html">Landscape Runs</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Room for 96 runs of up to four landscape tiles, eight bytes each. <a href="../asm/35899.html">Clear_Landscape</a> sets this up. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Offset</th>
+<th colspan="1" rowspan="1">Contents</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="left" colspan="1" rowspan="1">Address of the routine to draw it (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="left" colspan="1" rowspan="1">First tile</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">3</td>
+<td class="left" colspan="1" rowspan="1">Gap before the run</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="left" colspan="1" rowspan="1">Address of the next run (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">6</td>
+<td class="left" colspan="1" rowspan="1">Number of tiles</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="64256"></span><a href="../asm/64256.html">64256</a></td>
+<td class="map-length">256</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/64256.html">Mirrored Bytes</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Every byte written backwards, used to draw mirrored graphics. <a href="../asm/35899.html">Clear_Landscape</a> sets this up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="64512"></span><a href="../asm/64512.html">64512</a></td>
+<td class="map-length">256</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/64512.html">Enemy Columns</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Four bytes for each column, with a bit set for each enemy or enemy shot which is there. <a href="../asm/42629.html">Prepare_TextScreen</a> also uses this for the colours of the text, when the game isn't being played.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="64768"></span><a href="../asm/64768.html">64768</a></td>
+<td class="map-length">253</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/64768.html">Enemy Rows</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Eight bytes for each row, with a bit set for each enemy or enemy shot which is there. The end of this page is the stack for <a href="../asm/36210.html">Draw_Landscape</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65021"></span><a href="../asm/65021.html">65021</a></td>
+<td class="map-length">3</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65021.html">Interrupt Jump</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Every interrupt comes here. <a href="../asm/34070.html">SetUp_Interrupts</a> replaces this with a jump instruction, and the address is changed to choose between the interrupt routines. Until then, it holds part of the loader.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65024"></span><a href="../asm/65024.html">65024</a></td>
+<td class="map-length">257</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65024.html">Interrupt Vector Table</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Filled with 253 by <a href="../asm/34070.html">SetUp_Interrupts</a>, so that every interrupt goes to <a href="../asm/65021.html">Interrupt_Jump</a>. Until then, it holds part of the loader.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65495"></span><a href="../asm/65495.html">65495</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65495.html">Safe Ship Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+If this wasn't 0 then <a href="../asm/39515.html">Object_UpdateShip</a> would never destroy the ship, but nothing in the game changes it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65496"></span><a href="../asm/65496.html">65496</a></td>
+<td class="map-length">8</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65496.html">Current Landscape Colours</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The set of colours from <a href="../asm/29353.html">Data_LandscapeColours</a> which is being used to draw the landscape.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="65504"></span><a href="../asm/65504.html">65504</a></td>
+<td class="map-length">32</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65504.html">Used Tiles</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Has a bit for each of the 256 scrolling tiles, which is set while the tile is being used. Bit 0 of each byte covers the first 32 tiles, bit 1 covers the next 32 and so on.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../buffers/gbuffer.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

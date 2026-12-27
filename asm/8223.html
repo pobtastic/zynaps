@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Data at 8223</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Data at 8223. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Data at 8223" />
+<meta property="og:description" content="Zynaps: Data at 8223. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/8223.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/8223.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Data at 8223",
+"name": "Zynaps: Data at 8223",
+"description": "Zynaps: Data at 8223. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/8223.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 8223"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/8223.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="81FF.html">81FF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8223">Map</a></td>
+<td class="next">
+Next: <a href="8231.html">8231</a>
+</td>
+</tr>
+</table>
+<div class="description">8223: Jump Table: Level Script Conditions</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The routine for each condition in the level scripts.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">JumpTable_LevelScriptConditions</td>
+<td class="address-1"><span id="8223"></span>8223</td>
+<td class="instruction">DEFW <a href="AE0C.html">ScriptCondition_Always</a></td>
+<td class="comment-1" rowspan="1">Always.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8225"></span>8225</td>
+<td class="instruction">DEFW <a href="AE0E.html">ScriptCondition_Zero</a></td>
+<td class="comment-1" rowspan="1">Zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8227"></span>8227</td>
+<td class="instruction">DEFW <a href="AE13.html">ScriptCondition_NotZero</a></td>
+<td class="comment-1" rowspan="1">Not zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8229"></span>8229</td>
+<td class="instruction">DEFW <a href="AE22.html">ScriptCondition_Carry</a></td>
+<td class="comment-1" rowspan="1">Carry.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="822b"></span>822B</td>
+<td class="instruction">DEFW <a href="AE24.html">ScriptCondition_NoCarry</a></td>
+<td class="comment-1" rowspan="1">No carry.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="822d"></span>822D</td>
+<td class="instruction">DEFW <a href="AE18.html">ScriptCondition_Positive</a></td>
+<td class="comment-1" rowspan="1">Positive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="822f"></span>822F</td>
+<td class="instruction">DEFW <a href="AE1D.html">ScriptCondition_Negative</a></td>
+<td class="comment-1" rowspan="1">Negative.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="81FF.html">81FF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8223">Map</a></td>
+<td class="next">
+Next: <a href="8231.html">8231</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/33315.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

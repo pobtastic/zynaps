@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 974D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 974D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 974D" />
+<meta property="og:description" content="Zynaps: Routine at 974D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/974D.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/974D.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 974D",
+"name": "Zynaps: Routine at 974D",
+"description": "Zynaps: Routine at 974D. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/974D.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 974D"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/974D.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="974C.html">974C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#974d">Map</a></td>
+<td class="next">
+Next: <a href="97B3.html">97B3</a>
+</td>
+</tr>
+</table>
+<div class="description">974D: Movement: Land On Landscape</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Puts an enemy on a flat piece of the landscape. If there isn't one it tries again next time, and gives up after eight attempts.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Pointer to the enemy</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_LandOnLandscape</td>
+<td class="address-2"><span id="974d"></span>974D</td>
+<td class="instruction">LD HL,$974C</td>
+<td class="comment-1" rowspan="3">Jump to <a href="974D.html#97a9">Movement_LandOnLandscape_GiveUp</a> if another enemy has already tried in this turn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9750"></span>9750</td>
+<td class="instruction">BIT 7,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9752"></span>9752</td>
+<td class="instruction">JR NZ,<a href="974D.html#97a9">Movement_LandOnLandscape_GiveUp</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9754"></span>9754</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="5">Clear the attempts, and jump to <a href="974D.html#97a9">Movement_LandOnLandscape_GiveUp</a> if this is the eighth one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9755"></span>9755</td>
+<td class="instruction">LD (HL),$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9757"></span>9757</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9758"></span>9758</td>
+<td class="instruction">CP $08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="975a"></span>975A</td>
+<td class="instruction">JR Z,<a href="974D.html#97a9">Movement_LandOnLandscape_GiveUp</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="975c"></span>975C</td>
+<td class="instruction">OR %10000000</td>
+<td class="comment-1" rowspan="1">Set bit 7, as it's been tried in this turn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="975e"></span>975E</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Write the number of attempts to *<a href="974C.html">LandingAttempts</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="975f"></span>975F</td>
+<td class="instruction">LD (IY+$05),$E0</td>
+<td class="comment-1" rowspan="1">Line the enemy up with the bottom of a character row.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9763"></span>
+<div class="comments">
+<div class="paragraph">
+Start by moving out of any landscape which is at the top.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_LandOnLandscape_FindSpace</td>
+<td class="address-2"><span id="9763"></span>9763</td>
+<td class="instruction">LD A,(IY+$06)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="974D.html#97ad">Movement_LandOnLandscape_TryAgain</a> if it's reached the bottom.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9766"></span>9766</td>
+<td class="instruction">CP $0F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9768"></span>9768</td>
+<td class="instruction">JR Z,<a href="974D.html#97ad">Movement_LandOnLandscape_TryAgain</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="976a"></span>976A</td>
+<td class="instruction">CALL <a href="99D5.html">Test_Landscape_SixBlocks</a></td>
+<td class="comment-1" rowspan="2">Call <a href="99D5.html">Test_Landscape_SixBlocks</a>, and jump to <a href="974D.html#9774">Movement_LandOnLandscape_FindGround</a> if the enemy isn't touching the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="976d"></span>976D</td>
+<td class="instruction">JR NC,<a href="974D.html#9774">Movement_LandOnLandscape_FindGround</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="976f"></span>976F</td>
+<td class="instruction">INC (IY+$06)</td>
+<td class="comment-1" rowspan="2">Move down a row and jump to <a href="974D.html#9763">Movement_LandOnLandscape_FindSpace</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9772"></span>9772</td>
+<td class="instruction">JR <a href="974D.html#9763">Movement_LandOnLandscape_FindSpace</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9774"></span>
+<div class="comments">
+<div class="paragraph">
+Now keep going down until there's some landscape underneath.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_LandOnLandscape_FindGround</td>
+<td class="address-2"><span id="9774"></span>9774</td>
+<td class="instruction">LD A,(IY+$06)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="974D.html#97ad">Movement_LandOnLandscape_TryAgain</a> if it's reached the bottom.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9777"></span>9777</td>
+<td class="instruction">CP $0F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9779"></span>9779</td>
+<td class="instruction">JR Z,<a href="974D.html#97ad">Movement_LandOnLandscape_TryAgain</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="977b"></span>977B</td>
+<td class="instruction">INC (IY+$06)</td>
+<td class="comment-1" rowspan="1">Move down a row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="977e"></span>977E</td>
+<td class="instruction">CALL <a href="99FF.html">Get_LandscapeAddress</a></td>
+<td class="comment-1" rowspan="3">Call <a href="99FF.html">Get_LandscapeAddress</a>, and point <span class="register">HL</span> at the tile to the left of the enemy, two rows further down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9781"></span>9781</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9782"></span>9782</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9783"></span>9783</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Start without any tiles.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9784"></span>9784</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9785"></span>9785</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="2">Set a bit if there's a tile here.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9786"></span>9786</td>
+<td class="instruction">RL C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9788"></span>9788</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="3">Do the same for the second tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9789"></span>9789</td>
+<td class="instruction">CP (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="978a"></span>978A</td>
+<td class="instruction">RL C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="978c"></span>978C</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="3">Do the same for the third tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="978d"></span>978D</td>
+<td class="instruction">CP (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="978e"></span>978E</td>
+<td class="instruction">RL C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9790"></span>9790</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="3">Do the same for the fourth tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9791"></span>9791</td>
+<td class="instruction">CP (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9792"></span>9792</td>
+<td class="instruction">RL C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9794"></span>9794</td>
+<td class="instruction">OR C</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="974D.html#9774">Movement_LandOnLandscape_FindGround</a> if there aren't any tiles.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9795"></span>9795</td>
+<td class="instruction">JR Z,<a href="974D.html#9774">Movement_LandOnLandscape_FindGround</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9797"></span>9797</td>
+<td class="instruction">CP $0F</td>
+<td class="comment-1" rowspan="2">Jump to <a href="974D.html#97ad">Movement_LandOnLandscape_TryAgain</a> unless all four are there, as it isn't flat.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9799"></span>9799</td>
+<td class="instruction">JR NZ,<a href="974D.html#97ad">Movement_LandOnLandscape_TryAgain</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="979b"></span>979B</td>
+<td class="instruction">DEC (IY+$06)</td>
+<td class="comment-1" rowspan="1">Move back up a row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="979e"></span>979E</td>
+<td class="instruction">LD (IY+$1B),$01</td>
+<td class="comment-1" rowspan="1">Set the timer to one turn, so that the next command follows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97a2"></span>97A2</td>
+<td class="instruction">LD HL,$974C</td>
+<td class="comment-1" rowspan="2">Clear the attempts for the next enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97a5"></span>97A5</td>
+<td class="instruction">LD (HL),$80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97a7"></span>97A7</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag, as that's enough for this time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97a8"></span>97A8</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="97a9"></span>
+<div class="comments">
+<div class="paragraph">
+Give up. Putting the enemy off the left-hand edge will remove it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_LandOnLandscape_GiveUp</td>
+<td class="address-2"><span id="97a9"></span>97A9</td>
+<td class="instruction">LD (IY+$04),$00</td>
+<td class="comment-1" rowspan="1">Move the enemy off the screen.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="97ad"></span>
+<div class="comments">
+<div class="paragraph">
+This attempt didn't work.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_LandOnLandscape_TryAgain</td>
+<td class="address-2"><span id="97ad"></span>97AD</td>
+<td class="instruction">LD (IY+$06),$00</td>
+<td class="comment-1" rowspan="1">Go back to the top, for the next attempt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97b1"></span>97B1</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag, as that's enough for this time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97b2"></span>97B2</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="974C.html">974C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#974d">Map</a></td>
+<td class="next">
+Next: <a href="97B3.html">97B3</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/38733.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

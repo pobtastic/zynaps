@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 44390</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 44390. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 44390" />
+<meta property="og:description" content="Zynaps: Routine at 44390. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/44390.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/44390.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 44390",
+"name": "Zynaps: Routine at 44390",
+"description": "Zynaps: Routine at 44390. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/44390.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 44390"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/44390.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44374.html">44374</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44390">Map</a></td>
+<td class="next">
+Next: <a href="44499.html">44499</a>
+</td>
+</tr>
+</table>
+<div class="description">44390: Run Level Script</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="43501.html">Interrupt_Playing</a>.
+</div>
+<div class="paragraph">
+Runs the commands in the current level's script which are due. This happens once in every group of four interrupts.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_LevelScript</td>
+<td class="address-2"><span id="44390"></span>44390</td>
+<td class="instruction">LD A,(32635)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="32635.html">ShipExplosionTimer</a> shows that the ship has been destroyed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44393"></span>44393</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44394"></span>44394</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label">Run_LevelScript_Loop</td>
+<td class="address-2"><span id="44395"></span>44395</td>
+<td class="instruction">LD A,(33249)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="44390.html#44427">Run_LevelScript_Wait</a> if *<a href="33239.html#33249">LevelScript_Delay</a> hasn't reached the delay for the next command.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44398"></span>44398</td>
+<td class="instruction">LD HL,(33240)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44401"></span>44401</td>
+<td class="instruction">CP (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44402"></span>44402</td>
+<td class="instruction">JP NZ,<a href="44390.html#44427">Run_LevelScript_Wait</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44405"></span>44405</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Reset the delay for the command after this one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44406"></span>44406</td>
+<td class="instruction">LD (33249),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44409"></span>44409</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Fetch the command and move *<a href="33239.html#33240">LevelScript_Pointer</a> past it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44410"></span>44410</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44411"></span>44411</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44412"></span>44412</td>
+<td class="instruction">LD (33240),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44415"></span>44415</td>
+<td class="instruction">CP 64</td>
+<td class="comment-1" rowspan="2">Jump to <a href="44390.html#44432">Run_LevelScript_TestCommand</a> unless this runs a routine.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44417"></span>44417</td>
+<td class="instruction">JR NC,<a href="44390.html#44432">Run_LevelScript_TestCommand</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44419"></span>44419</td>
+<td class="instruction">LD HL,33279</td>
+<td class="comment-1" rowspan="2">Call <a href="37346.html">Run_RoutineFromTable</a> to run the routine from <a href="33279.html">JumpTable_LevelScriptCommands</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44422"></span>44422</td>
+<td class="instruction">CALL <a href="37346.html">Run_RoutineFromTable</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44425"></span>44425</td>
+<td class="instruction">JR <a href="44390.html#44395">Run_LevelScript_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="44390.html#44395">Run_LevelScript_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44427"></span>
+<div class="comments">
+<div class="paragraph">
+The command isn't due yet.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_LevelScript_Wait</td>
+<td class="address-2"><span id="44427"></span>44427</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Add 1 to *<a href="33239.html#33249">LevelScript_Delay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44428"></span>44428</td>
+<td class="instruction">LD (33249),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44431"></span>44431</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44432"></span>
+<div class="comments">
+<div class="paragraph">
+The other commands are split up by their top two bits.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_LevelScript_TestCommand</td>
+<td class="address-2"><span id="44432"></span>44432</td>
+<td class="instruction">CP 128</td>
+<td class="comment-1" rowspan="2">Jump to <a href="44390.html#44470">Run_LevelScript_Jump</a> if this is a jump.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44434"></span>44434</td>
+<td class="instruction">JR C,<a href="44390.html#44470">Run_LevelScript_Jump</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44436"></span>44436</td>
+<td class="instruction">CP 192</td>
+<td class="comment-1" rowspan="2">Jump to <a href="44390.html#44486">Run_LevelScript_Enemies</a> if this creates some enemies.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44438"></span>44438</td>
+<td class="instruction">JR C,<a href="44390.html#44486">Run_LevelScript_Enemies</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44440"></span>
+<div class="comments">
+<div class="paragraph">
+This is a call, which works in the same way as in machine code.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44440"></span>44440</td>
+<td class="instruction">CALL <a href="44508.html">Get_ScriptWord</a></td>
+<td class="comment-1" rowspan="1">Call <a href="44508.html">Get_ScriptWord</a> to fetch the address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44443"></span>44443</td>
+<td class="instruction">AND %00111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-5, for the condition.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44445"></span>44445</td>
+<td class="instruction">CALL <a href="44532.html">Test_ScriptCondition</a></td>
+<td class="comment-1" rowspan="2">Call <a href="44532.html">Test_ScriptCondition</a>, and jump back to <a href="44390.html#44395">Run_LevelScript_Loop</a> if the condition isn't met.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44448"></span>44448</td>
+<td class="instruction">JR NC,<a href="44390.html#44395">Run_LevelScript_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44450"></span>44450</td>
+<td class="instruction">LD BC,(33240)</td>
+<td class="comment-1" rowspan="7">Put the current position on the script's stack, using *<a href="33239.html#33247">LevelScriptStack_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44454"></span>44454</td>
+<td class="instruction">LD HL,(33247)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44457"></span>44457</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44458"></span>44458</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44459"></span>44459</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44460"></span>44460</td>
+<td class="instruction">LD (HL),C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44461"></span>44461</td>
+<td class="instruction">LD (33247),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44464"></span>44464</td>
+<td class="instruction">LD (33240),DE</td>
+<td class="comment-1" rowspan="1">Write the new position to *<a href="33239.html#33240">LevelScript_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44468"></span>44468</td>
+<td class="instruction">JR <a href="44390.html#44395">Run_LevelScript_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="44390.html#44395">Run_LevelScript_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44470"></span>
+<div class="comments">
+<div class="paragraph">
+This is a jump.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_LevelScript_Jump</td>
+<td class="address-2"><span id="44470"></span>44470</td>
+<td class="instruction">CALL <a href="44508.html">Get_ScriptWord</a></td>
+<td class="comment-1" rowspan="1">Call <a href="44508.html">Get_ScriptWord</a> to fetch the address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44473"></span>44473</td>
+<td class="instruction">AND %00111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-5, for the condition.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44475"></span>44475</td>
+<td class="instruction">CALL <a href="44532.html">Test_ScriptCondition</a></td>
+<td class="comment-1" rowspan="2">Call <a href="44532.html">Test_ScriptCondition</a>, and jump back to <a href="44390.html#44395">Run_LevelScript_Loop</a> if the condition isn't met.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44478"></span>44478</td>
+<td class="instruction">JR NC,<a href="44390.html#44395">Run_LevelScript_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44480"></span>44480</td>
+<td class="instruction">LD (33240),DE</td>
+<td class="comment-1" rowspan="1">Write the new position to *<a href="33239.html#33240">LevelScript_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44484"></span>44484</td>
+<td class="instruction">JR <a href="44390.html#44395">Run_LevelScript_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="44390.html#44395">Run_LevelScript_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44486"></span>
+<div class="comments">
+<div class="paragraph">
+This creates some enemies.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_LevelScript_Enemies</td>
+<td class="address-2"><span id="44486"></span>44486</td>
+<td class="instruction">AND %00111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-5, for the wave number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44488"></span>44488</td>
+<td class="instruction">CALL <a href="44521.html">Get_ScriptByte</a></td>
+<td class="comment-1" rowspan="2">Call <a href="44521.html">Get_ScriptByte</a> to fetch the vertical position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44491"></span>44491</td>
+<td class="instruction">LD B,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44492"></span>44492</td>
+<td class="instruction">LD C,192</td>
+<td class="comment-1" rowspan="2">Call <a href="37356.html">Create_EnemyWave</a>, just off the right-hand edge of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44494"></span>44494</td>
+<td class="instruction">CALL <a href="37356.html">Create_EnemyWave</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44497"></span>44497</td>
+<td class="instruction">JR <a href="44390.html#44395">Run_LevelScript_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="44390.html#44395">Run_LevelScript_Loop</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44374.html">44374</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44390">Map</a></td>
+<td class="next">
+Next: <a href="44499.html">44499</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/AD66.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

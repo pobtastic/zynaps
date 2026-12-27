@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 972E</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 972E. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 972E" />
+<meta property="og:description" content="Zynaps: Routine at 972E. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/972E.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/972E.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 972E",
+"name": "Zynaps: Routine at 972E",
+"description": "Zynaps: Routine at 972E. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/972E.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 972E"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/972E.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="96E2.html">96E2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#972e">Map</a></td>
+<td class="next">
+Next: <a href="974C.html">974C</a>
+</td>
+</tr>
+</table>
+<div class="description">972E: Movement: Circle</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Accelerates towards the middle of the playing area in both directions, so that the enemy circles around it.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Pointer to the enemy</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_Circle</td>
+<td class="address-2"><span id="972e"></span>972E</td>
+<td class="instruction">LD A,(IY+$04)</td>
+<td class="comment-1" rowspan="4">Accelerate to the right if the enemy is in the left-hand half, and jump to <a href="972E.html#9739">Movement_Circle_Vertical</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9731"></span>9731</td>
+<td class="instruction">CP $20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9733"></span>9733</td>
+<td class="instruction">LD C,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9735"></span>9735</td>
+<td class="instruction">JR C,<a href="972E.html#9739">Movement_Circle_Vertical</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9737"></span>9737</td>
+<td class="instruction">LD C,$10</td>
+<td class="comment-1" rowspan="1">Otherwise, accelerate to the left.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9739"></span>
+<div class="comments">
+<div class="paragraph">
+The two directions are chosen separately.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_Circle_Vertical</td>
+<td class="address-2"><span id="9739"></span>9739</td>
+<td class="instruction">LD A,(IY+$06)</td>
+<td class="comment-1" rowspan="5">Accelerate downwards as well if it's in the top half, and jump to <a href="972E.html#9745">Movement_Circle_Accelerate</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="973c"></span>973C</td>
+<td class="instruction">CP $08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="973e"></span>973E</td>
+<td class="instruction">LD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="973f"></span>973F</td>
+<td class="instruction">LD C,$20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9741"></span>9741</td>
+<td class="instruction">JR C,<a href="972E.html#9745">Movement_Circle_Accelerate</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9743"></span>9743</td>
+<td class="instruction">LD C,$40</td>
+<td class="comment-1" rowspan="1">Otherwise, accelerate upwards.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9745"></span>
+<div class="comments">
+<div class="paragraph">
+Both of the directions have been chosen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Movement_Circle_Accelerate</td>
+<td class="address-2"><span id="9745"></span>9745</td>
+<td class="instruction">OR C</td>
+<td class="comment-1" rowspan="3">Call <a href="9529.html">Movement_Accelerate</a> with both directions.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9746"></span>9746</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9747"></span>9747</td>
+<td class="instruction">CALL <a href="9529.html">Movement_Accelerate</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="974a"></span>974A</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag, as that's enough for this time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="974b"></span>974B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="96E2.html">96E2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#972e">Map</a></td>
+<td class="next">
+Next: <a href="974C.html">974C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/38702.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

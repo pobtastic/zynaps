@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 37067</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 37067. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 37067" />
+<meta property="og:description" content="Zynaps: Routine at 37067. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/37067.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/37067.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 37067",
+"name": "Zynaps: Routine at 37067",
+"description": "Zynaps: Routine at 37067. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/37067.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 37067"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/37067.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37045.html">37045</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37067">Map</a></td>
+<td class="next">
+Next: <a href="37200.html">37200</a>
+</td>
+</tr>
+</table>
+<div class="description">37067: Mark Enemy Positions</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="43501.html">Interrupt_Playing</a>.
+</div>
+<div class="paragraph">
+Marks every column and row which the enemies and their shots are in, so that <a href="37200.html">Test_Collisions</a> can see what the player's objects are touching. Each of them has its own bit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Mark_EnemyPositions</td>
+<td class="address-2"><span id="37067"></span>37067</td>
+<td class="instruction">LD (37188),SP</td>
+<td class="comment-1" rowspan="1">Store the stack pointer in the instruction which restores it at <a href="37067.html#37187">Mark_EnemyPositions_Finish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37071"></span>37071</td>
+<td class="instruction">LD C,1</td>
+<td class="comment-1" rowspan="2">Start with bit 0, for the first enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37073"></span>37073</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37074"></span>37074</td>
+<td class="instruction">LD IY,62360</td>
+<td class="comment-1" rowspan="3">Point <span class="register">IY</span> at <a href="62316.html#62360">Object_Enemies</a>, and set a counter for 8 objects.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37078"></span>37078</td>
+<td class="instruction">LD DE,44</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37081"></span>37081</td>
+<td class="instruction">LD B,8</td>
+</tr>
+<tr>
+<td class="asm-label">Mark_EnemyPositions_Loop</td>
+<td class="address-2"><span id="37083"></span>37083</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="5">Jump to <a href="37067.html#37180">Mark_EnemyPositions_Next</a> unless the object is active and on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37084"></span>37084</td>
+<td class="instruction">BIT 7,(IY+8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37088"></span>37088</td>
+<td class="instruction">JR Z,<a href="37067.html#37180">Mark_EnemyPositions_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37090"></span>37090</td>
+<td class="instruction">BIT 5,(IY+8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37094"></span>37094</td>
+<td class="instruction">JR Z,<a href="37067.html#37180">Mark_EnemyPositions_Next</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37096"></span>
+<div class="comments">
+<div class="paragraph">
+Mark the columns first, in <a href="64512.html">EnemyColumns</a>. There are four bytes for each one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37096"></span>37096</td>
+<td class="instruction">LD SP,IY</td>
+<td class="comment-1" rowspan="3">Fetch the object's sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37098"></span>37098</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37100"></span>37100</td>
+<td class="instruction">INC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37101"></span>37101</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Fetch the horizontal position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37102"></span>37102</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37103"></span>37103</td>
+<td class="instruction">AND %11000000</td>
+<td class="comment-1" rowspan="1">Keep only bits 6-7, for the part of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37105"></span>37105</td>
+<td class="instruction">OR H</td>
+<td class="comment-1" rowspan="3">Combine it with the column to make the first position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37106"></span>37106</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37107"></span>37107</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37108"></span>37108</td>
+<td class="instruction">LD B,(IX+11)</td>
+<td class="comment-1" rowspan="2">Set a counter from the width of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37111"></span>37111</td>
+<td class="instruction">DEC B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37112"></span>37112</td>
+<td class="instruction">LD H,252</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the position, and set the distance between columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37114"></span>37114</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37115"></span>37115</td>
+<td class="instruction">LD E,4</td>
+</tr>
+<tr>
+<td class="asm-label">Mark_EnemyPositions_ColumnLoop</td>
+<td class="address-2"><span id="37117"></span>37117</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Set the object's bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37118"></span>37118</td>
+<td class="instruction">OR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37119"></span>37119</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37120"></span>37120</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="4">Move to the next column, and loop back to <a href="37067.html#37117">Mark_EnemyPositions_ColumnLoop</a> until the last one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37121"></span>37121</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37122"></span>37122</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37123"></span>37123</td>
+<td class="instruction">DJNZ <a href="37067.html#37117">Mark_EnemyPositions_ColumnLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37125"></span>37125</td>
+<td class="instruction">DEC L</td>
+<td class="comment-1" rowspan="4">Set the bit just before the end as well.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37126"></span>37126</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37127"></span>37127</td>
+<td class="instruction">OR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37128"></span>37128</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37129"></span>
+<div class="comments">
+<div class="paragraph">
+Now mark the rows in <a href="64768.html">EnemyRows</a>. There are eight bytes for each one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37129"></span>37129</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Fetch the vertical position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37130"></span>37130</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37131"></span>37131</td>
+<td class="instruction">AND %11100000</td>
+<td class="comment-1" rowspan="1">Keep only bits 5-7, for the line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37133"></span>37133</td>
+<td class="instruction">OR H</td>
+<td class="comment-1" rowspan="4">Combine it with the row to make the first position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37134"></span>37134</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37135"></span>37135</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37136"></span>37136</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37137"></span>37137</td>
+<td class="instruction">LD B,(IX+8)</td>
+<td class="comment-1" rowspan="2">Set a counter from the height of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37140"></span>37140</td>
+<td class="instruction">DEC B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37141"></span>37141</td>
+<td class="instruction">LD H,253</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the position, and set the distance between rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37143"></span>37143</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37144"></span>37144</td>
+<td class="instruction">LD E,8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37146"></span>37146</td>
+<td class="instruction">LD D,(IY+11)</td>
+<td class="comment-1" rowspan="3">Fetch the byte which says which rows are drawn, and jump to <a href="37067.html#37168">Mark_EnemyPositions_SetRow</a> if the first one is.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37149"></span>37149</td>
+<td class="instruction">SLA D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37151"></span>37151</td>
+<td class="instruction">JP C,<a href="37067.html#37168">Mark_EnemyPositions_SetRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37154"></span>37154</td>
+<td class="instruction">JR Z,<a href="37067.html#37180">Mark_EnemyPositions_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37067.html#37180">Mark_EnemyPositions_Next</a> if none of them are.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37156"></span>
+<div class="comments">
+<div class="paragraph">
+Look for the first row of the sprite which is drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Mark_EnemyPositions_SkipRow</td>
+<td class="address-2"><span id="37156"></span>37156</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="3">Skip the row, and jump to <a href="37067.html#37168">Mark_EnemyPositions_SetRow</a> if the next one is drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37157"></span>37157</td>
+<td class="instruction">SLA D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37159"></span>37159</td>
+<td class="instruction">JR C,<a href="37067.html#37168">Mark_EnemyPositions_SetRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37161"></span>37161</td>
+<td class="instruction">JP <a href="37067.html#37156">Mark_EnemyPositions_SkipRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37067.html#37156">Mark_EnemyPositions_SkipRow</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37164"></span>
+<div class="comments">
+<div class="paragraph">
+Carry on with the rest of the rows.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Mark_EnemyPositions_RowLoop</td>
+<td class="address-2"><span id="37164"></span>37164</td>
+<td class="instruction">SLA D</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37067.html#37191">Mark_EnemyPositions_EmptyRow</a> if this row isn't drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37166"></span>37166</td>
+<td class="instruction">JR NC,<a href="37067.html#37191">Mark_EnemyPositions_EmptyRow</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37168"></span>
+<div class="comments">
+<div class="paragraph">
+This row is part of the sprite.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Mark_EnemyPositions_SetRow</td>
+<td class="address-2"><span id="37168"></span>37168</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Set the object's bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37169"></span>37169</td>
+<td class="instruction">OR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37170"></span>37170</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37171"></span>37171</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="4">Move to the next row, and loop back to <a href="37067.html#37164">Mark_EnemyPositions_RowLoop</a> until the last one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37172"></span>37172</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37173"></span>37173</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37174"></span>37174</td>
+<td class="instruction">DJNZ <a href="37067.html#37164">Mark_EnemyPositions_RowLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37176"></span>
+<div class="comments">
+<div class="paragraph">
+Sprites can start partway down a row, so they cover a little of the one below.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Mark_EnemyPositions_LastRow</td>
+<td class="address-2"><span id="37176"></span>37176</td>
+<td class="instruction">DEC L</td>
+<td class="comment-1" rowspan="4">Set the bit just before the end as well.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37177"></span>37177</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37178"></span>37178</td>
+<td class="instruction">OR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37179"></span>37179</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37180"></span>
+<div class="comments">
+<div class="paragraph">
+This object is finished, or doesn't need to be marked.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Mark_EnemyPositions_Next</td>
+<td class="address-2"><span id="37180"></span>37180</td>
+<td class="instruction">RLC C</td>
+<td class="comment-1" rowspan="2">Use the next bit for the next object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37182"></span>37182</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37183"></span>37183</td>
+<td class="instruction">ADD IY,DE</td>
+<td class="comment-1" rowspan="2">Move to the next object, and loop back to <a href="37067.html#37083">Mark_EnemyPositions_Loop</a> until all of them are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37185"></span>37185</td>
+<td class="instruction">DJNZ <a href="37067.html#37083">Mark_EnemyPositions_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37187"></span>
+<div class="comments">
+<div class="paragraph">
+All of the enemies and their shots are marked.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Mark_EnemyPositions_Finish</td>
+<td class="address-1"><span id="37187"></span>37187</td>
+<td class="instruction">LD SP,0</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer. The value is written here at the start of the routine.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37190"></span>37190</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37191"></span>
+<div class="comments">
+<div class="paragraph">
+This row isn't drawn, but there might be more after it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Mark_EnemyPositions_EmptyRow</td>
+<td class="address-2"><span id="37191"></span>37191</td>
+<td class="instruction">JR Z,<a href="37067.html#37176">Mark_EnemyPositions_LastRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37067.html#37176">Mark_EnemyPositions_LastRow</a> if there aren't any more.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37193"></span>37193</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="4">Move to the next row, and loop back to <a href="37067.html#37164">Mark_EnemyPositions_RowLoop</a> until the last one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37194"></span>37194</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37195"></span>37195</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37196"></span>37196</td>
+<td class="instruction">DJNZ <a href="37067.html#37164">Mark_EnemyPositions_RowLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37198"></span>37198</td>
+<td class="instruction">JR <a href="37067.html#37176">Mark_EnemyPositions_LastRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37067.html#37176">Mark_EnemyPositions_LastRow</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37045.html">37045</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37067">Map</a></td>
+<td class="next">
+Next: <a href="37200.html">37200</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/90CB.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

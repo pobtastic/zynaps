@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at A5D1</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at A5D1. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at A5D1" />
+<meta property="og:description" content="Zynaps: Routine at A5D1. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/A5D1.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/A5D1.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at A5D1",
+"name": "Zynaps: Routine at A5D1",
+"description": "Zynaps: Routine at A5D1. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/A5D1.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at A5D1"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/A5D1.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A5B0.html">A5B0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a5d1">Map</a></td>
+<td class="next">
+Next: <a href="A623.html">A623</a>
+</td>
+</tr>
+</table>
+<div class="description">A5D1: Define Keys</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="A76F.html">Handle_TitleScreenKeys</a>.
+</div>
+<div class="paragraph">
+Lets the player choose their own keys.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Define_Keys</td>
+<td class="address-2"><span id="a5d1"></span>A5D1</td>
+<td class="instruction">CALL <a href="A685.html">Prepare_TextScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A685.html">Prepare_TextScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5d4"></span>A5D4</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="5">Set the pattern in *<a href="80B1.html">ColourPattern_Pointer</a>, and point <span class="register">DE'</span> at the colours for the first key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5d5"></span>A5D5</td>
+<td class="instruction">LD HL,$82D7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5d8"></span>A5D8</td>
+<td class="instruction">LD ($80B1),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5db"></span>A5DB</td>
+<td class="instruction">LD DE,$FC60</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5de"></span>A5DE</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5df"></span>A5DF</td>
+<td class="instruction">LD A,$0D</td>
+<td class="comment-1" rowspan="2">Call <a href="A423.html">Print_Message</a> with message 0D ("KEYBOARD DEFINITION").</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5e1"></span>A5E1</td>
+<td class="instruction">CALL <a href="A423.html">Print_Message</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5e4"></span>A5E4</td>
+<td class="instruction">LD B,$05</td>
+<td class="comment-1" rowspan="1">Set a counter for 05 keys.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5e6"></span>A5E6</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="2">Keep the message number in <span class="register">E</span>, and point <span class="register">HL</span> at <a href="8188.html">DefinedKeys</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5e7"></span>A5E7</td>
+<td class="instruction">LD HL,$8188</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a5ea"></span>
+<div class="comments">
+<div class="paragraph">
+Show the current key for each control, then replace it with the new one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Define_Keys_Loop</td>
+<td class="address-2"><span id="a5ea"></span>A5EA</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="4">Call <a href="A423.html">Print_Message</a> with the name of the next control, keeping the counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5eb"></span>A5EB</td>
+<td class="instruction">INC E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5ec"></span>A5EC</td>
+<td class="instruction">LD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5ed"></span>A5ED</td>
+<td class="instruction">CALL <a href="A423.html">Print_Message</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5f0"></span>A5F0</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="3">Fetch the port and bit of the current key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5f1"></span>A5F1</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5f2"></span>A5F2</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5f3"></span>A5F3</td>
+<td class="instruction">CALL <a href="A623.html">Print_KeyName</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A623.html">Print_KeyName</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5f6"></span>A5F6</td>
+<td class="instruction">CALL <a href="A65B.html">Get_Key</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A65B.html">Get_Key</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5f9"></span>A5F9</td>
+<td class="instruction">CALL <a href="A623.html">Print_KeyName</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A623.html">Print_KeyName</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5fc"></span>A5FC</td>
+<td class="instruction">LD A,$0A</td>
+<td class="comment-1" rowspan="2">Call <a href="A6AE.html">Wait_Frames</a> to wait for 0A frames.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a5fe"></span>A5FE</td>
+<td class="instruction">CALL <a href="A6AE.html">Wait_Frames</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a601"></span>A601</td>
+<td class="instruction">LD (HL),B</td>
+<td class="comment-1" rowspan="3">Store the bit and port of the new key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a602"></span>A602</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a603"></span>A603</td>
+<td class="instruction">LD (HL),C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a604"></span>A604</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="3">Stash the colours pointer on the stack, and set a counter for 08 lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a605"></span>A605</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a606"></span>A606</td>
+<td class="instruction">LD B,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a608"></span>A608</td>
+<td class="instruction">CALL <a href="A5B0.html">Make_TextColours</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A5B0.html">Make_TextColours</a> to show that this one is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a60b"></span>A60B</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="5">Restore the colours pointer from the stack, and move it down three rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a60c"></span>A60C</td>
+<td class="instruction">LD HL,$0018</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a60f"></span>A60F</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a610"></span>A610</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a611"></span>A611</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a612"></span>A612</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move to the next key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a613"></span>A613</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a614"></span>A614</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the counter from the stack, and loop back to <a href="A5D1.html#a5ea">Define_Keys_Loop</a> until all of the keys are defined.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a615"></span>A615</td>
+<td class="instruction">DJNZ <a href="A5D1.html#a5ea">Define_Keys_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a617"></span>A617</td>
+<td class="instruction">LD A,$64</td>
+<td class="comment-1" rowspan="2">Call <a href="A6AE.html">Wait_Frames</a> to wait for 64 frames.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a619"></span>A619</td>
+<td class="instruction">CALL <a href="A6AE.html">Wait_Frames</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a61c"></span>A61C</td>
+<td class="instruction">CALL <a href="A595.html">Finish_ColouringText</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A595.html">Finish_ColouringText</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a61f"></span>A61F</td>
+<td class="instruction">CALL <a href="858B.html">Clear_Screen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="858B.html">Clear_Screen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a622"></span>A622</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A5B0.html">A5B0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a5d1">Map</a></td>
+<td class="next">
+Next: <a href="A623.html">A623</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/42449.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

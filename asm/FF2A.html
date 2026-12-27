@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Data at FF2A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Data at FF2A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Data at FF2A" />
+<meta property="og:description" content="Zynaps: Data at FF2A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/FF2A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/FF2A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Data at FF2A",
+"name": "Zynaps: Data at FF2A",
+"description": "Zynaps: Data at FF2A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/FF2A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at FF2A"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/FF2A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="FF1C.html">FF1C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ff2a">Map</a></td>
+<td class="next">
+Next: <a href="FFD4.html">FFD4</a>
+</td>
+</tr>
+</table>
+<div class="description">FF2A: Title Music</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Each byte below C0 is a note from <a href="FF01.html">Table_TitleMusicPitches</a>. Anything from C0 upwards sets the length of the notes which follow.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Data_TitleMusic</td>
+<td class="address-1"><span id="ff2a"></span>FF2A</td>
+<td class="instruction">DEFB $C1,$07,$06,$C2,$04,$C6,$06,$C2</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff32"></span>FF32</td>
+<td class="instruction">DEFB $0B,$C4,$09,$C1,$09,$06,$C2,$01</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff3a"></span>FF3A</td>
+<td class="instruction">DEFB $C6,$06,$C2,$0E,$C4,$0D,$C1,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff42"></span>FF42</td>
+<td class="instruction">DEFB $0E,$C2,$0D,$10,$C8,$0B,$C2,$0D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff4a"></span>FF4A</td>
+<td class="instruction">DEFB $C1,$0E,$0C,$C2,$0B,$0C,$0C,$0B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff52"></span>FF52</td>
+<td class="instruction">DEFB $0B,$09,$09,$C1,$0E,$0C,$C2,$0B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff5a"></span>FF5A</td>
+<td class="instruction">DEFB $0C,$0C,$0B,$0B,$09,$09</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff60"></span>FF60</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label">Data_TitleMusic_SecondPhrase</td>
+<td class="address-1"><span id="ff61"></span>FF61</td>
+<td class="instruction">DEFB $C2,$12,$0E,$0B,$0E,$12,$0E,$0B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff69"></span>FF69</td>
+<td class="instruction">DEFB $0E,$13,$10,$0B,$10,$13,$10,$0B</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff71"></span>FF71</td>
+<td class="instruction">DEFB $10,$15,$12,$0D,$12,$15,$12,$0D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff79"></span>FF79</td>
+<td class="instruction">DEFB $12,$17,$12,$0E,$12,$17,$12,$0E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff81"></span>FF81</td>
+<td class="instruction">DEFB $12,$19,$14,$11,$14,$19,$14,$11</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff89"></span>FF89</td>
+<td class="instruction">DEFB $14,$0E,$0E,$0D,$0D,$0B,$0B,$09</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff91"></span>FF91</td>
+<td class="instruction">DEFB $09,$CA,$0D,$C2,$0B,$09,$0B,$C8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff99"></span>FF99</td>
+<td class="instruction">DEFB $0D,$0D</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff9b"></span>FF9B</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label">Data_TitleMusic_ThirdPhrase</td>
+<td class="address-1"><span id="ff9c"></span>FF9C</td>
+<td class="instruction">DEFB $C1,$12,$10,$0E,$10,$17,$10,$0E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ffa4"></span>FFA4</td>
+<td class="instruction">DEFB $10,$12,$10,$0E,$10,$17,$10,$0E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ffac"></span>FFAC</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ffad"></span>FFAD</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label">Data_TitleMusic_FourthPhrase</td>
+<td class="address-1"><span id="ffae"></span>FFAE</td>
+<td class="instruction">DEFB $C2,$06,$04,$02,$04,$0D,$0B,$0A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ffb6"></span>FFB6</td>
+<td class="instruction">DEFB $0D,$0B,$06,$0B,$0D,$10,$0E,$10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ffbe"></span>FFBE</td>
+<td class="instruction">DEFB $13,$0D,$06,$0B,$13,$12,$11,$0E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ffc6"></span>FFC6</td>
+<td class="instruction">DEFB $0D,$C4,$02,$02,$02,$02,$C6,$0E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ffce"></span>FFCE</td>
+<td class="instruction">DEFB $C1,$02,$0E,$CA,$02</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ffd3"></span>FFD3</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="FF1C.html">FF1C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ff2a">Map</a></td>
+<td class="next">
+Next: <a href="FFD4.html">FFD4</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/65322.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

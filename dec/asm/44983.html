@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 44983</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 44983. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 44983" />
+<meta property="og:description" content="Zynaps: Routine at 44983. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/44983.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/44983.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 44983",
+"name": "Zynaps: Routine at 44983",
+"description": "Zynaps: Routine at 44983. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/44983.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 44983"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/44983.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44976.html">44976</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44983">Map</a></td>
+<td class="next">
+Next: <a href="45091.html">45091</a>
+</td>
+</tr>
+</table>
+<div class="description">44983: Start New Game</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="45568.html">Main_Loop</a>.
+</div>
+<div class="paragraph">
+Resets both players, and shuffles the order of the levels.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_NewGame</td>
+<td class="address-2"><span id="44983"></span>44983</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="32664.html">CurrentPlayer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44985"></span>44985</td>
+<td class="instruction">LD (32664),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44988"></span>44988</td>
+<td class="instruction">LD HL,32668</td>
+<td class="comment-1" rowspan="2">Point *<a href="32665.html">CurrentPlayerData_Pointer</a> at <a href="32668.html">Player1_Data</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44991"></span>44991</td>
+<td class="instruction">LD (32665),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44994"></span>44994</td>
+<td class="instruction">LD HL,32668</td>
+<td class="comment-1" rowspan="5">Clear all 96 bytes of <a href="32668.html">Player1_Data</a> and <a href="32716.html">Player2_Data</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44997"></span>44997</td>
+<td class="instruction">LD DE,32669</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45000"></span>45000</td>
+<td class="instruction">LD BC,95</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45003"></span>45003</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45005"></span>45005</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45007"></span>45007</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="2">Give player 1 2 lives, as well as the one they're about to use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45009"></span>45009</td>
+<td class="instruction">LD (32672),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45012"></span>
+<div class="comments">
+<div class="paragraph">
+Player 2 gets one more, because <a href="45385.html">Start_NextTurn</a> takes a life when it changes to them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45012"></span>45012</td>
+<td class="instruction">LD A,(32667)</td>
+<td class="comment-1" rowspan="2">Set the carry flag if this is a one player game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45015"></span>45015</td>
+<td class="instruction">CP 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45017"></span>45017</td>
+<td class="instruction">SBC A,A</td>
+<td class="comment-1" rowspan="2">Set every bit of <span class="register">A</span> in a two player game, or none in a one player game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45018"></span>45018</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45019"></span>45019</td>
+<td class="instruction">AND %00000011</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1, which gives either 3 or 0 lives.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45021"></span>45021</td>
+<td class="instruction">LD (32720),A</td>
+<td class="comment-1" rowspan="1">Write the result to player 2's lives at *<a href="32716.html#32720">32720</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45024"></span>45024</td>
+<td class="instruction">LD A,64</td>
+<td class="comment-1" rowspan="3">Write 64 to both players' speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45026"></span>45026</td>
+<td class="instruction">LD (32679),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45029"></span>45029</td>
+<td class="instruction">LD (32727),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45032"></span>45032</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="3">Write 1 to both players' laser power.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45034"></span>45034</td>
+<td class="instruction">LD (32678),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45037"></span>45037</td>
+<td class="instruction">LD (32726),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45040"></span>45040</td>
+<td class="instruction">LD IX,32668</td>
+<td class="comment-1" rowspan="2">Call <a href="45154.html">Load_Level</a> for player 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45044"></span>45044</td>
+<td class="instruction">CALL <a href="45154.html">Load_Level</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45047"></span>45047</td>
+<td class="instruction">LD IX,32716</td>
+<td class="comment-1" rowspan="2">Call <a href="45154.html">Load_Level</a> for player 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45051"></span>45051</td>
+<td class="instruction">CALL <a href="45154.html">Load_Level</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45054"></span>
+<div class="comments">
+<div class="paragraph">
+Fill the middle of the level order with the numbers 3 to 8 at random, without using any of them twice.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45054"></span>45054</td>
+<td class="instruction">LD DE,32774</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="32771.html#32774">LevelOrder_Shuffled</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45057"></span>45057</td>
+<td class="instruction">LD C,1</td>
+<td class="comment-1" rowspan="1">Set how many entries to compare, starting with 1.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45059"></span>
+<div class="comments">
+<div class="paragraph">
+Keep trying random numbers until there's one which hasn't been used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Shuffle_Levels</td>
+<td class="address-2"><span id="45059"></span>45059</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Clear the entry, so that it can't match the new number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45060"></span>45060</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45061"></span>45061</td>
+<td class="instruction">CALL <a href="34116.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34116.html">Get_RandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45064"></span>45064</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45066"></span>45066</td>
+<td class="instruction">CP 6</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="44983.html#45059">Shuffle_Levels</a> to try again if the number is 6 or higher.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45068"></span>45068</td>
+<td class="instruction">JR NC,<a href="44983.html#45059">Shuffle_Levels</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45070"></span>45070</td>
+<td class="instruction">ADD A,3</td>
+<td class="comment-1" rowspan="1">Add 3, to skip the first three levels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45072"></span>45072</td>
+<td class="instruction">LD B,C</td>
+<td class="comment-1" rowspan="2">Set a counter for the entries so far, and point <span class="register">HL</span> at <a href="32771.html#32774">LevelOrder_Shuffled</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45073"></span>45073</td>
+<td class="instruction">LD HL,32774</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45076"></span>
+<div class="comments">
+<div class="paragraph">
+Look at all of the levels which have been chosen so far.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Shuffle_Levels_Compare</td>
+<td class="address-2"><span id="45076"></span>45076</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="44983.html#45059">Shuffle_Levels</a> to try again if this level has been used already.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45077"></span>45077</td>
+<td class="instruction">JR Z,<a href="44983.html#45059">Shuffle_Levels</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45079"></span>45079</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move to the next entry, and loop back to <a href="44983.html#45076">Shuffle_Levels_Compare</a> until they've all been compared.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45080"></span>45080</td>
+<td class="instruction">DJNZ <a href="44983.html#45076">Shuffle_Levels_Compare</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45082"></span>45082</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="3">Store the level, and move to the next entry.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45083"></span>45083</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45084"></span>45084</td>
+<td class="instruction">INC C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45085"></span>45085</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="44983.html#45059">Shuffle_Levels</a> until all six levels have been chosen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45086"></span>45086</td>
+<td class="instruction">CP 7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45088"></span>45088</td>
+<td class="instruction">JR NZ,<a href="44983.html#45059">Shuffle_Levels</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45090"></span>45090</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44976.html">44976</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44983">Map</a></td>
+<td class="next">
+Next: <a href="45091.html">45091</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/AFB7.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

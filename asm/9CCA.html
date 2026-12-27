@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 9CCA</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 9CCA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 9CCA" />
+<meta property="og:description" content="Zynaps: Routine at 9CCA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/9CCA.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/9CCA.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 9CCA",
+"name": "Zynaps: Routine at 9CCA",
+"description": "Zynaps: Routine at 9CCA. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/9CCA.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 9CCA"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/9CCA.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9C83.html">9C83</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9cca">Map</a></td>
+<td class="next">
+Next: <a href="9CFE.html">9CFE</a>
+</td>
+</tr>
+</table>
+<div class="description">9CCA: Fire Homing Missile</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Fires a homing missile if it's locked on to an enemy.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_HomingMissile</td>
+<td class="address-2"><span id="9cca"></span>9CCA</td>
+<td class="instruction">LD A,($8184)</td>
+<td class="comment-1" rowspan="3">Return if fire isn't being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ccd"></span>9CCD</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9cce"></span>9CCE</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ccf"></span>9CCF</td>
+<td class="instruction">LD IX,$F5D4</td>
+<td class="comment-1" rowspan="3">Return if <a href="F36C.html#f5d4">Object_SpecialWeapon_First</a> is already active.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9cd3"></span>9CD3</td>
+<td class="instruction">BIT 7,(IX+$08)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9cd7"></span>9CD7</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9cd8"></span>9CD8</td>
+<td class="instruction">LD A,($80E2)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="80E2.html">MissileTarget</a> shows that there isn't a target.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9cdb"></span>9CDB</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9cdc"></span>9CDC</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9cdd"></span>9CDD</td>
+<td class="instruction">SET 7,(IX+$08)</td>
+<td class="comment-1" rowspan="1">Make the missile active.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ce1"></span>9CE1</td>
+<td class="instruction">LD HL,($80E0)</td>
+<td class="comment-1" rowspan="3">Copy the target from *<a href="80E0.html">MissileTarget_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ce4"></span>9CE4</td>
+<td class="instruction">LD (IX+$29),L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ce7"></span>9CE7</td>
+<td class="instruction">LD (IX+$2A),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9cea"></span>9CEA</td>
+<td class="instruction">LD (IX+$25),$38</td>
+<td class="comment-1" rowspan="1">Write INK:BLACK, PAPER:WHITE to its colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9cee"></span>9CEE</td>
+<td class="instruction">LD (IX+$16),$00</td>
+<td class="comment-1" rowspan="1">Point it to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9cf2"></span>9CF2</td>
+<td class="instruction">LD (IX+$26),$4B</td>
+<td class="comment-1" rowspan="1">Let it fly for 4B turns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9cf6"></span>9CF6</td>
+<td class="instruction">LD (IX+$27),$01</td>
+<td class="comment-1" rowspan="1">Let it turn straight away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9cfa"></span>9CFA</td>
+<td class="instruction">CALL <a href="9C83.html#9cb0">Set_WeaponPosition</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9C83.html#9cb0">Set_WeaponPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9cfd"></span>9CFD</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9C83.html">9C83</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9cca">Map</a></td>
+<td class="next">
+Next: <a href="9CFE.html">9CFE</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/40138.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

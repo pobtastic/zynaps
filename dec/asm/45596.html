@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 45596</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 45596. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 45596" />
+<meta property="og:description" content="Zynaps: Routine at 45596. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/45596.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/45596.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 45596",
+"name": "Zynaps: Routine at 45596",
+"description": "Zynaps: Routine at 45596. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/45596.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 45596"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/45596.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45568.html">45568</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45596">Map</a></td>
+<td class="next">
+Next: <a href="45707.html">45707</a>
+</td>
+</tr>
+</table>
+<div class="description">45596: Reset Ship</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="45091.html">Start_Life</a>.
+</div>
+<div class="paragraph">
+Puts the ship at its starting position, and sets up the special weapon if the player still has one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_Ship</td>
+<td class="address-2"><span id="45596"></span>45596</td>
+<td class="instruction">LD IY,62316</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at <a href="62316.html">Object_Ship</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45600"></span>45600</td>
+<td class="instruction">LD (IY+3),0</td>
+<td class="comment-1" rowspan="2">Set the horizontal position to 5120.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45604"></span>45604</td>
+<td class="instruction">LD (IY+4),20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45608"></span>45608</td>
+<td class="instruction">LD (IY+5),0</td>
+<td class="comment-1" rowspan="2">Set the vertical position to 2048.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45612"></span>45612</td>
+<td class="instruction">LD (IY+6),8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45616"></span>45616</td>
+<td class="instruction">SET 7,(IY+8)</td>
+<td class="comment-1" rowspan="1">Make the ship active.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45620"></span>45620</td>
+<td class="instruction">LD (IY+37),104</td>
+<td class="comment-1" rowspan="1">Write 104 to the ship's colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45624"></span>45624</td>
+<td class="instruction">LD A,32</td>
+<td class="comment-1" rowspan="4">Set the horizontal acceleration to 32, and the vertical acceleration to 64.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45626"></span>45626</td>
+<td class="instruction">LD (62332),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45629"></span>45629</td>
+<td class="instruction">LD A,64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45631"></span>45631</td>
+<td class="instruction">LD (62336),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45634"></span>45634</td>
+<td class="instruction">LD IY,62976</td>
+<td class="comment-1" rowspan="2">Make <a href="62316.html#62976">Object_CornerMarkers</a> (the corner markers) inactive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45638"></span>45638</td>
+<td class="instruction">RES 7,(IY+8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45642"></span>45642</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="32959.html">ShipTrail_Position</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45643"></span>45643</td>
+<td class="instruction">LD (32959),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45646"></span>
+<div class="comments">
+<div class="paragraph">
+Fill the whole trail with the starting position. The stack is the quickest way to do this, but an interrupt would overwrite it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45646"></span>45646</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45647"></span>45647</td>
+<td class="instruction">LD (45667),SP</td>
+<td class="comment-1" rowspan="1">Store the stack pointer in the instruction which restores it at <a href="45596.html#45666">Reset_Ship_RestoreStack</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45651"></span>45651</td>
+<td class="instruction">LD SP,32992</td>
+<td class="comment-1" rowspan="1">Point the stack pointer at the end of <a href="32960.html">ShipTrail</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45654"></span>45654</td>
+<td class="instruction">LD HL,5120</td>
+<td class="comment-1" rowspan="2">Load the starting position into <span class="register">HL</span> and <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45657"></span>45657</td>
+<td class="instruction">LD DE,2048</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45660"></span>45660</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">Set a counter for 8 positions.</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_Ship_TrailLoop</td>
+<td class="address-2"><span id="45662"></span>45662</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="3">Write the position, and loop back to <a href="45596.html#45662">Reset_Ship_TrailLoop</a> until the trail is full.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45663"></span>45663</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45664"></span>45664</td>
+<td class="instruction">DJNZ <a href="45596.html#45662">Reset_Ship_TrailLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45666"></span>
+<div class="comments">
+<div class="paragraph">
+The whole trail is at the ship's starting position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_Ship_RestoreStack</td>
+<td class="address-1"><span id="45666"></span>45666</td>
+<td class="instruction">LD SP,0</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer. The value is written here by the instruction at <a href="45596.html#45647">45647</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45669"></span>45669</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45670"></span>45670</td>
+<td class="instruction">LD IY,62932</td>
+<td class="comment-1" rowspan="2">Make <a href="62316.html#62932">Object_SpecialWeapon_First</a> inactive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45674"></span>45674</td>
+<td class="instruction">RES 7,(IY+8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45678"></span>45678</td>
+<td class="instruction">LD IY,62888</td>
+<td class="comment-1" rowspan="2">Make <a href="62316.html#62888">Object_SpecialWeapon_Second</a> inactive.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45682"></span>45682</td>
+<td class="instruction">RES 7,(IY+8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45686"></span>45686</td>
+<td class="instruction">LD IX,(32665)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the current player's data.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45690"></span>45690</td>
+<td class="instruction">LD A,(IX+8)</td>
+<td class="comment-1" rowspan="3">Return if the player doesn't have a special weapon.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45693"></span>45693</td>
+<td class="instruction">CP 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45695"></span>45695</td>
+<td class="instruction">RET C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45696"></span>
+<div class="comments">
+<div class="paragraph">
+The routines which give the player a special weapon also set it up, so run the right one again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45696"></span>45696</td>
+<td class="instruction">LD (IX+8),0</td>
+<td class="comment-1" rowspan="1">Remove the special weapon.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45700"></span>45700</td>
+<td class="instruction">LD HL,33008</td>
+<td class="comment-1" rowspan="2">Call <a href="37346.html">Run_RoutineFromTable</a> to run the routine from <a href="33008.html">JumpTable_CollectPowerUp</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45703"></span>45703</td>
+<td class="instruction">CALL <a href="37346.html">Run_RoutineFromTable</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45706"></span>45706</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45568.html">45568</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45596">Map</a></td>
+<td class="next">
+Next: <a href="45707.html">45707</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/B21C.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

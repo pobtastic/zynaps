@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at A489</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at A489. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at A489" />
+<meta property="og:description" content="Zynaps: Routine at A489. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/A489.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/A489.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at A489",
+"name": "Zynaps: Routine at A489",
+"description": "Zynaps: Routine at A489. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/A489.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at A489"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/A489.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A43C.html">A43C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a489">Map</a></td>
+<td class="next">
+Next: <a href="A4AE.html">A4AE</a>
+</td>
+</tr>
+</table>
+<div class="description">A489: Add Points</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="994E.html">Count_DestroyedEnemy</a>, <a href="9F88.html">Object_UpdateEnemy</a>, <a href="9FC8.html">Object_UpdateTargetEnemy</a>, <a href="A03E.html">Object_UpdateLargeEnemy</a> and <a href="A1FD.html">Object_UpdatePowerUp</a>.
+</div>
+<div class="paragraph">
+Adds some points to the current player's score.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Award number from <a href="8231.html">Table_Points</a></td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Add_Points</td>
+<td class="address-2"><span id="a489"></span>A489</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="6">Point <span class="register">HL</span> at the last byte of the points in <a href="8231.html">Table_Points</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a48a"></span>A48A</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a48b"></span>A48B</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a48c"></span>A48C</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a48e"></span>A48E</td>
+<td class="instruction">LD HL,$8234</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a491"></span>A491</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a492"></span>A492</td>
+<td class="instruction">LD DE,$7F9F</td>
+<td class="comment-1" rowspan="5">Point <span class="register">DE</span> at the last byte of the current player's score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a495"></span>A495</td>
+<td class="instruction">LD A,($7F98)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a498"></span>A498</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a499"></span>A499</td>
+<td class="instruction">JR Z,<a href="A489.html#a49e">Add_Points_Start</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a49b"></span>A49B</td>
+<td class="instruction">LD DE,$7FCF</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a49e"></span>
+<div class="comments">
+<div class="paragraph">
+The right player has been found, so add the points from the last pair of digits to the first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Add_Points_Start</td>
+<td class="address-2"><span id="a49e"></span>A49E</td>
+<td class="instruction">LD B,$04</td>
+<td class="comment-1" rowspan="1">Set a counter for 04 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label">Add_Points_Loop</td>
+<td class="address-2"><span id="a4a0"></span>A4A0</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="7">Add the pair of digits, and loop back to <a href="A489.html#a4a0">Add_Points_Loop</a> until the whole score is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4a1"></span>A4A1</td>
+<td class="instruction">ADC A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4a2"></span>A4A2</td>
+<td class="instruction">DAA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4a3"></span>A4A3</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4a4"></span>A4A4</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4a5"></span>A4A5</td>
+<td class="instruction">DEC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4a6"></span>A4A6</td>
+<td class="instruction">DJNZ <a href="A489.html#a4a0">Add_Points_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4a8"></span>A4A8</td>
+<td class="instruction">LD HL,$81C5</td>
+<td class="comment-1" rowspan="2">Set bit 1 of *<a href="81C5.html">WaitingTasks</a>, to show the new score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4ab"></span>A4AB</td>
+<td class="instruction">SET 1,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a4ad"></span>A4AD</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A43C.html">A43C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a489">Map</a></td>
+<td class="next">
+Next: <a href="A4AE.html">A4AE</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/42121.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

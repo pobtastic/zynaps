@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Game status buffer entry at F62C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Game status buffer entry at F62C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Game status buffer entry at F62C" />
+<meta property="og:description" content="Zynaps: Game status buffer entry at F62C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/F62C.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/F62C.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Game status buffer entry at F62C",
+"name": "Zynaps: Game status buffer entry at F62C",
+"description": "Zynaps: Game status buffer entry at F62C. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/F62C.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at F62C"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/F62C.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F36C.html">F36C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#f62c">Map</a></td>
+<td class="next">
+Next: <a href="F800.html">F800</a>
+</td>
+</tr>
+</table>
+<div class="description">F62C: Sprite Drawing Entries</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+One entry for each character row that an object might cover, filled in by <a href="8FC2.html">Place_Sprite</a> and drawn by <a href="85CA.html">Draw_PlayingArea</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Offset</th>
+<th colspan="1" rowspan="1">Contents</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">00</td>
+<td class="left" colspan="1" rowspan="1">Address of the next entry for this object (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">02</td>
+<td class="left" colspan="1" rowspan="1">Address of <a href="85CA.html#8603">Draw_Sprite</a>, which draws it (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">04</td>
+<td class="left" colspan="1" rowspan="1">Address of the graphics (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">06</td>
+<td class="left" colspan="1" rowspan="1">Colour and width (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">08</td>
+<td class="left" colspan="1" rowspan="1">Screen column and size of each column (two bytes)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0A</td>
+<td class="left" colspan="1" rowspan="1">Address of the next sprite on the same row (two bytes)</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SpriteDrawingEntries</td>
+<td class="address-1"><span id="f62c"></span>F62C</td>
+<td class="instruction">DEFW <a href="F62C.html#f638">$F638</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f638"></span>F638</td>
+<td class="instruction">DEFW <a href="F62C.html#f644">$F644</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f644"></span>F644</td>
+<td class="instruction">DEFW <a href="F62C.html#f650">$F650</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f650"></span>F650</td>
+<td class="instruction">DEFW <a href="F62C.html#f65c">$F65C</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f65c"></span>F65C</td>
+<td class="instruction">DEFW <a href="F62C.html#f668">$F668</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f668"></span>F668</td>
+<td class="instruction">DEFW <a href="F62C.html#f704">$F704</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f674"></span>F674</td>
+<td class="instruction">DEFW <a href="F62C.html#f680">$F680</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f680"></span>F680</td>
+<td class="instruction">DEFW <a href="F62C.html#f68c">$F68C</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f68c"></span>F68C</td>
+<td class="instruction">DEFW <a href="F62C.html#f704">$F704</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f698"></span>F698</td>
+<td class="instruction">DEFW <a href="F62C.html#f6a4">$F6A4</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f6a4"></span>F6A4</td>
+<td class="instruction">DEFW <a href="F62C.html#f6b0">$F6B0</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f6b0"></span>F6B0</td>
+<td class="instruction">DEFW <a href="F62C.html#f704">$F704</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f6bc"></span>F6BC</td>
+<td class="instruction">DEFW <a href="F62C.html#f6c8">$F6C8</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f6c8"></span>F6C8</td>
+<td class="instruction">DEFW <a href="F62C.html#f6d4">$F6D4</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f6d4"></span>F6D4</td>
+<td class="instruction">DEFW <a href="F62C.html#f704">$F704</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f6e0"></span>F6E0</td>
+<td class="instruction">DEFW <a href="F62C.html#f6ec">$F6EC</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f6ec"></span>F6EC</td>
+<td class="instruction">DEFW <a href="F62C.html#f6f8">$F6F8</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f6f8"></span>F6F8</td>
+<td class="instruction">DEFW <a href="F62C.html#f704">$F704</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f704"></span>F704</td>
+<td class="instruction">DEFW <a href="F62C.html#f710">$F710</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f710"></span>F710</td>
+<td class="instruction">DEFW <a href="F62C.html#f71c">$F71C</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f71c"></span>F71C</td>
+<td class="instruction">DEFW <a href="F62C.html#f728">$F728</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f728"></span>F728</td>
+<td class="instruction">DEFW <a href="F62C.html#f734">$F734</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f734"></span>F734</td>
+<td class="instruction">DEFW <a href="F62C.html#f740">$F740</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f740"></span>F740</td>
+<td class="instruction">DEFW <a href="F62C.html#f74c">$F74C</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f74c"></span>F74C</td>
+<td class="instruction">DEFW <a href="F62C.html#f758">$F758</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f758"></span>F758</td>
+<td class="instruction">DEFW <a href="F62C.html#f764">$F764</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f764"></span>F764</td>
+<td class="instruction">DEFW <a href="F62C.html#f770">$F770</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f770"></span>F770</td>
+<td class="instruction">DEFW <a href="F62C.html#f77c">$F77C</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f77c"></span>F77C</td>
+<td class="instruction">DEFW <a href="F62C.html#f788">$F788</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f788"></span>F788</td>
+<td class="instruction">DEFW <a href="F62C.html#f794">$F794</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f794"></span>F794</td>
+<td class="instruction">DEFW <a href="F62C.html#f7a0">$F7A0</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7a0"></span>F7A0</td>
+<td class="instruction">DEFW <a href="F62C.html#f7ac">$F7AC</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7ac"></span>F7AC</td>
+<td class="instruction">DEFW <a href="F62C.html#f7b8">$F7B8</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7b8"></span>F7B8</td>
+<td class="instruction">DEFW <a href="F62C.html#f7c4">$F7C4</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7c4"></span>F7C4</td>
+<td class="instruction">DEFW <a href="F62C.html#f7d0">$F7D0</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7d0"></span>F7D0</td>
+<td class="instruction">DEFW <a href="F62C.html#f7dc">$F7DC</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7dc"></span>F7DC</td>
+<td class="instruction">DEFW <a href="F62C.html#f7e8">$F7E8</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7e8"></span>F7E8</td>
+<td class="instruction">DEFW <a href="F62C.html#f7f4">$F7F4</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="f7f4"></span>F7F4</td>
+<td class="instruction">DEFW <a href="F800.html">LandscapeRuns</a>,$8603,$0000,$0000,$0000,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="F36C.html">F36C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#f62c">Map</a></td>
+<td class="next">
+Next: <a href="F800.html">F800</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/63020.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

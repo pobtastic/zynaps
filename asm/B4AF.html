@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Data at B4AF</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Data at B4AF. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Data at B4AF" />
+<meta property="og:description" content="Zynaps: Data at B4AF. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/B4AF.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/B4AF.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Data at B4AF",
+"name": "Zynaps: Data at B4AF",
+"description": "Zynaps: Data at B4AF. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/B4AF.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at B4AF"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/B4AF.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B4AD.html">B4AD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b4af">Map</a></td>
+<td class="next">
+Next: <a href="B54F.html">B54F</a>
+</td>
+</tr>
+</table>
+<div class="description">B4AF: Graphics: Power-Up Icons</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The icons on the status panel, for the selected power-up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b4af"></span>
+<div class="comments">
+<div class="paragraph">
+Speed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_PowerUpIcons</td>
+<td class="address-1"><span id="b4af"></span>B4AF</td>
+<td class="instruction">DEFB $00,$00,$00,$23,$08,$53,$03,$23</td>
+<td class="comment-1" rowspan="4"><img alt="power-up-icon-1" src="../images/udgs/power-up-icon-1.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4b7"></span>B4B7</td>
+<td class="instruction">DEFB $00,$00,$00,$60,$18,$64,$7A,$7E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4bf"></span>B4BF</td>
+<td class="instruction">DEFB $4B,$03,$53,$0B,$23,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4c7"></span>B4C7</td>
+<td class="instruction">DEFB $7E,$7E,$7C,$78,$60,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b4cf"></span>
+<div class="comments">
+<div class="paragraph">
+Laser power.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4cf"></span>B4CF</td>
+<td class="instruction">DEFB $00,$18,$3D,$3B,$3B,$3B,$3B,$2B</td>
+<td class="comment-1" rowspan="4"><img alt="power-up-icon-2" src="../images/udgs/power-up-icon-2.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4d7"></span>B4D7</td>
+<td class="instruction">DEFB $00,$18,$BC,$DC,$DC,$DC,$DC,$DC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4df"></span>B4DF</td>
+<td class="instruction">DEFB $2B,$2A,$2A,$2A,$02,$28,$02,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4e7"></span>B4E7</td>
+<td class="instruction">DEFB $CC,$CC,$CC,$CC,$C0,$2C,$C0,$00</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b4ef"></span>
+<div class="comments">
+<div class="paragraph">
+Bombs.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4ef"></span>B4EF</td>
+<td class="instruction">DEFB $00,$02,$37,$3B,$1D,$2E,$76,$39</td>
+<td class="comment-1" rowspan="4"><img alt="power-up-icon-3" src="../images/udgs/power-up-icon-3.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4f7"></span>B4F7</td>
+<td class="instruction">DEFB $00,$00,$00,$80,$80,$80,$00,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4ff"></span>B4FF</td>
+<td class="instruction">DEFB $1D,$01,$00,$00,$00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b507"></span>B507</td>
+<td class="instruction">DEFB $10,$70,$44,$DC,$1C,$38,$00,$00</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b50f"></span>
+<div class="comments">
+<div class="paragraph">
+Homing missiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b50f"></span>B50F</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$7D</td>
+<td class="comment-1" rowspan="4"><img alt="power-up-icon-4" src="../images/udgs/power-up-icon-4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b517"></span>B517</td>
+<td class="instruction">DEFB $00,$06,$6E,$5C,$18,$64,$EC,$C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b51f"></span>B51F</td>
+<td class="instruction">DEFB $7B,$37,$0E,$35,$1B,$0B,$01,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b527"></span>B527</td>
+<td class="instruction">DEFB $80,$00,$80,$80,$80,$80,$80,$00</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b52f"></span>
+<div class="comments">
+<div class="paragraph">
+Seeker missile.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b52f"></span>B52F</td>
+<td class="instruction">DEFB $00,$00,$18,$1D,$0E,$06,$01,$07</td>
+<td class="comment-1" rowspan="4"><img alt="power-up-icon-5" src="../images/udgs/power-up-icon-5.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b537"></span>B537</td>
+<td class="instruction">DEFB $00,$00,$0C,$1C,$B8,$B0,$C8,$F0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b53f"></span>B53F</td>
+<td class="instruction">DEFB $09,$06,$0E,$1C,$18,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b547"></span>B547</td>
+<td class="instruction">DEFB $C0,$B0,$B8,$5C,$0C,$00,$00,$00</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B4AD.html">B4AD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b4af">Map</a></td>
+<td class="next">
+Next: <a href="B54F.html">B54F</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/46255.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

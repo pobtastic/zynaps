@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 8EDB</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 8EDB. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 8EDB" />
+<meta property="og:description" content="Zynaps: Routine at 8EDB. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/8EDB.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/8EDB.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 8EDB",
+"name": "Zynaps: Routine at 8EDB",
+"description": "Zynaps: Routine at 8EDB. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/8EDB.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 8EDB"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/8EDB.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8EC5.html">8EC5</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8edb">Map</a></td>
+<td class="next">
+Next: <a href="8F0C.html">8F0C</a>
+</td>
+</tr>
+</table>
+<div class="description">8EDB: Copy Enemy Tiles</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="ACD9.html">Copy_EnemyGraphics</a>.
+</div>
+<div class="paragraph">
+Copies the tiles for an enemy into its sprite, inverting them and leaving an empty row and column to move into.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Height in tiles</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Width in tiles</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Pointer to the sprite's memory</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to the tiles</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8edb"></span>
+<div class="comments">
+<div class="paragraph">
+The empty tile before the graphics shows when the sprite isn't lined up with a character row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_EnemyTiles</td>
+<td class="address-2"><span id="8edb"></span>8EDB</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="6">Clear the tile before the graphics, keeping the tile pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8edc"></span>8EDC</td>
+<td class="instruction">LD HL,$FFF8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8edf"></span>8EDF</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ee0"></span>8EE0</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ee1"></span>8EE1</td>
+<td class="instruction">CALL <a href="8EDB.html#8eff">Write_EmptyTile</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ee4"></span>8EE4</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_EnemyTiles_ColumnLoop</td>
+<td class="address-2"><span id="8ee5"></span>8EE5</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the size on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_EnemyTiles_TileLoop</td>
+<td class="address-2"><span id="8ee6"></span>8EE6</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the tile counter on the stack, and set a counter for 08 lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ee7"></span>8EE7</td>
+<td class="instruction">LD B,$08</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_EnemyTiles_LineLoop</td>
+<td class="address-2"><span id="8ee9"></span>8EE9</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="6">Copy and invert the line, and loop back to <a href="8EDB.html#8ee9">Copy_EnemyTiles_LineLoop</a> until the tile is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eea"></span>8EEA</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eeb"></span>8EEB</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eec"></span>8EEC</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eed"></span>8EED</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eee"></span>8EEE</td>
+<td class="instruction">DJNZ <a href="8EDB.html#8ee9">Copy_EnemyTiles_LineLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef0"></span>8EF0</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the tile counter from the stack, and loop back to <a href="8EDB.html#8ee6">Copy_EnemyTiles_TileLoop</a> until the column is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef1"></span>8EF1</td>
+<td class="instruction">DJNZ <a href="8EDB.html#8ee6">Copy_EnemyTiles_TileLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef3"></span>8EF3</td>
+<td class="instruction">CALL <a href="8EDB.html#8eff">Write_EmptyTile</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8EDB.html#8eff">Write_EmptyTile</a> for the empty row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef6"></span>8EF6</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="3">Restore the size from the stack, and loop back to <a href="8EDB.html#8ee5">Copy_EnemyTiles_ColumnLoop</a> until all of the columns are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef7"></span>8EF7</td>
+<td class="instruction">DEC C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef8"></span>8EF8</td>
+<td class="instruction">JR NZ,<a href="8EDB.html#8ee5">Copy_EnemyTiles_ColumnLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label">Copy_EnemyTiles_EmptyLoop</td>
+<td class="address-2"><span id="8efa"></span>8EFA</td>
+<td class="instruction">CALL <a href="8EDB.html#8eff">Write_EmptyTile</a></td>
+<td class="comment-1" rowspan="2">Call <a href="8EDB.html#8eff">Write_EmptyTile</a> for all but the last tile of the empty column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8efd"></span>8EFD</td>
+<td class="instruction">DJNZ <a href="8EDB.html#8efa">Copy_EnemyTiles_EmptyLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8eff"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="8F0C.html">Copy_LargeEnemy</a>.
+</div>
+<div class="paragraph">
+This is also used on its own, to write a single empty tile.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Write_EmptyTile</td>
+<td class="address-2"><span id="8eff"></span>8EFF</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="3">Stash the counters, and set a counter for 08 lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f00"></span>8F00</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f01"></span>8F01</td>
+<td class="instruction">LD B,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f03"></span>8F03</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="1">Load an empty line, which has every bit set as sprites are inverted.</td>
+</tr>
+<tr>
+<td class="asm-label">Write_EmptyTile_Loop</td>
+<td class="address-2"><span id="8f05"></span>8F05</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="3">Write the line, and loop back to <a href="8EDB.html#8f05">Write_EmptyTile_Loop</a> until the tile is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f06"></span>8F06</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f07"></span>8F07</td>
+<td class="instruction">DJNZ <a href="8EDB.html#8f05">Write_EmptyTile_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f09"></span>8F09</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the counters.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f0a"></span>8F0A</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f0b"></span>8F0B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8EC5.html">8EC5</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8edb">Map</a></td>
+<td class="next">
+Next: <a href="8F0C.html">8F0C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/36571.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

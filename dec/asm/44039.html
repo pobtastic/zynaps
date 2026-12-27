@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 44039</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 44039. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 44039" />
+<meta property="og:description" content="Zynaps: Routine at 44039. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/44039.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/44039.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 44039",
+"name": "Zynaps: Routine at 44039",
+"description": "Zynaps: Routine at 44039. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/44039.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 44039"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/44039.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44016.html">44016</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44039">Map</a></td>
+<td class="next">
+Next: <a href="44075.html">44075</a>
+</td>
+</tr>
+</table>
+<div class="description">44039: Run Waiting Task</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="45492.html">Play_Game</a> and <a href="45836.html">Play_Sound</a>.
+</div>
+<div class="paragraph">
+Runs the most important of the tasks in *<a href="33221.html">WaitingTasks</a>, if there is one. These are slower jobs, like updating the status panel, which are done in the time left over by the interrupt routine.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Carry flag set if a task was run</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_WaitingTask</td>
+<td class="address-2"><span id="44039"></span>44039</td>
+<td class="instruction">LD HL,33222</td>
+<td class="comment-1" rowspan="4">Return if none of the tasks in *<a href="33221.html">WaitingTasks</a> are allowed by *<a href="33222.html">AllowedTasks</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44042"></span>44042</td>
+<td class="instruction">LD A,(33221)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44045"></span>44045</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44046"></span>44046</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44047"></span>
+<div class="comments">
+<div class="paragraph">
+A task can change *<a href="33222.html">AllowedTasks</a> while it runs, so keep the original value to put back afterwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44047"></span>44047</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="2">Stash the allowed tasks on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44048"></span>44048</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="44049"></span>
+<div class="comments">
+<div class="paragraph">
+Find the highest bit which is set. <span class="register">A</span> starts with every bit set, and is shifted right until it's lower than the waiting tasks.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44049"></span>44049</td>
+<td class="instruction">LD B,255</td>
+<td class="comment-1" rowspan="1">Start the task number at 255, so that the first one is 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44051"></span>44051</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Keep the waiting tasks in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44052"></span>44052</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Set every bit in <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label">Run_WaitingTask_Loop</td>
+<td class="address-2"><span id="44053"></span>44053</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Move to the next task number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44054"></span>44054</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="3">Shift <span class="register">A</span> right, and loop back to <a href="44039.html#44053">Run_WaitingTask_Loop</a> until it's lower than the waiting tasks.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44055"></span>44055</td>
+<td class="instruction">CP C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44056"></span>44056</td>
+<td class="instruction">JR NC,<a href="44039.html#44053">Run_WaitingTask_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44058"></span>44058</td>
+<td class="instruction">AND C</td>
+<td class="comment-1" rowspan="2">Remove this task from *<a href="33221.html">WaitingTasks</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44059"></span>44059</td>
+<td class="instruction">LD (33221),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44062"></span>44062</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Call <a href="37346.html">Run_RoutineFromTable</a> to run the task from <a href="33223.html">JumpTable_Tasks</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44063"></span>44063</td>
+<td class="instruction">LD HL,33223</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44066"></span>44066</td>
+<td class="instruction">CALL <a href="37346.html">Run_RoutineFromTable</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44069"></span>44069</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="2">Restore *<a href="33222.html">AllowedTasks</a> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44070"></span>44070</td>
+<td class="instruction">LD (33222),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44073"></span>44073</td>
+<td class="instruction">SCF</td>
+<td class="comment-1" rowspan="1">Set the carry flag, as a task was run.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="44074"></span>44074</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="44016.html">44016</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#44039">Map</a></td>
+<td class="next">
+Next: <a href="44075.html">44075</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/AC07.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

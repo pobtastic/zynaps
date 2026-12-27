@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at AF49</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at AF49. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at AF49" />
+<meta property="og:description" content="Zynaps: Routine at AF49. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/AF49.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/AF49.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at AF49",
+"name": "Zynaps: Routine at AF49",
+"description": "Zynaps: Routine at AF49. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/AF49.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at AF49"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/AF49.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AF26.html">AF26</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#af49">Map</a></td>
+<td class="next">
+Next: <a href="AFB0.html">AFB0</a>
+</td>
+</tr>
+</table>
+<div class="description">AF49: Prepare Landscape</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="B023.html">Start_Life</a>.
+</div>
+<div class="paragraph">
+Shows "PREPARE FOR COMBAT" while the landscape is scrolled to where the player will start.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Prepare_Landscape</td>
+<td class="address-2"><span id="af49"></span>AF49</td>
+<td class="instruction">CALL <a href="8C3B.html">Clear_Landscape</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8C3B.html">Clear_Landscape</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af4c"></span>AF4C</td>
+<td class="instruction">CALL <a href="A685.html">Prepare_TextScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A685.html">Prepare_TextScreen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af4f"></span>AF4F</td>
+<td class="instruction">LD A,$60</td>
+<td class="comment-1" rowspan="2">Write 60 to *<a href="80B0.html">TextColours_Height</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af51"></span>AF51</td>
+<td class="instruction">LD ($80B0),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af54"></span>AF54</td>
+<td class="instruction">LD A,$4B</td>
+<td class="comment-1" rowspan="2">Write 4B to *<a href="80B9.html">TextColours_Timer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af56"></span>AF56</td>
+<td class="instruction">LD ($80B9),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af59"></span>AF59</td>
+<td class="instruction">LD A,$18</td>
+<td class="comment-1" rowspan="2">Call <a href="A423.html">Print_Message</a> with message 18 ("PREPARE FOR COMBAT").</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af5b"></span>AF5B</td>
+<td class="instruction">CALL <a href="A423.html">Print_Message</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af5e"></span>AF5E</td>
+<td class="instruction">LD A,$10</td>
+<td class="comment-1" rowspan="2">Write 10 to *<a href="801F.html">ColumnsScrolled</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af60"></span>AF60</td>
+<td class="instruction">LD ($801F),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af63"></span>AF63</td>
+<td class="instruction">LD A,$60</td>
+<td class="comment-1" rowspan="2">Write 60 to *<a href="801E.html">LandscapeColumn</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af65"></span>AF65</td>
+<td class="instruction">LD ($801E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af68"></span>AF68</td>
+<td class="instruction">CALL <a href="8D35.html">Start_Landscape</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8D35.html">Start_Landscape</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="af6b"></span>
+<div class="comments">
+<div class="paragraph">
+The landscape can only be drawn from the beginning, so it has to be scrolled all the way to the player's restart point.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af6b"></span>AF6B</td>
+<td class="instruction">LD HL,($81DB)</td>
+<td class="comment-1" rowspan="1">Fetch the distance to scroll from *<a href="81D7.html#81db">LandscapeDistance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af6e"></span>AF6E</td>
+<td class="instruction">LD DE,$0000</td>
+<td class="comment-1" rowspan="2">Write 0000 to *<a href="81D7.html#81db">LandscapeDistance</a>, as the scrolling will count it again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af71"></span>AF71</td>
+<td class="instruction">LD ($81DB),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af75"></span>AF75</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">Keep the low byte of the distance in <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af76"></span>AF76</td>
+<td class="instruction">LD BC,$0040</td>
+<td class="comment-1" rowspan="3">Take away the 40 columns which have to be drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af79"></span>AF79</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af7a"></span>AF7A</td>
+<td class="instruction">SBC HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af7c"></span>AF7C</td>
+<td class="instruction">JR Z,<a href="AF49.html#af8f">Prepare_Landscape_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="AF49.html#af8f">Prepare_Landscape_Draw</a> if that's exactly how many there are.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af7e"></span>AF7E</td>
+<td class="instruction">JR NC,<a href="AF49.html#af85">Prepare_Landscape_Skip</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="AF49.html#af85">Prepare_Landscape_Skip</a> if there are more than that.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af80"></span>AF80</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="3">There are fewer than 40 columns, so draw all of them and jump to <a href="AF49.html#af8f">Prepare_Landscape_Draw</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af81"></span>AF81</td>
+<td class="instruction">LD B,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af83"></span>AF83</td>
+<td class="instruction">JR <a href="AF49.html#af8f">Prepare_Landscape_Draw</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="af85"></span>
+<div class="comments">
+<div class="paragraph">
+Only the last 40 columns will be seen, so scroll the ones before them without drawing anything.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Prepare_Landscape_Skip</td>
+<td class="address-2"><span id="af85"></span>AF85</td>
+<td class="instruction">LD C,L</td>
+<td class="comment-1" rowspan="2">Copy the number of columns to skip into <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af86"></span>AF86</td>
+<td class="instruction">LD B,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af87"></span>AF87</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="2">Call <a href="AF49.html#af90">Prepare_Landscape_Columns</a> with drawing turned off.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af89"></span>AF89</td>
+<td class="instruction">CALL <a href="AF49.html#af90">Prepare_Landscape_Columns</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af8c"></span>AF8C</td>
+<td class="instruction">LD BC,$0040</td>
+<td class="comment-1" rowspan="1">Set a counter for the last 40 columns.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="af8f"></span>
+<div class="comments">
+<div class="paragraph">
+These are the last columns before the player starts, so they have to be drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Prepare_Landscape_Draw</td>
+<td class="address-2"><span id="af8f"></span>AF8F</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Turn drawing on.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="af90"></span>
+<div class="comments">
+<div class="paragraph">
+This part is used for both the skipped and the drawn columns.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Prepare_Landscape_Columns</td>
+<td class="address-2"><span id="af90"></span>AF90</td>
+<td class="instruction">LD ($7F76),A</td>
+<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="7F76.html">SkipLandscapeDrawingFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af93"></span>AF93</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the column counter on the stack, and jump to <a href="AF49.html#af9a">Prepare_Landscape_Column</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af94"></span>AF94</td>
+<td class="instruction">JR <a href="AF49.html#af9a">Prepare_Landscape_Column</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="af96"></span>
+<div class="comments">
+<div class="paragraph">
+Every column after the first needs the landscape to be moved along.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Prepare_Landscape_Loop</td>
+<td class="address-2"><span id="af96"></span>AF96</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the column counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af97"></span>AF97</td>
+<td class="instruction">CALL <a href="8AED.html">Scroll_Landscape</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8AED.html">Scroll_Landscape</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="af9a"></span>
+<div class="comments">
+<div class="paragraph">
+Get this column ready, then make its tiles in three parts.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Prepare_Landscape_Column</td>
+<td class="address-2"><span id="af9a"></span>AF9A</td>
+<td class="instruction">CALL <a href="894D.html">Start_NewColumn</a></td>
+<td class="comment-1" rowspan="1">Call <a href="894D.html">Start_NewColumn</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af9d"></span>AF9D</td>
+<td class="instruction">LD B,$03</td>
+<td class="comment-1" rowspan="1">Set a counter for 03 passes.</td>
+</tr>
+<tr>
+<td class="asm-label">Prepare_Landscape_PassLoop</td>
+<td class="address-2"><span id="af9f"></span>AF9F</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the pass counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="afa0"></span>AFA0</td>
+<td class="instruction">CALL <a href="8D35.html#8d45">Continue_Landscape</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8D35.html#8d45">Continue_Landscape</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="afa3"></span>AFA3</td>
+<td class="instruction">CALL <a href="896D.html">Make_NewColumn</a></td>
+<td class="comment-1" rowspan="1">Call <a href="896D.html">Make_NewColumn</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="afa6"></span>AFA6</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the pass counter from the stack, and loop back to <a href="AF49.html#af9f">Prepare_Landscape_PassLoop</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="afa7"></span>AFA7</td>
+<td class="instruction">DJNZ <a href="AF49.html#af9f">Prepare_Landscape_PassLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="afa9"></span>AFA9</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="5">Restore the column counter from the stack, and loop back to <a href="AF49.html#af96">Prepare_Landscape_Loop</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="afaa"></span>AFAA</td>
+<td class="instruction">DEC BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="afab"></span>AFAB</td>
+<td class="instruction">LD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="afac"></span>AFAC</td>
+<td class="instruction">OR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="afad"></span>AFAD</td>
+<td class="instruction">JR NZ,<a href="AF49.html#af96">Prepare_Landscape_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="afaf"></span>AFAF</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AF26.html">AF26</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#af49">Map</a></td>
+<td class="next">
+Next: <a href="AFB0.html">AFB0</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/44873.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 36571</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 36571. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 36571" />
+<meta property="og:description" content="Zynaps: Routine at 36571. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/36571.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/36571.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 36571",
+"name": "Zynaps: Routine at 36571",
+"description": "Zynaps: Routine at 36571. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/36571.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 36571"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/36571.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36549.html">36549</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36571">Map</a></td>
+<td class="next">
+Next: <a href="36620.html">36620</a>
+</td>
+</tr>
+</table>
+<div class="description">36571: Copy Enemy Tiles</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="44249.html">Copy_EnemyGraphics</a>.
+</div>
+<div class="paragraph">
+Copies the tiles for an enemy into its sprite, inverting them and leaving an empty row and column to move into.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Height in tiles</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Width in tiles</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Pointer to the sprite's memory</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to the tiles</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36571"></span>
+<div class="comments">
+<div class="paragraph">
+The empty tile before the graphics shows when the sprite isn't lined up with a character row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_EnemyTiles</td>
+<td class="address-2"><span id="36571"></span>36571</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="6">Clear the tile before the graphics, keeping the tile pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36572"></span>36572</td>
+<td class="instruction">LD HL,65528</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36575"></span>36575</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36576"></span>36576</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36577"></span>36577</td>
+<td class="instruction">CALL <a href="36571.html#36607">Write_EmptyTile</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36580"></span>36580</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_EnemyTiles_ColumnLoop</td>
+<td class="address-2"><span id="36581"></span>36581</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the size on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_EnemyTiles_TileLoop</td>
+<td class="address-2"><span id="36582"></span>36582</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the tile counter on the stack, and set a counter for 8 lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36583"></span>36583</td>
+<td class="instruction">LD B,8</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_EnemyTiles_LineLoop</td>
+<td class="address-2"><span id="36585"></span>36585</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="6">Copy and invert the line, and loop back to <a href="36571.html#36585">Copy_EnemyTiles_LineLoop</a> until the tile is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36586"></span>36586</td>
+<td class="instruction">CPL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36587"></span>36587</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36588"></span>36588</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36589"></span>36589</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36590"></span>36590</td>
+<td class="instruction">DJNZ <a href="36571.html#36585">Copy_EnemyTiles_LineLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36592"></span>36592</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the tile counter from the stack, and loop back to <a href="36571.html#36582">Copy_EnemyTiles_TileLoop</a> until the column is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36593"></span>36593</td>
+<td class="instruction">DJNZ <a href="36571.html#36582">Copy_EnemyTiles_TileLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36595"></span>36595</td>
+<td class="instruction">CALL <a href="36571.html#36607">Write_EmptyTile</a></td>
+<td class="comment-1" rowspan="1">Call <a href="36571.html#36607">Write_EmptyTile</a> for the empty row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36598"></span>36598</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="3">Restore the size from the stack, and loop back to <a href="36571.html#36581">Copy_EnemyTiles_ColumnLoop</a> until all of the columns are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36599"></span>36599</td>
+<td class="instruction">DEC C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36600"></span>36600</td>
+<td class="instruction">JR NZ,<a href="36571.html#36581">Copy_EnemyTiles_ColumnLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label">Copy_EnemyTiles_EmptyLoop</td>
+<td class="address-2"><span id="36602"></span>36602</td>
+<td class="instruction">CALL <a href="36571.html#36607">Write_EmptyTile</a></td>
+<td class="comment-1" rowspan="2">Call <a href="36571.html#36607">Write_EmptyTile</a> for all but the last tile of the empty column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36605"></span>36605</td>
+<td class="instruction">DJNZ <a href="36571.html#36602">Copy_EnemyTiles_EmptyLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36607"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="36620.html">Copy_LargeEnemy</a>.
+</div>
+<div class="paragraph">
+This is also used on its own, to write a single empty tile.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Write_EmptyTile</td>
+<td class="address-2"><span id="36607"></span>36607</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="3">Stash the counters, and set a counter for 8 lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36608"></span>36608</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36609"></span>36609</td>
+<td class="instruction">LD B,8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36611"></span>36611</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="1">Load an empty line, which has every bit set as sprites are inverted.</td>
+</tr>
+<tr>
+<td class="asm-label">Write_EmptyTile_Loop</td>
+<td class="address-2"><span id="36613"></span>36613</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="3">Write the line, and loop back to <a href="36571.html#36613">Write_EmptyTile_Loop</a> until the tile is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36614"></span>36614</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36615"></span>36615</td>
+<td class="instruction">DJNZ <a href="36571.html#36613">Write_EmptyTile_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36617"></span>36617</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the counters.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36618"></span>36618</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36619"></span>36619</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36549.html">36549</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36571">Map</a></td>
+<td class="next">
+Next: <a href="36620.html">36620</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/8EDB.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

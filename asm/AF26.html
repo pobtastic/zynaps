@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at AF26</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at AF26. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at AF26" />
+<meta property="og:description" content="Zynaps: Routine at AF26. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/AF26.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/AF26.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at AF26",
+"name": "Zynaps: Routine at AF26",
+"description": "Zynaps: Routine at AF26. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/AF26.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at AF26"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/AF26.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AF16.html">AF16</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#af26">Map</a></td>
+<td class="next">
+Next: <a href="AF49.html">AF49</a>
+</td>
+</tr>
+</table>
+<div class="description">AF26: Script Command: Test Enemies</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Looks for any enemies which are on the screen and can be destroyed. The result isn't zero if there are, so the script can wait until they've gone.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ScriptCommand_TestEnemies</td>
+<td class="address-2"><span id="af26"></span>AF26</td>
+<td class="instruction">LD IX,$F398</td>
+<td class="comment-1" rowspan="3">Point <span class="register">IX</span> at <a href="F36C.html#f398">Object_Enemies</a>, and set a counter for 05 enemies.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af2a"></span>AF2A</td>
+<td class="instruction">LD DE,$002C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af2d"></span>AF2D</td>
+<td class="instruction">LD B,$05</td>
+</tr>
+<tr>
+<td class="asm-label">ScriptCommand_TestEnemies_Loop</td>
+<td class="address-2"><span id="af2f"></span>AF2F</td>
+<td class="instruction">LD A,(IX+$08)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="AF26.html#af40">ScriptCommand_TestEnemies_Next</a> if the enemy isn't on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af32"></span>AF32</td>
+<td class="instruction">BIT 5,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af34"></span>AF34</td>
+<td class="instruction">JR Z,<a href="AF26.html#af40">ScriptCommand_TestEnemies_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af36"></span>AF36</td>
+<td class="instruction">BIT 7,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="AF26.html#af40">ScriptCommand_TestEnemies_Next</a> if it isn't active.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af38"></span>AF38</td>
+<td class="instruction">JR Z,<a href="AF26.html#af40">ScriptCommand_TestEnemies_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af3a"></span>AF3A</td>
+<td class="instruction">LD A,(IX+$0D)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="AF26.html#af45">ScriptCommand_TestEnemies_Store</a> unless it's one which can't be destroyed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af3d"></span>AF3D</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af3e"></span>AF3E</td>
+<td class="instruction">JR NZ,<a href="AF26.html#af45">ScriptCommand_TestEnemies_Store</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="af40"></span>
+<div class="comments">
+<div class="paragraph">
+This enemy doesn't matter, as it's gone or can't be destroyed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ScriptCommand_TestEnemies_Next</td>
+<td class="address-2"><span id="af40"></span>AF40</td>
+<td class="instruction">ADD IX,DE</td>
+<td class="comment-1" rowspan="2">Move to the next enemy, and loop back to <a href="AF26.html#af2f">ScriptCommand_TestEnemies_Loop</a> until they've all been checked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af42"></span>AF42</td>
+<td class="instruction">DJNZ <a href="AF26.html#af2f">ScriptCommand_TestEnemies_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af44"></span>AF44</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">There aren't any, so the result is zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="af45"></span>
+<div class="comments">
+<div class="paragraph">
+The result is either zero, or a number which isn't.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ScriptCommand_TestEnemies_Store</td>
+<td class="address-2"><span id="af45"></span>AF45</td>
+<td class="instruction">CALL <a href="ADD3.html">Store_ScriptFlags</a></td>
+<td class="comment-1" rowspan="1">Call <a href="ADD3.html">Store_ScriptFlags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="af48"></span>AF48</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AF16.html">AF16</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#af26">Map</a></td>
+<td class="next">
+Next: <a href="AF49.html">AF49</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/44838.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 8A5A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 8A5A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 8A5A" />
+<meta property="og:description" content="Zynaps: Routine at 8A5A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/8A5A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/8A5A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 8A5A",
+"name": "Zynaps: Routine at 8A5A",
+"description": "Zynaps: Routine at 8A5A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/8A5A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 8A5A"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/8A5A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="89C9.html">89C9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8a5a">Map</a></td>
+<td class="next">
+Next: <a href="8AD0.html">8AD0</a>
+</td>
+</tr>
+</table>
+<div class="description">8A5A: Start New Run</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="89C9.html">Make_ScrollingTile</a>.
+</div>
+<div class="paragraph">
+Adds a new run of up to four tiles to the end of a row.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to the tile in the landscape map</td>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Pointer to the row in <a href="F12C.html">PlayingAreaRows</a></td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">DE'</td>
+<td class="register-desc">Address of the first tile</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_NewRun</td>
+<td class="address-2"><span id="8a5a"></span>8A5A</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the landscape map pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a5b"></span>8A5B</td>
+<td class="instruction">LD L,(IX+$0D)</td>
+<td class="comment-1" rowspan="7">Fetch the end of the list from the last run in the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a5e"></span>8A5E</td>
+<td class="instruction">LD H,(IX+$0E)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a61"></span>8A61</td>
+<td class="instruction">LD DE,$0004</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a64"></span>8A64</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a65"></span>8A65</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a66"></span>8A66</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a67"></span>8A67</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a68"></span>8A68</td>
+<td class="instruction">CALL <a href="8AD0.html">Get_FreeRun</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8AD0.html">Get_FreeRun</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a6b"></span>8A6B</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="3">Point <span class="register">IY</span> at the new run (using the stack), and stash the address of the old link.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a6c"></span>8A6C</td>
+<td class="instruction">POP IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a6e"></span>8A6E</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a6f"></span>8A6F</td>
+<td class="instruction">LD (IX+$0D),E</td>
+<td class="comment-1" rowspan="2">Make this the last run in the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a72"></span>8A72</td>
+<td class="instruction">LD (IX+$0E),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a75"></span>8A75</td>
+<td class="instruction">LD HL,$0004</td>
+<td class="comment-1" rowspan="5">Put the end of the list after it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a78"></span>8A78</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a79"></span>8A79</td>
+<td class="instruction">LD (HL),C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a7a"></span>8A7A</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a7b"></span>8A7B</td>
+<td class="instruction">LD (HL),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a7c"></span>8A7C</td>
+<td class="instruction">LD A,(IX+$13)</td>
+<td class="comment-1" rowspan="2">Set the gap before the run.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a7f"></span>8A7F</td>
+<td class="instruction">LD (IY+$03),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a82"></span>8A82</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Start with no tiles in the run.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a83"></span>8A83</td>
+<td class="instruction">LD (IY+$06),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a86"></span>8A86</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Start the next gap at one column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a87"></span>8A87</td>
+<td class="instruction">LD (IX+$13),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a8a"></span>8A8A</td>
+<td class="instruction">LD HL,$8842</td>
+<td class="comment-1" rowspan="3">Use <a href="8842.html">Draw_NoTiles</a> to draw the run for now.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a8d"></span>8A8D</td>
+<td class="instruction">LD (IY+$00),L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a90"></span>8A90</td>
+<td class="instruction">LD (IY+$01),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a93"></span>8A93</td>
+<td class="instruction">INC (IX+$0A)</td>
+<td class="comment-1" rowspan="1">Count another run in the row.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8a96"></span>
+<div class="comments">
+<div class="paragraph">
+An interrupt could draw the row at any time, so it mustn't see half of an address.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a96"></span>8A96</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the address of the old link from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a97"></span>8A97</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="4">Disable interrupts and link the new run to the end of the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a98"></span>8A98</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a99"></span>8A99</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a9a"></span>8A9A</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a9b"></span>8A9B</td>
+<td class="instruction">LD A,($7F65)</td>
+<td class="comment-1" rowspan="4">Enable interrupts again, unless *<a href="7F65.html">FrameStep</a> shows that this is the last interrupt of the four.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a9e"></span>8A9E</td>
+<td class="instruction">CP $04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8aa0"></span>8AA0</td>
+<td class="instruction">JR Z,<a href="8A5A.html#8aa3">Start_NewRun_CountTiles</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8aa2"></span>8AA2</td>
+<td class="instruction">EI</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8aa3"></span>
+<div class="comments">
+<div class="paragraph">
+Look ahead in the landscape map, to see how many tiles the run will need.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_NewRun_CountTiles</td>
+<td class="address-2"><span id="8aa3"></span>8AA3</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Fetch the landscape map pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8aa4"></span>8AA4</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8aa5"></span>8AA5</td>
+<td class="instruction">LD B,$04</td>
+<td class="comment-1" rowspan="1">Set a counter for the largest number of tiles.</td>
+</tr>
+<tr>
+<td class="asm-label">Start_NewRun_CountLoop</td>
+<td class="address-2"><span id="8aa7"></span>8AA7</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8A5A.html#8ab2">Start_NewRun_TestGap</a> if there isn't a tile here.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8aa8"></span>8AA8</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8aa9"></span>8AA9</td>
+<td class="instruction">JR Z,<a href="8A5A.html#8ab2">Start_NewRun_TestGap</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8aab"></span>8AAB</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">Move to the next column.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8aac"></span>
+<div class="comments">
+<div class="paragraph">
+Both kinds of column count towards the length of the run.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_NewRun_CountNext</td>
+<td class="address-2"><span id="8aac"></span>8AAC</td>
+<td class="instruction">DJNZ <a href="8A5A.html#8aa7">Start_NewRun_CountLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter and loop back to <a href="8A5A.html#8aa7">Start_NewRun_CountLoop</a> until all four columns are checked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8aae"></span>8AAE</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="2">Use all 04 tiles and jump to <a href="8A5A.html#8aba">Start_NewRun_FindTiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ab0"></span>8AB0</td>
+<td class="instruction">JR <a href="8A5A.html#8aba">Start_NewRun_FindTiles</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8ab2"></span>
+<div class="comments">
+<div class="paragraph">
+This might only be a gap of one column, which doesn't end the run.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_NewRun_TestGap</td>
+<td class="address-2"><span id="8ab2"></span>8AB2</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="4">Jump to <a href="8A5A.html#8aac">Start_NewRun_CountNext</a> if there's a tile in the next column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ab3"></span>8AB3</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ab4"></span>8AB4</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ab5"></span>8AB5</td>
+<td class="instruction">JR NZ,<a href="8A5A.html#8aac">Start_NewRun_CountNext</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ab7"></span>8AB7</td>
+<td class="instruction">LD A,$05</td>
+<td class="comment-1" rowspan="2">Work out how many tiles there are, with one more to finish off the run.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ab9"></span>8AB9</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8aba"></span>
+<div class="comments">
+<div class="paragraph">
+The length of the run is known, so find somewhere to keep that many tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_NewRun_FindTiles</td>
+<td class="address-2"><span id="8aba"></span>8ABA</td>
+<td class="instruction">LD (IX+$12),A</td>
+<td class="comment-1" rowspan="1">Store the number of tiles in the run.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8abd"></span>8ABD</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="5">Call <a href="8912.html">Find_FreeTiles</a> to find space for them, keeping the pointer to the previous tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8abe"></span>8ABE</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8abf"></span>8ABF</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ac0"></span>8AC0</td>
+<td class="instruction">CALL <a href="8912.html">Find_FreeTiles</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ac3"></span>8AC3</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ac4"></span>8AC4</td>
+<td class="instruction">LD (IX+$10),H</td>
+<td class="comment-1" rowspan="2">Store the position of the first tile's bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ac7"></span>8AC7</td>
+<td class="instruction">LD (IX+$11),L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8aca"></span>8ACA</td>
+<td class="instruction">LD (IY+$02),E</td>
+<td class="comment-1" rowspan="1">Store the first tile in the run.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8acd"></span>8ACD</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="2">Restore the landscape map pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ace"></span>8ACE</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8acf"></span>8ACF</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="89C9.html">89C9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8a5a">Map</a></td>
+<td class="next">
+Next: <a href="8AD0.html">8AD0</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/35418.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 36698</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 36698. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 36698" />
+<meta property="og:description" content="Zynaps: Routine at 36698. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/36698.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/36698.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 36698",
+"name": "Zynaps: Routine at 36698",
+"description": "Zynaps: Routine at 36698. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/36698.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 36698"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/36698.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36683.html">36683</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36698">Map</a></td>
+<td class="next">
+Next: <a href="36720.html">36720</a>
+</td>
+</tr>
+</table>
+<div class="description">36698: Move Graphics Right</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="44310.html">Make_PixelPositions</a>.
+</div>
+<div class="paragraph">
+Moves the graphics for a sprite one pixel to the right. Anything which goes off the right-hand side comes back on the left.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Width in character blocks</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Bytes in each column</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to the graphics</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_GraphicsRight</td>
+<td class="address-2"><span id="36698"></span>36698</td>
+<td class="instruction">LD E,C</td>
+<td class="comment-1" rowspan="2">Set the distance between the columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36699"></span>36699</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label">Move_GraphicsRight_LineLoop</td>
+<td class="address-2"><span id="36701"></span>36701</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the counters and the line's address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36702"></span>36702</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36703"></span>36703</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Start with an empty pixel.</td>
+</tr>
+<tr>
+<td class="asm-label">Move_GraphicsRight_ColumnLoop</td>
+<td class="address-2"><span id="36704"></span>36704</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="3">Move the byte one pixel right, bringing in the last pixel of the one before.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36705"></span>36705</td>
+<td class="instruction">RR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36707"></span>36707</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36708"></span>36708</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="2">Move to the next column, and loop back to <a href="36698.html#36704">Move_GraphicsRight_ColumnLoop</a> until the line is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36709"></span>36709</td>
+<td class="instruction">DJNZ <a href="36698.html#36704">Move_GraphicsRight_ColumnLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36711"></span>36711</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="3">Put the last pixel into the first column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36712"></span>36712</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36713"></span>36713</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36714"></span>36714</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Move to the next line, and loop back to <a href="36698.html#36701">Move_GraphicsRight_LineLoop</a> until all of the lines are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36715"></span>36715</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36716"></span>36716</td>
+<td class="instruction">DEC C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36717"></span>36717</td>
+<td class="instruction">JR NZ,<a href="36698.html#36701">Move_GraphicsRight_LineLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36719"></span>36719</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36683.html">36683</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36698">Map</a></td>
+<td class="next">
+Next: <a href="36720.html">36720</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/8F5A.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

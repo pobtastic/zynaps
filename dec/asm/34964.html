@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 34964</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 34964. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 34964" />
+<meta property="og:description" content="Zynaps: Routine at 34964. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/34964.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/34964.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 34964",
+"name": "Zynaps: Routine at 34964",
+"description": "Zynaps: Routine at 34964. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/34964.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 34964"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/34964.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34948.html">34948</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34964">Map</a></td>
+<td class="next">
+Next: <a href="35090.html">35090</a>
+</td>
+</tr>
+</table>
+<div class="description">34964: Move Stars</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="43501.html">Interrupt_Playing</a>.
+</div>
+<div class="paragraph">
+Moves every star to the left while the landscape is scrolling, and works out how to draw it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34964"></span>
+<div class="comments">
+<div class="paragraph">
+The stars can be turned off, by changing the instruction which sets their pixel to one which resets it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Stars</td>
+<td class="address-2"><span id="34964"></span>34964</td>
+<td class="instruction">LD HL,33242</td>
+<td class="comment-1" rowspan="3">Test bit 7 of *<a href="33239.html#33242">LevelFlags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34967"></span>34967</td>
+<td class="instruction">BIT 7,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34969"></span>34969</td>
+<td class="instruction">LD A,248</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34971"></span>34971</td>
+<td class="instruction">JR NZ,<a href="34964.html#34975">Move_Stars_SetInstruction</a></td>
+<td class="comment-1" rowspan="2">Use "SET" if the stars are on, or "RES" if they're off.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34973"></span>34973</td>
+<td class="instruction">LD A,184</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34975"></span>
+<div class="comments">
+<div class="paragraph">
+The instruction is changed once here, instead of testing the flag for every star.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Stars_SetInstruction</td>
+<td class="address-2"><span id="34975"></span>34975</td>
+<td class="instruction">LD (35061),A</td>
+<td class="comment-1" rowspan="1">Store the choice in the instruction at <a href="34964.html#35060">Move_Stars_Instruction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34978"></span>34978</td>
+<td class="instruction">LD (35087),SP</td>
+<td class="comment-1" rowspan="1">Store the stack pointer in the instruction which restores it at <a href="34964.html#35086">Move_Stars_Finish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34982"></span>34982</td>
+<td class="instruction">LD HL,33242</td>
+<td class="comment-1" rowspan="2">Fetch *<a href="33239.html#33242">LevelFlags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34985"></span>34985</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34986"></span>34986</td>
+<td class="instruction">LD B,18</td>
+<td class="comment-1" rowspan="1">Set a counter for 18 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34988"></span>34988</td>
+<td class="instruction">LD HL,61764</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the first star and the stack pointer at the first row, in <a href="61740.html">PlayingAreaRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34991"></span>34991</td>
+<td class="instruction">LD DE,32</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34994"></span>34994</td>
+<td class="instruction">LD SP,61740</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34997"></span>
+<div class="comments">
+<div class="paragraph">
+There's one star in each row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Stars_Loop</td>
+<td class="address-2"><span id="34997"></span>34997</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="3">Fetch the address of the row's colours.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34998"></span>34998</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34999"></span>34999</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35000"></span>35000</td>
+<td class="instruction">LD SP,HL</td>
+<td class="comment-1" rowspan="2">Point the stack pointer at the star, and <span class="register">HL</span> at the next one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35001"></span>35001</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35002"></span>35002</td>
+<td class="instruction">BIT 5,C</td>
+<td class="comment-1" rowspan="2">Test if the landscape is scrolling.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35004"></span>35004</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35005"></span>35005</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Fetch the speed and position of the star.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35006"></span>35006</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35007"></span>35007</td>
+<td class="instruction">JR Z,<a href="34964.html#35010">Move_Stars_TestEdge</a></td>
+<td class="comment-1" rowspan="2">Add the speed to the position if the landscape is scrolling.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35009"></span>35009</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="35010"></span>
+<div class="comments">
+<div class="paragraph">
+Positions below 16 are past the left-hand edge.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Stars_TestEdge</td>
+<td class="address-2"><span id="35010"></span>35010</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Jump to <a href="34964.html#35047">Move_Stars_Position</a> if the star is still on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35011"></span>35011</td>
+<td class="instruction">SUB 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35013"></span>35013</td>
+<td class="instruction">JR NC,<a href="34964.html#35047">Move_Stars_Position</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="35015"></span>
+<div class="comments">
+<div class="paragraph">
+This star has gone off the left-hand edge, so replace it with a new one on the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35015"></span>35015</td>
+<td class="instruction">CALL <a href="34116.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="2">Get a random number from <a href="34116.html">Get_RandomNumber</a>, and keep it in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35018"></span>35018</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35019"></span>35019</td>
+<td class="instruction">LD HL,12256</td>
+<td class="comment-1" rowspan="2">Write the new position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35022"></span>35022</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35023"></span>35023</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="8">Write a random speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35024"></span>35024</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35025"></span>35025</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35026"></span>35026</td>
+<td class="instruction">AND %11110000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35028"></span>35028</td>
+<td class="instruction">OR %10000000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35030"></span>35030</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35031"></span>35031</td>
+<td class="instruction">LD H,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35032"></span>35032</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35033"></span>35033</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Choose a random INK from GREEN to WHITE, with BRIGHT on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35034"></span>35034</td>
+<td class="instruction">AND %00000011</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35036"></span>35036</td>
+<td class="instruction">XOR %01000111</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35038"></span>35038</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="3">Fetch the position and the screen address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35039"></span>35039</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35040"></span>35040</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35041"></span>35041</td>
+<td class="instruction">INC SP</td>
+<td class="comment-1" rowspan="4">Write the colour, and put the screen address back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35042"></span>35042</td>
+<td class="instruction">INC SP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35043"></span>35043</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35044"></span>35044</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35045"></span>35045</td>
+<td class="instruction">LD A,31</td>
+<td class="comment-1" rowspan="1">Set the column to the right-hand edge of the screen.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="35047"></span>
+<div class="comments">
+<div class="paragraph">
+Work out the star's screen address and pixel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Stars_Position</td>
+<td class="address-2"><span id="35047"></span>35047</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Fetch the old screen address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35048"></span>35048</td>
+<td class="instruction">XOR C</td>
+<td class="comment-1" rowspan="4">Change the column in the screen address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35049"></span>35049</td>
+<td class="instruction">AND %00011111</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35051"></span>35051</td>
+<td class="instruction">XOR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35052"></span>35052</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35053"></span>35053</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="2">Start with an empty byte, and fetch the low byte of the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35054"></span>35054</td>
+<td class="instruction">LD B,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35056"></span>35056</td>
+<td class="instruction">AND %11100000</td>
+<td class="comment-1" rowspan="1">Keep only bits 5-7, for the pixel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35058"></span>35058</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="2">Move them to where the instruction needs them.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35059"></span>35059</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="35060"></span>
+<div class="comments">
+<div class="paragraph">
+The pixel number is part of the instruction, so it has to be written into the code.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Stars_Instruction</td>
+<td class="address-1"><span id="35060"></span>35060</td>
+<td class="instruction">XOR %11111000</td>
+<td class="comment-1" rowspan="1">Make the instruction for this pixel. The value is changed at <a href="34964.html#34975">Move_Stars_SetInstruction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35062"></span>35062</td>
+<td class="instruction">LD (35066),A</td>
+<td class="comment-1" rowspan="1">Write it to the next instruction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35065"></span>35065</td>
+<td class="instruction">SET 0,B</td>
+<td class="comment-1" rowspan="1">Set the star's pixel.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="35067"></span>
+<div class="comments">
+<div class="paragraph">
+Stars are behind everything, so they're only drawn where there isn't any landscape.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35067"></span>35067</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Point <span class="register">DE</span> at the colour for the star's column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35068"></span>35068</td>
+<td class="instruction">SUB 47</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35070"></span>35070</td>
+<td class="instruction">ADD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35071"></span>35071</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="3">Set the carry flag if the column is empty.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35072"></span>35072</td>
+<td class="instruction">LD A,(DE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35073"></span>35073</td>
+<td class="instruction">CP 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35075"></span>35075</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Fetch the star's colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35076"></span>35076</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35077"></span>35077</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="3">Write the colour and flags, the screen address and the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35078"></span>35078</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35079"></span>35079</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35080"></span>35080</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="3">Move past the star, to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35081"></span>35081</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35082"></span>35082</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35083"></span>35083</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch the registers back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35084"></span>35084</td>
+<td class="instruction">DJNZ <a href="34964.html#34997">Move_Stars_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter and loop back to <a href="34964.html#34997">Move_Stars_Loop</a> until all of the stars are moved.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="35086"></span>
+<div class="comments">
+<div class="paragraph">
+All of the stars have been moved.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Stars_Finish</td>
+<td class="address-1"><span id="35086"></span>35086</td>
+<td class="instruction">LD SP,0</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer. The value is written here near the start of the routine.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35089"></span>35089</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34948.html">34948</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34964">Map</a></td>
+<td class="next">
+Next: <a href="35090.html">35090</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/8894.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

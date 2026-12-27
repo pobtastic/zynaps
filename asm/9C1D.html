@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 9C1D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 9C1D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 9C1D" />
+<meta property="og:description" content="Zynaps: Routine at 9C1D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/9C1D.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/9C1D.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 9C1D",
+"name": "Zynaps: Routine at 9C1D",
+"description": "Zynaps: Routine at 9C1D. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/9C1D.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 9C1D"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/9C1D.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9C03.html">9C03</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9c1d">Map</a></td>
+<td class="next">
+Next: <a href="9C83.html">9C83</a>
+</td>
+</tr>
+</table>
+<div class="description">9C1D: Fire Laser</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="9A5B.html">Object_UpdateShip</a>.
+</div>
+<div class="paragraph">
+Fires a shot from the ship's laser. The player can have one shot on-screen, plus one more for each level of laser power.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Pointer to the ship</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_Laser</td>
+<td class="address-2"><span id="9c1d"></span>9C1D</td>
+<td class="instruction">LD HL,$80BA</td>
+<td class="comment-1" rowspan="4">Return if *<a href="80BA.html">LaserShotsAvailable</a> is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c20"></span>9C20</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c21"></span>9C21</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c22"></span>9C22</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c23"></span>9C23</td>
+<td class="instruction">LD IX,($7F99)</td>
+<td class="comment-1" rowspan="4">Return if the player already has as many shots as their laser power allows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c27"></span>9C27</td>
+<td class="instruction">ADD A,(IX+$0A)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c2a"></span>9C2A</td>
+<td class="instruction">CP $04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c2c"></span>9C2C</td>
+<td class="instruction">RET C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c2d"></span>9C2D</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="1">Take one from the shots available.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c2e"></span>9C2E</td>
+<td class="instruction">LD B,$04</td>
+<td class="comment-1" rowspan="3">Point <span class="register">IX</span> at <a href="F36C.html#f4f8">Object_LaserShots</a>, and set a counter for 04 shots.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c30"></span>9C30</td>
+<td class="instruction">LD IX,$F4F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c34"></span>9C34</td>
+<td class="instruction">LD DE,$002C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9c37"></span>
+<div class="comments">
+<div class="paragraph">
+The laser has four objects, whatever the laser power is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_Laser_FindShot</td>
+<td class="address-2"><span id="9c37"></span>9C37</td>
+<td class="instruction">BIT 7,(IX+$08)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9C1D.html#9c42">Fire_Laser_Create</a> if this shot isn't active.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c3b"></span>9C3B</td>
+<td class="instruction">JR Z,<a href="9C1D.html#9c42">Fire_Laser_Create</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c3d"></span>9C3D</td>
+<td class="instruction">ADD IX,DE</td>
+<td class="comment-1" rowspan="2">Move to the next shot, and loop back to <a href="9C1D.html#9c37">Fire_Laser_FindShot</a> until they've all been checked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c3f"></span>9C3F</td>
+<td class="instruction">DJNZ <a href="9C1D.html#9c37">Fire_Laser_FindShot</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c41"></span>9C41</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9c42"></span>
+<div class="comments">
+<div class="paragraph">
+This shot is free. One in every three comes from the top of the ship, and the others come from the bottom.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_Laser_Create</td>
+<td class="address-2"><span id="9c42"></span>9C42</td>
+<td class="instruction">SET 7,(IX+$08)</td>
+<td class="comment-1" rowspan="1">Make the shot active.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c46"></span>9C46</td>
+<td class="instruction">LD L,(IY+$05)</td>
+<td class="comment-1" rowspan="3">Fetch the ship's vertical position, and the distance to the bottom.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c49"></span>9C49</td>
+<td class="instruction">LD H,(IY+$06)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c4c"></span>9C4C</td>
+<td class="instruction">LD DE,$01E0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c4f"></span>9C4F</td>
+<td class="instruction">LD A,(IY+$26)</td>
+<td class="comment-1" rowspan="4">Count the shot, and jump to <a href="9C1D.html#9c5b">Fire_Laser_SetPosition</a> unless it's the third.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c52"></span>9C52</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c53"></span>9C53</td>
+<td class="instruction">CP $03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c55"></span>9C55</td>
+<td class="instruction">JR C,<a href="9C1D.html#9c5b">Fire_Laser_SetPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c57"></span>9C57</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="3">Go back to the first, and use the distance to the top.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c58"></span>9C58</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c59"></span>9C59</td>
+<td class="instruction">LD E,$20</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9c5b"></span>
+<div class="comments">
+<div class="paragraph">
+The shot starts from the top or the bottom of the ship.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_Laser_SetPosition</td>
+<td class="address-2"><span id="9c5b"></span>9C5B</td>
+<td class="instruction">LD (IY+$26),A</td>
+<td class="comment-1" rowspan="4">Store the count, and set the vertical position of the shot.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c5e"></span>9C5E</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c5f"></span>9C5F</td>
+<td class="instruction">LD (IX+$05),L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c62"></span>9C62</td>
+<td class="instruction">LD (IX+$06),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c65"></span>9C65</td>
+<td class="instruction">LD L,(IY+$03)</td>
+<td class="comment-1" rowspan="6">Start one column in front of the ship's position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c68"></span>9C68</td>
+<td class="instruction">LD H,(IY+$04)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c6b"></span>9C6B</td>
+<td class="instruction">LD DE,$0100</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c6e"></span>9C6E</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c6f"></span>9C6F</td>
+<td class="instruction">LD (IX+$03),L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c72"></span>9C72</td>
+<td class="instruction">LD (IX+$04),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c75"></span>9C75</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="2">Call <a href="B2F0.html">Request_Sound</a> for sound 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c77"></span>9C77</td>
+<td class="instruction">CALL <a href="B2F0.html">Request_Sound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c7a"></span>9C7A</td>
+<td class="instruction">LD HL,$7F77</td>
+<td class="comment-1" rowspan="5">Write 06 to *<a href="7F77.html">PanelPulseTimer</a>, unless there's already a pulse on the status panel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c7d"></span>9C7D</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c7e"></span>9C7E</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c7f"></span>9C7F</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c80"></span>9C80</td>
+<td class="instruction">LD (HL),$06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c82"></span>9C82</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9C03.html">9C03</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9c1d">Map</a></td>
+<td class="next">
+Next: <a href="9C83.html">9C83</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/39965.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

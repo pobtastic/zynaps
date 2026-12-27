@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 37987</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 37987. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 37987" />
+<meta property="og:description" content="Zynaps: Routine at 37987. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/37987.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/37987.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 37987",
+"name": "Zynaps: Routine at 37987",
+"description": "Zynaps: Routine at 37987. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/37987.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 37987"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/37987.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37953.html">37953</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37987">Map</a></td>
+<td class="next">
+Next: <a href="38091.html">38091</a>
+</td>
+</tr>
+</table>
+<div class="description">37987: Update Objects</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="43501.html">Interrupt_Playing</a>.
+</div>
+<div class="paragraph">
+Runs the routine for every active object, which moves it and deals with anything it's hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Objects</td>
+<td class="address-2"><span id="37987"></span>37987</td>
+<td class="instruction">LD HL,38732</td>
+<td class="comment-1" rowspan="2">Reset bit 7 of *<a href="38732.html">LandingAttempts</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37990"></span>37990</td>
+<td class="instruction">RES 7,(HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37992"></span>
+<div class="comments">
+<div class="paragraph">
+The ship is always updated first, even if it isn't active.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37992"></span>37992</td>
+<td class="instruction">LD IY,62316</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at <a href="62316.html">Object_Ship</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37996"></span>37996</td>
+<td class="instruction">LD A,(IY+7)</td>
+<td class="comment-1" rowspan="3">Call <a href="37346.html">Run_RoutineFromTable</a> to run its routine from <a href="33018.html">JumpTable_Objects</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37999"></span>37999</td>
+<td class="instruction">LD HL,33018</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38002"></span>38002</td>
+<td class="instruction">CALL <a href="37346.html">Run_RoutineFromTable</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38005"></span>
+<div class="comments">
+<div class="paragraph">
+The other objects are updated from last to first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38005"></span>38005</td>
+<td class="instruction">LD IY,62976</td>
+<td class="comment-1" rowspan="3">Start the others with the last one, at <a href="62316.html#62976">Object_CornerMarkers</a>, and set the counters for 15 objects.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38009"></span>38009</td>
+<td class="instruction">LD B,15</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38011"></span>38011</td>
+<td class="instruction">LD C,B</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Objects_Loop</td>
+<td class="address-2"><span id="38012"></span>38012</td>
+<td class="instruction">BIT 7,(IY+8)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37987.html#38030">Update_Objects_Next</a> if the object isn't active.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38016"></span>38016</td>
+<td class="instruction">JR Z,<a href="37987.html#38030">Update_Objects_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38018"></span>38018</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1">Count another active object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38019"></span>38019</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="5">Call <a href="37346.html">Run_RoutineFromTable</a> to run its routine from <a href="33018.html">JumpTable_Objects</a>, keeping the counters.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38020"></span>38020</td>
+<td class="instruction">LD A,(IY+7)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38023"></span>38023</td>
+<td class="instruction">LD HL,33018</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38026"></span>38026</td>
+<td class="instruction">CALL <a href="37346.html">Run_RoutineFromTable</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38029"></span>38029</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38030"></span>
+<div class="comments">
+<div class="paragraph">
+This object is finished, or wasn't active.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Objects_Next</td>
+<td class="address-2"><span id="38030"></span>38030</td>
+<td class="instruction">LD DE,65492</td>
+<td class="comment-1" rowspan="2">Move to the object before this one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38033"></span>38033</td>
+<td class="instruction">ADD IY,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38035"></span>38035</td>
+<td class="instruction">LD HL,32646</td>
+<td class="comment-1" rowspan="7">Make a noise if *<a href="32638.html#32647">Noise_Objects_Mask</a> is set for this interrupt.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38038"></span>38038</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38039"></span>38039</td>
+<td class="instruction">XOR %00011000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38041"></span>38041</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38042"></span>38042</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38043"></span>38043</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38044"></span>38044</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38046"></span>38046</td>
+<td class="instruction">DJNZ <a href="37987.html#38012">Update_Objects_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter and loop back to <a href="37987.html#38012">Update_Objects_Loop</a> until all of the objects are done.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38048"></span>
+<div class="comments">
+<div class="paragraph">
+Objects which aren't active don't take any time, so wait if there were a lot of them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38048"></span>38048</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="4">Jump to <a href="37987.html#38062">Update_Objects_ClearHits</a> if fewer than 8 objects weren't active, or work out how many extra there were.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38049"></span>38049</td>
+<td class="instruction">CP 8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38051"></span>38051</td>
+<td class="instruction">JR C,<a href="37987.html#38062">Update_Objects_ClearHits</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38053"></span>38053</td>
+<td class="instruction">SUB 7</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38055"></span>
+<div class="comments">
+<div class="paragraph">
+There's time to use up for each of the extra objects.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Objects_Wait</td>
+<td class="address-2"><span id="38055"></span>38055</td>
+<td class="instruction">LD B,128</td>
+<td class="comment-1" rowspan="1">Set a short delay.</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Objects_WaitLoop</td>
+<td class="address-2"><span id="38057"></span>38057</td>
+<td class="instruction">DJNZ <a href="37987.html#38057">Update_Objects_WaitLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the delay and loop back to <a href="37987.html#38057">Update_Objects_WaitLoop</a> until it's zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38059"></span>38059</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Loop back to <a href="37987.html#38055">Update_Objects_Wait</a> for each extra object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38060"></span>38060</td>
+<td class="instruction">JR NZ,<a href="37987.html#38055">Update_Objects_Wait</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38062"></span>
+<div class="comments">
+<div class="paragraph">
+Everything has dealt with what it hit, so clear all of the collisions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Objects_ClearHits</td>
+<td class="address-2"><span id="38062"></span>38062</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="5">Write 0 to *<a href="32955.html">EnemiesHit</a> and the three bytes at <a href="32992.html">32995</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38063"></span>38063</td>
+<td class="instruction">LD (32955),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38066"></span>38066</td>
+<td class="instruction">LD (32995),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38069"></span>38069</td>
+<td class="instruction">LD (32996),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38072"></span>38072</td>
+<td class="instruction">LD (32997),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38075"></span>38075</td>
+<td class="instruction">LD (62329),A</td>
+<td class="comment-1" rowspan="1">Clear the enemies hit by the ship.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38078"></span>38078</td>
+<td class="instruction">LD HL,62725</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the enemies hit by the first laser shot, and set a counter for 7 objects.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38081"></span>38081</td>
+<td class="instruction">LD DE,44</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38084"></span>38084</td>
+<td class="instruction">LD B,7</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Objects_ClearLoop</td>
+<td class="address-2"><span id="38086"></span>38086</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="3">Clear the enemies hit, and loop back to <a href="37987.html#38086">Update_Objects_ClearLoop</a> until all of the objects are done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38087"></span>38087</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38088"></span>38088</td>
+<td class="instruction">DJNZ <a href="37987.html#38086">Update_Objects_ClearLoop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38090"></span>38090</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37953.html">37953</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37987">Map</a></td>
+<td class="next">
+Next: <a href="38091.html">38091</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/9463.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

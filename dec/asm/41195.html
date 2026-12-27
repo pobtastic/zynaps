@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 41195</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 41195. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 41195" />
+<meta property="og:description" content="Zynaps: Routine at 41195. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/41195.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/41195.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 41195",
+"name": "Zynaps: Routine at 41195",
+"description": "Zynaps: Routine at 41195. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/41195.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 41195"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/41195.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41022.html">41022</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#41195">Map</a></td>
+<td class="next">
+Next: <a href="41416.html">41416</a>
+</td>
+</tr>
+</table>
+<div class="description">41195: Fire Enemy Shot</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="40840.html">Object_UpdateEnemy</a>, <a href="40904.html">Object_UpdateTargetEnemy</a> and <a href="41022.html">Object_UpdateLargeEnemy</a>.
+</div>
+<div class="paragraph">
+Decides if an enemy should fire, and creates the shot.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Pointer to the enemy</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41195"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#enemies_dont_shoot_alt">Enemies don't shoot (alt)</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_EnemyShot</td>
+<td class="address-2"><span id="41195"></span>41195</td>
+<td class="instruction">LD A,(IY+24)</td>
+<td class="comment-1" rowspan="3">Return if this enemy never fires.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41198"></span>41198</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41199"></span>41199</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41200"></span>41200</td>
+<td class="instruction">BIT 6,(IY+8)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="41195.html#41214">Fire_EnemyShot_TestTurn</a> if it's already fired.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41204"></span>41204</td>
+<td class="instruction">JR NZ,<a href="41195.html#41214">Fire_EnemyShot_TestTurn</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41206"></span>41206</td>
+<td class="instruction">LD A,(32999)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="41195.html#41235">Fire_EnemyShot_FindShot</a> if it's in the column from *<a href="32999.html">EnemyFireColumn</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41209"></span>41209</td>
+<td class="instruction">CP (IY+4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41212"></span>41212</td>
+<td class="instruction">JR Z,<a href="41195.html#41235">Fire_EnemyShot_FindShot</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41214"></span>
+<div class="comments">
+<div class="paragraph">
+Otherwise, leave it to chance. Each enemy only gets one interrupt in eight.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_EnemyShot_TestTurn</td>
+<td class="address-2"><span id="41214"></span>41214</td>
+<td class="instruction">LD HL,32611</td>
+<td class="comment-1" rowspan="4">Return unless *<a href="32611.html">RotatingBit</a> shows that it's this enemy's turn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41217"></span>41217</td>
+<td class="instruction">LD A,(IY+36)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41220"></span>41220</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41221"></span>41221</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41222"></span>41222</td>
+<td class="instruction">CALL <a href="34116.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="4">Get a random number from <a href="34116.html">Get_RandomNumber</a>, and jump to <a href="41195.html#41235">Fire_EnemyShot_FindShot</a> if it's less than *<a href="33000.html">EnemyFireChance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41225"></span>41225</td>
+<td class="instruction">LD HL,33000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41228"></span>41228</td>
+<td class="instruction">SUB (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41229"></span>41229</td>
+<td class="instruction">JR C,<a href="41195.html#41235">Fire_EnemyShot_FindShot</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41231"></span>41231</td>
+<td class="instruction">CP (IY+24)</td>
+<td class="comment-1" rowspan="2">Return unless the rest is less than this enemy's own chance of firing.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41234"></span>41234</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41235"></span>
+<div class="comments">
+<div class="paragraph">
+The enemy should fire, but there are only three shots between all of them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_EnemyShot_FindShot</td>
+<td class="address-2"><span id="41235"></span>41235</td>
+<td class="instruction">LD HL,32884</td>
+<td class="comment-1" rowspan="5">Return if *<a href="32884.html">EnemyShotsAvailable</a> is zero, or take one from it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41238"></span>41238</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41239"></span>41239</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41240"></span>41240</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41241"></span>41241</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41242"></span>41242</td>
+<td class="instruction">LD IX,62580</td>
+<td class="comment-1" rowspan="3">Point <span class="register">IX</span> at <a href="62316.html#62580">Object_EnemyShots</a>, and set a counter for 3 shots.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41246"></span>41246</td>
+<td class="instruction">LD DE,44</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41249"></span>41249</td>
+<td class="instruction">LD B,3</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41251"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#enemies_dont_shoot">Enemies don't shoot</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_EnemyShot_FindLoop</td>
+<td class="address-2"><span id="41251"></span>41251</td>
+<td class="instruction">BIT 7,(IX+8)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="41195.html#41261">Fire_EnemyShot_Create</a> if this shot isn't active.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41255"></span>41255</td>
+<td class="instruction">JR Z,<a href="41195.html#41261">Fire_EnemyShot_Create</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41257"></span>41257</td>
+<td class="instruction">ADD IX,DE</td>
+<td class="comment-1" rowspan="2">Move to the next shot, and loop back to <a href="41195.html#41251">Fire_EnemyShot_FindLoop</a> until they've all been checked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41259"></span>41259</td>
+<td class="instruction">DJNZ <a href="41195.html#41251">Fire_EnemyShot_FindLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41261"></span>
+<div class="comments">
+<div class="paragraph">
+This shot is free, so put it in front of the enemy.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_EnemyShot_Create</td>
+<td class="address-2"><span id="41261"></span>41261</td>
+<td class="instruction">SET 7,(IX+8)</td>
+<td class="comment-1" rowspan="1">Make the shot active.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41265"></span>41265</td>
+<td class="instruction">LD DE,384</td>
+<td class="comment-1" rowspan="6">Start one and a half columns across from the enemy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41268"></span>41268</td>
+<td class="instruction">LD L,(IY+3)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41271"></span>41271</td>
+<td class="instruction">LD H,(IY+4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41274"></span>41274</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41275"></span>41275</td>
+<td class="instruction">LD (IX+3),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41279"></span>41279</td>
+<td class="instruction">LD (IX+4),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41282"></span>41282</td>
+<td class="instruction">LD L,(IY+5)</td>
+<td class="comment-1" rowspan="3">Start one and a half rows down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41285"></span>41285</td>
+<td class="instruction">LD H,(IY+6)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41288"></span>41288</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41289"></span>41289</td>
+<td class="instruction">BIT 4,H</td>
+<td class="comment-1" rowspan="3">Use the bottom row if that's below the playing area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41291"></span>41291</td>
+<td class="instruction">JR Z,<a href="41195.html#41295">Fire_EnemyShot_SetRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41293"></span>41293</td>
+<td class="instruction">LD H,15</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41295"></span>
+<div class="comments">
+<div class="paragraph">
+The shot is always somewhere in the playing area.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_EnemyShot_SetRow</td>
+<td class="address-2"><span id="41295"></span>41295</td>
+<td class="instruction">LD (IX+5),0</td>
+<td class="comment-1" rowspan="2">Store the vertical position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41299"></span>41299</td>
+<td class="instruction">LD (IX+6),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41302"></span>41302</td>
+<td class="instruction">PUSH IY</td>
+<td class="comment-1" rowspan="1">Stash the enemy pointer on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41304"></span>
+<div class="comments">
+<div class="paragraph">
+Copy how this enemy fires, which came from <a href="27413.html">Data_EnemyFireTypes</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41304"></span>41304</td>
+<td class="instruction">LD A,(IY+25)</td>
+<td class="comment-1" rowspan="1">Fetch the byte for the speed and turning.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41307"></span>41307</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41309"></span>41309</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Copy the speed into <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41310"></span>41310</td>
+<td class="instruction">LD A,(IY+32)</td>
+<td class="comment-1" rowspan="3">Set how often the shot can turn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41313"></span>41313</td>
+<td class="instruction">LD (IX+39),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41316"></span>41316</td>
+<td class="instruction">LD (IX+40),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41319"></span>41319</td>
+<td class="instruction">LD A,(IY+25)</td>
+<td class="comment-1" rowspan="2">Fetch the byte for the speed and turning again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41322"></span>41322</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41323"></span>41323</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41325"></span>41325</td>
+<td class="instruction">LD (IX+23),A</td>
+<td class="comment-1" rowspan="1">Store the speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41328"></span>41328</td>
+<td class="instruction">XOR C</td>
+<td class="comment-1" rowspan="5">Store how far it can turn each time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41329"></span>41329</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41330"></span>41330</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41331"></span>41331</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41332"></span>41332</td>
+<td class="instruction">LD (IX+43),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41335"></span>41335</td>
+<td class="instruction">LD A,(IY+34)</td>
+<td class="comment-1" rowspan="2">Set how long the shot will last.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41338"></span>41338</td>
+<td class="instruction">LD (IX+38),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41341"></span>41341</td>
+<td class="instruction">LD A,(IY+33)</td>
+<td class="comment-1" rowspan="3">Fetch how it's aimed, and point <span class="register">IY</span> at the shot (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41344"></span>41344</td>
+<td class="instruction">PUSH IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41346"></span>41346</td>
+<td class="instruction">POP IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41348"></span>41348</td>
+<td class="instruction">BIT 0,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="41195.html#41369">Fire_EnemyShot_AimAtShip</a> if it's aimed at the ship.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41350"></span>41350</td>
+<td class="instruction">JR NZ,<a href="41195.html#41369">Fire_EnemyShot_AimAtShip</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41352"></span>41352</td>
+<td class="instruction">BIT 1,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="41195.html#41362">Fire_EnemyShot_RandomDirection</a> if it goes in a random direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41354"></span>41354</td>
+<td class="instruction">JR NZ,<a href="41195.html#41362">Fire_EnemyShot_RandomDirection</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41356"></span>41356</td>
+<td class="instruction">AND %11111100</td>
+<td class="comment-1" rowspan="1">Keep only bits 2-7, for a direction which never changes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41358"></span>41358</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="3">Move the direction to the right bits and jump to <a href="41195.html#41395">Fire_EnemyShot_SetDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41359"></span>41359</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41360"></span>41360</td>
+<td class="instruction">JR <a href="41195.html#41395">Fire_EnemyShot_SetDirection</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41362"></span>
+<div class="comments">
+<div class="paragraph">
+Fire in a random direction.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_EnemyShot_RandomDirection</td>
+<td class="address-2"><span id="41362"></span>41362</td>
+<td class="instruction">LD A,(32625)</td>
+<td class="comment-1" rowspan="1">Fetch the last random number from *<a href="32625.html">RandomNumberSeeds</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41365"></span>41365</td>
+<td class="instruction">AND %00111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41367"></span>41367</td>
+<td class="instruction">JR <a href="41195.html#41395">Fire_EnemyShot_SetDirection</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="41195.html#41395">Fire_EnemyShot_SetDirection</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41369"></span>
+<div class="comments">
+<div class="paragraph">
+Aim at the ship.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_EnemyShot_AimAtShip</td>
+<td class="address-2"><span id="41369"></span>41369</td>
+<td class="instruction">BIT 1,A</td>
+<td class="comment-1" rowspan="3">Jump to <a href="41195.html#41383">Fire_EnemyShot_FindShip</a> if the aim is perfect.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41371"></span>41371</td>
+<td class="instruction">LD C,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41373"></span>41373</td>
+<td class="instruction">JR Z,<a href="41195.html#41383">Fire_EnemyShot_FindShip</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41375"></span>41375</td>
+<td class="instruction">LD A,(32625)</td>
+<td class="comment-1" rowspan="1">Fetch the last random number from *<a href="32625.html">RandomNumberSeeds</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41378"></span>41378</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41380"></span>41380</td>
+<td class="instruction">SUB 4</td>
+<td class="comment-1" rowspan="2">Miss by up to 4 in either direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41382"></span>41382</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41383"></span>
+<div class="comments">
+<div class="paragraph">
+The aim is adjusted after finding the right direction.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_EnemyShot_FindShip</td>
+<td class="address-2"><span id="41383"></span>41383</td>
+<td class="instruction">LD IX,62316</td>
+<td class="comment-1" rowspan="4">Call <a href="39071.html">Get_Direction</a> to find the direction of <a href="62316.html">Object_Ship</a> (the ship).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41387"></span>41387</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41388"></span>41388</td>
+<td class="instruction">CALL <a href="39071.html">Get_Direction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41391"></span>41391</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41392"></span>41392</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1">Add the amount to miss by.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41393"></span>41393</td>
+<td class="instruction">AND %00111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-5.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41395"></span>
+<div class="comments">
+<div class="paragraph">
+The direction has been chosen, whichever way that was.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_EnemyShot_SetDirection</td>
+<td class="address-2"><span id="41395"></span>41395</td>
+<td class="instruction">LD (IY+22),A</td>
+<td class="comment-1" rowspan="3">Store the direction, and call <a href="39153.html">Set_Speed</a> with the shot's speed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41398"></span>41398</td>
+<td class="instruction">LD B,(IY+23)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41401"></span>41401</td>
+<td class="instruction">CALL <a href="39153.html">Set_Speed</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41404"></span>41404</td>
+<td class="instruction">POP IY</td>
+<td class="comment-1" rowspan="1">Restore the enemy pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41406"></span>41406</td>
+<td class="instruction">SET 6,(IY+8)</td>
+<td class="comment-1" rowspan="1">Show that this enemy has fired.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41410"></span>41410</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Call <a href="45808.html">Request_Sound</a> for sound 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41412"></span>41412</td>
+<td class="instruction">CALL <a href="45808.html">Request_Sound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41415"></span>41415</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41022.html">41022</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#41195">Map</a></td>
+<td class="next">
+Next: <a href="41416.html">41416</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../../asm/A0EB.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

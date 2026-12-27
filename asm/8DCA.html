@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Zynaps: Routine at 8DCA</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zynaps: Routine at 8DCA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Zynaps: Routine at 8DCA" />
+<meta property="og:description" content="Zynaps: Routine at 8DCA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/zynaps/asm/8DCA.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/zynaps/asm/8DCA.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Zynaps: Routine at 8DCA",
+"name": "Zynaps: Routine at 8DCA",
+"description": "Zynaps: Routine at 8DCA. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Zynaps",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/8DCA.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Zynaps"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 8DCA"
+,"item": "https://skoolkit.arcadegeek.co.uk/zynaps/asm/8DCA.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../zynaps.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8D7A.html">8D7A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8dca">Map</a></td>
+<td class="next">
+Next: <a href="8EA1.html">8EA1</a>
+</td>
+</tr>
+</table>
+<div class="description">8DCA: Draw Landscape Piece</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="8D7A.html">Draw_LandscapeLayout</a>.
+</div>
+<div class="paragraph">
+Draws all of the blocks in a piece of the landscape into the landscape map.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Piece number</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_LandscapePiece</td>
+<td class="address-2"><span id="8dca"></span>8DCA</td>
+<td class="instruction">LD HL,$7F76</td>
+<td class="comment-1" rowspan="3">Return if *<a href="7F76.html">SkipLandscapeDrawingFlag</a> is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dcd"></span>8DCD</td>
+<td class="instruction">BIT 0,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dcf"></span>8DCF</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dd0"></span>8DD0</td>
+<td class="instruction">LD HL,$749A</td>
+<td class="comment-1" rowspan="8">Look up the piece in <a href="749A.html">Table_LandscapePieces</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dd3"></span>8DD3</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dd4"></span>8DD4</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dd5"></span>8DD5</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dd7"></span>8DD7</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dd8"></span>8DD8</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dd9"></span>8DD9</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dda"></span>8DDA</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8ddb"></span>
+<div class="comments">
+<div class="paragraph">
+A piece is made of blocks, but it can use other pieces as well.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_LandscapePiece_Loop</td>
+<td class="address-2"><span id="8ddb"></span>8DDB</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="4">Fetch the next byte, and jump to <a href="8DCA.html#8df4">Draw_LandscapePiece_Block</a> if this is a block.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ddc"></span>8DDC</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ddd"></span>8DDD</td>
+<td class="instruction">AND A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dde"></span>8DDE</td>
+<td class="instruction">JP P,<a href="8DCA.html#8df4">Draw_LandscapePiece_Block</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8de1"></span>8DE1</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="2">Return if this is the end of the piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8de3"></span>8DE3</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8de4"></span>8DE4</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="3">Compare the optional parts it belongs to with *<a href="8021.html">OptionalParts</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8de5"></span>8DE5</td>
+<td class="instruction">LD HL,$8021</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8de8"></span>8DE8</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8de9"></span>8DE9</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="2">Fetch the number of the other piece.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dea"></span>8DEA</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8deb"></span>8DEB</td>
+<td class="instruction">JR Z,<a href="8DCA.html#8ddb">Draw_LandscapePiece_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8DCA.html#8ddb">Draw_LandscapePiece_Loop</a> if it shouldn't be drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ded"></span>8DED</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="3">Call <a href="8DCA.html">Draw_LandscapePiece</a>, keeping the pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dee"></span>8DEE</td>
+<td class="instruction">CALL <a href="8DCA.html#8dca">Draw_LandscapePiece</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8df1"></span>8DF1</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8df2"></span>8DF2</td>
+<td class="instruction">JR <a href="8DCA.html#8ddb">Draw_LandscapePiece_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8DCA.html#8ddb">Draw_LandscapePiece_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8df4"></span>
+<div class="comments">
+<div class="paragraph">
+Draw one block.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_LandscapePiece_Block</td>
+<td class="address-2"><span id="8df4"></span>8DF4</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="2">Copy the row and flags into <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8df5"></span>8DF5</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8df6"></span>8DF6</td>
+<td class="instruction">AND %00011111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4, for the row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8df8"></span>8DF8</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="2">Store the row in <span class="register">D</span>, and leave the flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8df9"></span>8DF9</td>
+<td class="instruction">XOR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dfa"></span>8DFA</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="5">Move the flags to bits 0-2, and store them in the instruction at <a href="8EA1.html#8eac">Draw_LandscapeBlockRow_AddFlags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dfb"></span>8DFB</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dfc"></span>8DFC</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dfd"></span>8DFD</td>
+<td class="instruction">LD ($8EAD),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e00"></span>8E00</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e01"></span>8E01</td>
+<td class="instruction">LD A,($8021)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8DCA.html#8e0c">Draw_LandscapePiece_Position</a> if this block should be drawn, using *<a href="8021.html">OptionalParts</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e04"></span>8E04</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e05"></span>8E05</td>
+<td class="instruction">JR NZ,<a href="8DCA.html#8e0c">Draw_LandscapePiece_Position</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e07"></span>8E07</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3">Move past the rest of the block.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e08"></span>8E08</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e09"></span>8E09</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e0a"></span>8E0A</td>
+<td class="instruction">JR <a href="8DCA.html#8ddb">Draw_LandscapePiece_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8DCA.html#8ddb">Draw_LandscapePiece_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e0c"></span>
+<div class="comments">
+<div class="paragraph">
+Work out where the block goes. The changes for flipped blocks are made to the instructions in <a href="8EA1.html">Draw_LandscapeBlockRow</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_LandscapePiece_Position</td>
+<td class="address-2"><span id="8e0c"></span>8E0C</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e0d"></span>8E0D</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e0e"></span>8E0E</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e10"></span>8E10</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="4">Store the column, fetch the block number and stash the piece pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e11"></span>8E11</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e12"></span>8E12</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e13"></span>8E13</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e14"></span>8E14</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="11">Look up the block in <a href="7783.html">Table_LandscapeBlocks</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e15"></span>8E15</td>
+<td class="instruction">LD HL,$7783</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e18"></span>8E18</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e19"></span>8E19</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e1a"></span>8E1A</td>
+<td class="instruction">LD A,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e1c"></span>8E1C</td>
+<td class="instruction">ADC A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e1d"></span>8E1D</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e1e"></span>8E1E</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e1f"></span>8E1F</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e20"></span>8E20</td>
+<td class="instruction">LD H,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e21"></span>8E21</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e22"></span>8E22</td>
+<td class="instruction">BIT 1,C</td>
+<td class="comment-1" rowspan="3">Draw from left to right, and jump to <a href="8DCA.html#8e2e">Draw_LandscapePiece_SetDirection</a> unless the block is mirrored.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e24"></span>8E24</td>
+<td class="instruction">LD A,$1C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e26"></span>8E26</td>
+<td class="instruction">JR Z,<a href="8DCA.html#8e2e">Draw_LandscapePiece_SetDirection</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e28"></span>8E28</td>
+<td class="instruction">LD A,$07</td>
+<td class="comment-1" rowspan="4">Start 07 columns further along, and draw from right to left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e2a"></span>8E2A</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e2b"></span>8E2B</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e2c"></span>8E2C</td>
+<td class="instruction">LD A,$1D</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e2e"></span>
+<div class="comments">
+<div class="paragraph">
+The same change is made to two instructions, one for the tiles and one for the colours.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_LandscapePiece_SetDirection</td>
+<td class="address-2"><span id="8e2e"></span>8E2E</td>
+<td class="instruction">LD ($8EBF),A</td>
+<td class="comment-1" rowspan="3">Change the instructions which move to the next column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e31"></span>8E31</td>
+<td class="instruction">SUB $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e33"></span>8E33</td>
+<td class="instruction">LD ($8EC0),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e36"></span>8E36</td>
+<td class="instruction">BIT 0,C</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8DCA.html#8e4a">Draw_LandscapePiece_UpsideDown</a> if the block is upside down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e38"></span>8E38</td>
+<td class="instruction">LD A,$14</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e3a"></span>8E3A</td>
+<td class="instruction">JR NZ,<a href="8DCA.html#8e4a">Draw_LandscapePiece_UpsideDown</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e3c"></span>8E3C</td>
+<td class="instruction">LD ($8E94),A</td>
+<td class="comment-1" rowspan="1">Draw from top to bottom.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e3f"></span>8E3F</td>
+<td class="instruction">LD A,$12</td>
+<td class="comment-1" rowspan="4">Jump to <a href="8DCA.html#8e47">Draw_LandscapePiece_CropRows</a> if the block goes past the bottom of the landscape.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e41"></span>8E41</td>
+<td class="instruction">SUB D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e42"></span>8E42</td>
+<td class="instruction">SUB (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e43"></span>8E43</td>
+<td class="instruction">JP M,<a href="8DCA.html#8e47">Draw_LandscapePiece_CropRows</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e46"></span>8E46</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">All of the rows fit.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e47"></span>
+<div class="comments">
+<div class="paragraph">
+The part of the block which is below the landscape is left out.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_LandscapePiece_CropRows</td>
+<td class="address-2"><span id="8e47"></span>8E47</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="2">Use only the rows which fit, and jump to <a href="8DCA.html#8e54">Draw_LandscapePiece_FindAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e48"></span>8E48</td>
+<td class="instruction">JR <a href="8DCA.html#8e54">Draw_LandscapePiece_FindAddress</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e4a"></span>
+<div class="comments">
+<div class="paragraph">
+An upside down block starts at the bottom.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_LandscapePiece_UpsideDown</td>
+<td class="address-2"><span id="8e4a"></span>8E4A</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Start with the last row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e4b"></span>8E4B</td>
+<td class="instruction">ADD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e4c"></span>8E4C</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e4d"></span>8E4D</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e4e"></span>8E4E</td>
+<td class="instruction">LD A,$15</td>
+<td class="comment-1" rowspan="2">Draw from bottom to top.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e50"></span>8E50</td>
+<td class="instruction">LD ($8E94),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e53"></span>8E53</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the number of rows.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e54"></span>
+<div class="comments">
+<div class="paragraph">
+The size and direction are known, so work out where to start.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_LandscapePiece_FindAddress</td>
+<td class="address-2"><span id="8e54"></span>8E54</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="3">Set a counter for the rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e55"></span>8E55</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e56"></span>8E56</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e57"></span>8E57</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="4">Work out whether to start with an odd or an even row, and stash it on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e58"></span>8E58</td>
+<td class="instruction">XOR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e59"></span>8E59</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e5a"></span>8E5A</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e5b"></span>8E5B</td>
+<td class="instruction">RL E</td>
+<td class="comment-1" rowspan="6">Point <span class="register">DE</span> at the row in the landscape map.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e5d"></span>8E5D</td>
+<td class="instruction">SRL D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e5f"></span>8E5F</td>
+<td class="instruction">RR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e61"></span>8E61</td>
+<td class="instruction">LD A,$B7</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e63"></span>8E63</td>
+<td class="instruction">ADD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e64"></span>8E64</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e65"></span>8E65</td>
+<td class="instruction">LD A,($801E)</td>
+<td class="comment-1" rowspan="3">Add the column, using *<a href="801E.html">LandscapeColumn</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e68"></span>8E68</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e69"></span>8E69</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e6a"></span>8E6A</td>
+<td class="instruction">SUB $40</td>
+<td class="comment-1" rowspan="3">Point <span class="register">BC</span> at the colours for the same position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e6c"></span>8E6C</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e6d"></span>8E6D</td>
+<td class="instruction">LD B,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e6e"></span>8E6E</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="2">Restore the first row from the stack, and move past the number of rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e6f"></span>8E6F</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e70"></span>8E70</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL'</span> at <a href="FFD8.html">CurrentLandscapeColours</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e71"></span>8E71</td>
+<td class="instruction">LD H,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e73"></span>8E73</td>
+<td class="instruction">JR C,<a href="8DCA.html#8e87">Draw_LandscapePiece_SecondRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8DCA.html#8e87">Draw_LandscapePiece_SecondRow</a> if it's the second row of a page.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e75"></span>
+<div class="comments">
+<div class="paragraph">
+There are two rows in every page, so they're drawn in pairs.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_LandscapePiece_RowLoop</td>
+<td class="address-2"><span id="8e75"></span>8E75</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="4">Call <a href="8EA1.html">Draw_LandscapeBlockRow</a>, keeping the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e76"></span>8E76</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e77"></span>8E77</td>
+<td class="instruction">CALL <a href="8EA1.html">Draw_LandscapeBlockRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e7a"></span>8E7A</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e7b"></span>8E7B</td>
+<td class="instruction">LD A,$80</td>
+<td class="comment-1" rowspan="5">Move to the other row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e7d"></span>8E7D</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e7e"></span>8E7E</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e7f"></span>8E7F</td>
+<td class="instruction">SUB $40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e81"></span>8E81</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e82"></span>8E82</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="2">Decrease the row counter, and jump to <a href="8DCA.html#8e87">Draw_LandscapePiece_SecondRow</a> if there are more.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e83"></span>8E83</td>
+<td class="instruction">DJNZ <a href="8DCA.html#8e87">Draw_LandscapePiece_SecondRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e85"></span>8E85</td>
+<td class="instruction">JR <a href="8DCA.html#8e99">Draw_LandscapePiece_Pause</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8DCA.html#8e99">Draw_LandscapePiece_Pause</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e87"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the other row of the pair.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_LandscapePiece_SecondRow</td>
+<td class="address-2"><span id="8e87"></span>8E87</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="4">Call <a href="8EA1.html">Draw_LandscapeBlockRow</a>, keeping the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e88"></span>8E88</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e89"></span>8E89</td>
+<td class="instruction">CALL <a href="8EA1.html">Draw_LandscapeBlockRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e8c"></span>8E8C</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e8d"></span>8E8D</td>
+<td class="instruction">LD A,$80</td>
+<td class="comment-1" rowspan="5">Move to the other row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e8f"></span>8E8F</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e90"></span>8E90</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e91"></span>8E91</td>
+<td class="instruction">SUB $40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e93"></span>8E93</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e94"></span>
+<div class="comments">
+<div class="paragraph">
+The direction depends on whether the block is upside down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_LandscapePiece_NextPage</td>
+<td class="address-1"><span id="8e94"></span>8E94</td>
+<td class="instruction">INC D</td>
+<td class="comment-1" rowspan="2">Move to the next page. This is changed to go up for a block which is upside down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e95"></span>8E95</td>
+<td class="instruction">LD B,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e96"></span>8E96</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="2">Decrease the row counter and loop back to <a href="8DCA.html#8e75">Draw_LandscapePiece_RowLoop</a> until the block is finished.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e97"></span>8E97</td>
+<td class="instruction">DJNZ <a href="8DCA.html#8e75">Draw_LandscapePiece_RowLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e99"></span>
+<div class="comments">
+<div class="paragraph">
+That's enough work for now.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_LandscapePiece_Pause</td>
+<td class="address-2"><span id="8e99"></span>8E99</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="2">Call <a href="8D69.html">Pause_Landscape</a> to wait until the next time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e9a"></span>8E9A</td>
+<td class="instruction">CALL <a href="8D69.html">Pause_Landscape</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e9d"></span>8E9D</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore the piece pointer from the stack and jump to <a href="8DCA.html#8ddb">Draw_LandscapePiece_Loop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e9e"></span>8E9E</td>
+<td class="instruction">JP <a href="8DCA.html#8ddb">Draw_LandscapePiece_Loop</a></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8D7A.html">8D7A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8dca">Map</a></td>
+<td class="next">
+Next: <a href="8EA1.html">8EA1</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Zynaps RAM disassembly 20261226</div>
+<div class="copyright">&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/zynaps/">Source code</a>.</div>
+<div><a href="../dec/asm/36298.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>
