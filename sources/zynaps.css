@@ -1,0 +1,28 @@
+/* Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk) */
+.landscape-viewer {
+  overflow: auto;
+  background: #000;
+}
+.landscape-active {
+  width: 100%;
+  /* The landscape is 144 pixels high, so this shows it at twice the size. */
+  height: 288px;
+  overflow: hidden;
+  border: 1px solid #444;
+}
+.landscape-viewer canvas,
+.landscape-overview canvas {
+  image-rendering: pixelated;
+}
+.landscape-overview {
+  height: 44px;
+  margin-top: 4px;
+}
+.landscape-navigator {
+  width: 100%;
+  height: 100%;
+}
+.landscape-hint {
+  margin-top: 0.5em;
+  color: #aaa;
+}

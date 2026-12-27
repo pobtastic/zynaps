@@ -1,0 +1,12 @@
+; tap2sna.py file for Zynaps. Run
+;
+;   $ tap2sna.py @zynaps.t2s
+;
+; to create a Z80 snapshot.
+
+https://worldofspectrum.net/pub/sinclair/games/z/Zynaps.tzx.zip
+Zynaps.z80
+
+--tape-name "Zynaps.tzx"
+--tape-sum a7c8e12d565f513c01d29446cee9e54f
+--start 0x8000

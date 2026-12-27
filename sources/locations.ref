@@ -1,0 +1,238 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+; The landscapes are drawn by ZynapsHtmlWriter in zyn.py. The second argument is
+; the number of columns which can be seen before the scrolling stops.
+
+[Location:level-0:Level #N$00]
+This is always the first level. The script is at #R$6B8D.
+
+Enemies:
+#LIST
+{ #LINK(Graphics#enemy-2)(enemy #N$02) }
+{ #LINK(Graphics#enemy-5)(enemy #N$05) }
+{ #LINK(Graphics#enemy-7)(enemy #N$07) }
+{ #LINK(Graphics#enemy-15)(enemy #N$0F) }
+{ #LINK(Graphics#enemy-19)(enemy #N$13) }
+LIST#
+
+#HTML(<div class="landscape-viewer">)
+#CALL(landscape($00,$0210,level-0))
+#HTML(</div>)
+#HTML(<p class="landscape-hint">Drag to move. Double-click, pinch or hold Ctrl
+(Cmd on a Mac) and scroll to zoom.</p>)
+
+[Location:level-1:Level #N$01]
+This is always the second level. The script is at #R$6C1A. There isn't any
+landscape, only stars.
+
+Enemies:
+#LIST
+{ #LINK(Graphics#enemy-5)(enemy #N$05) }
+{ #LINK(Graphics#enemy-6)(enemy #N$06) }
+{ #LINK(Graphics#enemy-7)(enemy #N$07) }
+{ #LINK(Graphics#enemy-9)(enemy #N$09) }
+{ #LINK(Graphics#enemy-11)(enemy #N$0B) }
+{ #LINK(Graphics#enemy-18)(enemy #N$12) }
+LIST#
+
+[Location:level-2:Level #N$02]
+This is always the third level. The script is at #R$6C97. The landscape carries
+on for longer than this, but the scrolling stops before the rest can be seen. It
+ends with the #LINK(Graphics#large-enemy-2)(second large enemy).
+
+Enemies:
+#LIST
+{ #LINK(Graphics#enemy-5)(enemy #N$05) }
+{ #LINK(Graphics#enemy-7)(enemy #N$07) }
+{ #LINK(Graphics#enemy-8)(enemy #N$08) }
+LIST#
+
+#HTML(<div class="landscape-viewer">)
+#CALL(landscape($02,$0230,level-2))
+#HTML(</div>)
+#HTML(<p class="landscape-hint">Drag to move. Double-click, pinch or hold Ctrl
+(Cmd on a Mac) and scroll to zoom.</p>)
+
+[Location:level-3:Level #N$03]
+This is one of the six levels which are shuffled for each new game by #R$AFB7.
+The script is at #R$6D18. The landscape carries on for longer than this, but the
+scrolling stops before the rest can be seen.
+
+Enemies:
+#LIST
+{ #LINK(Graphics#enemy-0)(enemy #N$00) }
+{ #LINK(Graphics#enemy-5)(enemy #N$05) }
+{ #LINK(Graphics#enemy-9)(enemy #N$09) }
+{ #LINK(Graphics#enemy-11)(enemy #N$0B) }
+{ #LINK(Graphics#enemy-12)(enemy #N$0C) }
+{ #LINK(Graphics#enemy-18)(enemy #N$12) }
+LIST#
+
+#HTML(<div class="landscape-viewer">)
+#CALL(landscape($03,$01F0,level-3))
+#HTML(</div>)
+#HTML(<p class="landscape-hint">Drag to move. Double-click, pinch or hold Ctrl
+(Cmd on a Mac) and scroll to zoom.</p>)
+
+[Location:level-4:Level #N$04]
+This is one of the six levels which are shuffled for each new game by #R$AFB7.
+The script is at #R$6E50. It ends with the #LINK(Graphics#large-enemy-2)(second
+large enemy).
+
+Enemies:
+#LIST
+{ #LINK(Graphics#enemy-0)(enemy #N$00) }
+{ #LINK(Graphics#enemy-1)(enemy #N$01) }
+{ #LINK(Graphics#enemy-2)(enemy #N$02) }
+{ #LINK(Graphics#enemy-5)(enemy #N$05) }
+{ #LINK(Graphics#enemy-6)(enemy #N$06) }
+{ #LINK(Graphics#enemy-9)(enemy #N$09) }
+{ #LINK(Graphics#enemy-15)(enemy #N$0F) }
+LIST#
+
+#HTML(<div class="landscape-viewer">)
+#CALL(landscape($04,$0290,level-4))
+#HTML(</div>)
+#HTML(<p class="landscape-hint">Drag to move. Double-click, pinch or hold Ctrl
+(Cmd on a Mac) and scroll to zoom.</p>)
+
+[Location:level-5:Level #N$05]
+This is one of the six levels which are shuffled for each new game by #R$AFB7.
+The script is at #R$6FCA. There isn't any landscape, only stars.
+
+Enemies:
+#LIST
+{ #LINK(Graphics#enemy-3)(enemy #N$03) }
+{ #LINK(Graphics#enemy-5)(enemy #N$05) }
+{ #LINK(Graphics#enemy-7)(enemy #N$07) }
+{ #LINK(Graphics#enemy-9)(enemy #N$09) }
+{ #LINK(Graphics#enemy-11)(enemy #N$0B) }
+{ #LINK(Graphics#enemy-12)(enemy #N$0C) }
+{ #LINK(Graphics#enemy-17)(enemy #N$11) }
+LIST#
+
+[Location:level-6:Level #N$06]
+This is one of the six levels which are shuffled for each new game by #R$AFB7.
+The script is at #R$7068. The landscape carries on for longer than this, but the
+scrolling stops before the rest can be seen. It ends with the
+#LINK(Graphics#large-enemy-1)(first large enemy).
+
+Enemies:
+#LIST
+{ #LINK(Graphics#enemy-0)(enemy #N$00) }
+{ #LINK(Graphics#enemy-4)(enemy #N$04) }
+{ #LINK(Graphics#enemy-6)(enemy #N$06) }
+{ #LINK(Graphics#enemy-7)(enemy #N$07) }
+{ #LINK(Graphics#enemy-8)(enemy #N$08) }
+{ #LINK(Graphics#enemy-12)(enemy #N$0C) }
+LIST#
+
+#HTML(<div class="landscape-viewer">)
+#CALL(landscape($06,$0230,level-6))
+#HTML(</div>)
+#HTML(<p class="landscape-hint">Drag to move. Double-click, pinch or hold Ctrl
+(Cmd on a Mac) and scroll to zoom.</p>)
+
+[Location:level-7:Level #N$07]
+This is one of the six levels which are shuffled for each new game by #R$AFB7.
+The script is at #R$70F6. It ends with the #LINK(Graphics#large-enemy-2)(second
+large enemy).
+
+Enemies:
+#LIST
+{ #LINK(Graphics#enemy-1)(enemy #N$01) }
+{ #LINK(Graphics#enemy-2)(enemy #N$02) }
+{ #LINK(Graphics#enemy-3)(enemy #N$03) }
+{ #LINK(Graphics#enemy-4)(enemy #N$04) }
+{ #LINK(Graphics#enemy-5)(enemy #N$05) }
+{ #LINK(Graphics#enemy-7)(enemy #N$07) }
+{ #LINK(Graphics#enemy-9)(enemy #N$09) }
+{ #LINK(Graphics#enemy-12)(enemy #N$0C) }
+LIST#
+
+#HTML(<div class="landscape-viewer">)
+#CALL(landscape($07,$0280,level-7))
+#HTML(</div>)
+#HTML(<p class="landscape-hint">Drag to move. Double-click, pinch or hold Ctrl
+(Cmd on a Mac) and scroll to zoom.</p>)
+
+[Location:level-8:Level #N$08]
+This is one of the six levels which are shuffled for each new game by #R$AFB7.
+The script is at #R$7181. The landscape carries on for longer than this, but the
+scrolling stops before the rest can be seen. It ends with the
+#LINK(Graphics#large-enemy-1)(first large enemy).
+
+Enemies:
+#LIST
+{ #LINK(Graphics#enemy-0)(enemy #N$00) }
+{ #LINK(Graphics#enemy-1)(enemy #N$01) }
+{ #LINK(Graphics#enemy-3)(enemy #N$03) }
+{ #LINK(Graphics#enemy-4)(enemy #N$04) }
+{ #LINK(Graphics#enemy-6)(enemy #N$06) }
+{ #LINK(Graphics#enemy-7)(enemy #N$07) }
+{ #LINK(Graphics#enemy-8)(enemy #N$08) }
+{ #LINK(Graphics#enemy-9)(enemy #N$09) }
+LIST#
+
+#HTML(<div class="landscape-viewer">)
+#CALL(landscape($08,$0260,level-8))
+#HTML(</div>)
+#HTML(<p class="landscape-hint">Drag to move. Double-click, pinch or hold Ctrl
+(Cmd on a Mac) and scroll to zoom.</p>)
+
+[Location:level-9:Level #N$09]
+This is always the tenth level. The script is at #R$6DC0. There isn't any
+landscape, only stars.
+
+Enemies:
+#LIST
+{ #LINK(Graphics#enemy-3)(enemy #N$03) }
+{ #LINK(Graphics#enemy-7)(enemy #N$07) }
+{ #LINK(Graphics#enemy-9)(enemy #N$09) }
+{ #LINK(Graphics#enemy-11)(enemy #N$0B) }
+{ #LINK(Graphics#enemy-16)(enemy #N$10) }
+LIST#
+
+[Location:level-10:Level #N$0A]
+This is always the eleventh level. The script is at #R$7212. The landscape
+carries on for longer than this, but the scrolling stops before the rest can be
+seen. It ends with the #LINK(Graphics#large-enemy-1)(first large enemy).
+
+Enemies:
+#LIST
+{ #LINK(Graphics#enemy-0)(enemy #N$00) }
+{ #LINK(Graphics#enemy-1)(enemy #N$01) }
+{ #LINK(Graphics#enemy-2)(enemy #N$02) }
+{ #LINK(Graphics#enemy-4)(enemy #N$04) }
+{ #LINK(Graphics#enemy-5)(enemy #N$05) }
+{ #LINK(Graphics#enemy-8)(enemy #N$08) }
+{ #LINK(Graphics#enemy-9)(enemy #N$09) }
+{ #LINK(Graphics#enemy-12)(enemy #N$0C) }
+LIST#
+
+#HTML(<div class="landscape-viewer">)
+#CALL(landscape($0A,$0270,level-10))
+#HTML(</div>)
+#HTML(<p class="landscape-hint">Drag to move. Double-click, pinch or hold Ctrl
+(Cmd on a Mac) and scroll to zoom.</p>)
+
+[Location:level-11:Level #N$0B]
+This is always the last level, and the only one without a restart point. After
+this, the player goes back to level #N$00. The script is at #R$6F00.
+
+Enemies:
+#LIST
+{ #LINK(Graphics#enemy-3)(enemy #N$03) }
+{ #LINK(Graphics#enemy-4)(enemy #N$04) }
+{ #LINK(Graphics#enemy-7)(enemy #N$07) }
+{ #LINK(Graphics#enemy-9)(enemy #N$09) }
+{ #LINK(Graphics#enemy-10)(enemy #N$0A) }
+{ #LINK(Graphics#enemy-12)(enemy #N$0C) }
+{ #LINK(Graphics#enemy-13)(enemy #N$0D) }
+LIST#
+
+#HTML(<div class="landscape-viewer">)
+#CALL(landscape($0B,$0240,level-11))
+#HTML(</div>)
+#HTML(<p class="landscape-hint">Drag to move. Double-click, pinch or hold Ctrl
+(Cmd on a Mac) and scroll to zoom.</p>)

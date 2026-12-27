@@ -1,0 +1,51 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Fact:safeShip:Safe Ship]
+The ship has a switch which would make it impossible to destroy. #R$9A5B checks
+the byte at #R$FFD7 each time that the ship hits something, and carries on as if
+nothing had happened unless it's #N$00. Nothing in the game ever changes it.
+
+[Fact:powerUps:Two Kinds Of Power-Up]
+Power-ups were meant to come in two kinds. #R$A2D6 checks which one to make,
+then uses the same picture for both of them.
+
+[Fact:unusedEnemy:Unused Enemies]
+None of the levels use #LINK(Graphics#enemy-14)(enemy #N$0E). Its wave at
+#R$69D3 is still there, and so is another unused wave at #R$6A41.
+
+There's also a gap in the enemy graphics at #R$C600, between the normal enemies
+and the wide ones. It's filled with a pattern of crosses.
+
+#UDGTABLE(default,centre)
+{ #UDGARRAY2,$47,$04($C600-$C610-$10;$C608-$C618-$10)(enemy-unused) }
+UDGTABLE#
+
+[Fact:scriptBug:Script Bug]
+The level scripts have a command to add a number to a variable, at #R$AEAC. It
+doesn't work, as it writes back the number instead of the total. This makes no
+difference to the game because none of the levels use it.
+
+[Fact:romScore:High Scores In The ROM]
+When a new high score is entered, #R$A7F7 moves the lower scores down by one
+place. The lowest score has nowhere to go, so it's copied to the start of the
+ROM, where it does nothing.
+
+[Fact:waitForEnemy:Waiting For The Large Enemies]
+The large enemies don't have to be destroyed. At the end of each level, the
+script only checks #N$3C times for any enemies which are left. If the player
+survives for long enough, the level is completed anyway.
+
+[Fact:numberKeys:Number Keys]
+The keys which the player chooses aren't the only ones which work. Unless a
+joystick is being used, #R$A6B6 also reads the number keys. Pressing "5" uses
+"5" to "8" as cursor keys, and pressing "9" uses "6" to "9" instead. In both
+cases "0" is fire.
+
+[Fact:laserRelease:Laser On Release]
+The laser fires when fire is pressed, and then again when it's released. #R$A6B6
+sets *#R$8185 for both of them.
+
+[Fact:panelMemory:Shared Status Panel]
+The only copy of the status panel in memory, at #R$E748, is overwritten by the
+enemy graphics during play. #R$A98D copies it back from the screen whenever play
+stops.

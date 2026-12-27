@@ -1,0 +1,206 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Poke:infinite_lives:Infinite Lives]
+<code>
+  <div>POKE #R$B170(#N$B171),#N$B6</div>
+</code>
+
+#R$B149 takes one life from the player each time that a new turn starts. This
+changes the instruction to one which only looks at the number of lives.
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$B170(#N$B170)</td>
+      <td class="instruction">DEC (#REGix+#N$04)</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$B170(#N$B170)</td>
+      <td class="instruction">OR (#REGix+#N$04)</td>
+    </tr>
+  </tbody>
+</table>
+
+[Poke:immunity:Immunity]
+<code>
+  <div>POKE #R$9B5F(#N$9B5F),#N$C9</div>
+</code>
+
+Returns from #R$9A5B just before the ship is destroyed, so hitting something
+doesn't do anything.
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$9B5F(#N$9B5F)</td>
+      <td class="instruction">LD #REGa,#N$16</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$9B5F(#N$9B61)</td>
+      <td class="instruction">LD (#R$7F7B(#N$7F7B)),#REGa</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$9B5F(#N$9B5F)</td>
+      <td class="instruction">RET</td>
+    </tr>
+  </tbody>
+</table>
+
+This has the same effect as #LINK(Pokes#invulnerable)(Invulnerable).
+
+[Poke:invulnerable:Invulnerable]
+<code>
+  <div>POKE #R$9B3B(#N$9B3B),#N$C9</div>
+</code>
+
+Returns from #R$9A5B before it checks if the ship has hit the landscape, an
+enemy or a shot.
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$9B3B(#N$9B3B)</td>
+      <td class="instruction">CALL #R$99D5(#N$99D5)</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$9B3B(#N$9B3E)</td>
+      <td class="instruction">JR C,#R$9B4C(#N$9B4C)</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$9B3B(#N$9B3B)</td>
+      <td class="instruction">RET</td>
+    </tr>
+  </tbody>
+</table>
+
+This has the same effect as #LINK(Pokes#immunity)(Immunity).
+
+[Poke:enemies_dont_shoot:Enemies don't shoot]
+<code>
+  <div>POKE #R$A123(#N$A127),#N$20</div>
+</code>
+
+When an enemy fires, #R$A0EB looks for a shot which isn't being used. This
+reverses the test, so it never finds one.
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$A123(#N$A123)</td>
+      <td class="instruction">BIT 7,(#REGix+#N$08)</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$A123(#N$A127)</td>
+      <td class="instruction">JR Z,#R$A12D(#N$A12D)</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$A123(#N$A123)</td>
+      <td class="instruction">BIT 7,(#REGix+#N$08)</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$A123(#N$A127)</td>
+      <td class="instruction">JR NZ,#R$A12D(#N$A12D)</td>
+    </tr>
+  </tbody>
+</table>
+
+The code carries on past the end of the enemy shots and uses one of the ship's
+laser shots instead. This happens three times on each life, and lets the player
+have all four laser shots on-screen whatever their laser power.
+#LINK(Pokes#enemies_dont_shoot_alt)(The other version) doesn't do this.
+
+[Poke:enemies_dont_shoot_alt:Enemies don't shoot (alt)]
+<code>
+  <div>POKE #R$A0EB(#N$A0EB),#N$C9</div>
+</code>
+
+Returns from #R$A0EB straight away, so the enemies never try to fire. Unlike
+#LINK(Pokes#enemies_dont_shoot)(the other version), this doesn't change how many
+laser shots the player can have.
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$A0EB(#N$A0EB)</td>
+      <td class="instruction">LD #REGa,(#REGiy+#N$18)</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$A0EB(#N$A0EB)</td>
+      <td class="instruction">RET</td>
+    </tr>
+  </tbody>
+</table>
+
+[Poke:picks_up_power_ups_automatically:Picks up power-ups automatically]
+<code>
+  <div>POKE #R$A1FD(#N$A203),#N$20</div>
+</code>
+
+#R$A1FD checks if the ship is touching a power-up. This reverses the test, so
+each one is picked up as soon as it appears, wherever the ship is.
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$A1FD(#N$A200)</td>
+      <td class="instruction">AND (#REGiy+#N$24)</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$A1FD(#N$A203)</td>
+      <td class="instruction">JR Z,#R$A24C(#N$A24C)</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$A1FD(#N$A200)</td>
+      <td class="instruction">AND (#REGiy+#N$24)</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$A1FD(#N$A203)</td>
+      <td class="instruction">JR NZ,#R$A24C(#N$A24C)</td>
+    </tr>
+  </tbody>
+</table>
+
+As in the normal game, this moves the selection to the next power-up, or gives
+the player the selected one if fire is being held down.

@@ -1,0 +1,7 @@
+# Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+GAME=zyn
+SRCFILES=$(echo zyn.skool {zyn,analytics,bases,changelog,data,facts,graphics,locations,pokes,sounds}.ref zynaps.css {openseadragon.min,landscape-viewer}.js zyn.py COPYING)
+DECCONFIG="-D -a --ini ListRefs=2 -T dark -T wide"
+HEXCONFIG="-H -a --ini ListRefs=2 -T dark -T wide"
+SKOOL2BINOPTS="-i -S 23296"
+WAVCONVERT=""

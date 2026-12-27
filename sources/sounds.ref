@@ -1,0 +1,46 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Audio:title-music:Title Music]
+Played by #R$B446 on the title screen, with two notes at once.
+
+#AUDIO0(title-music.wav)(#INCLUDE(TitleMusic))
+
+[Audio:enemy-shot:Enemy Shot]
+Played by #R$A0EB when an enemy fires. As with all of the sound effects, the
+gaps are where the interrupts are busy running the game.
+
+#AUDIO0(enemy-shot.wav)(#INCLUDE(EnemyShot))
+
+[Audio:laser:Laser]
+Played by #R$9C1D when the ship's laser fires.
+
+#AUDIO0(laser.wav)(#INCLUDE(Laser))
+
+[Audio:bomb-bounce:Bomb Bounce]
+Played by #R$9E67 when a bomb bounces off the landscape.
+
+#AUDIO0(bomb-bounce.wav)(#INCLUDE(BombBounce))
+
+[Audio:power-up-appears:Power-Up Appears]
+Played by #R$A2D6 when an explosion turns into a power-up.
+
+#AUDIO0(power-up-appears.wav)(#INCLUDE(PowerUpAppears))
+
+[Audio:select-power-up:Select Power-Up]
+Played by #R$A1FD when the ship touches a power-up, which moves the selection
+on.
+
+#AUDIO0(select-power-up.wav)(#INCLUDE(SelectPowerUp))
+
+[Audio:get-power-up:Get Power-Up]
+Played by #R$A1FD when the player gets the selected power-up, by touching one
+while fire is held down.
+
+#AUDIO0(get-power-up.wav)(#INCLUDE(GetPowerUp))
+
+[Audio:explosion:Explosion]
+Started by #R$A293 when an enemy is destroyed. This one is different, as it's
+made by the drawing routines using #R$7F7E instead of being a sound effect from
+#R$7E5A.
+
+#AUDIO0(explosion.wav)(#INCLUDE(Explosion))

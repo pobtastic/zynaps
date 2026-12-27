@@ -1,0 +1,75 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+;
+; SkoolKit ref file for Zynaps
+;
+; To build the HTML disassembly, run these commands:
+;   tap2sna.py @zynaps.t2s
+;   sna2skool.py -H --ini ListRefs=2 -c sources/zyn.ctl Zynaps.z80 > sources/zyn.skool
+;   skool2html.py -H sources/zyn.skool -T dark -T wide -toOa
+
+[Config]
+Expand=#INCLUDE(Expand)
+RefFiles=bases.ref;analytics.ref;changelog.ref;data.ref;facts.ref;graphics.ref;locations.ref;pokes.ref;sounds.ref
+GameDir=zynaps
+HtmlWriterClass=:zyn.ZynapsHtmlWriter
+
+[Game]
+Game=Zynaps
+Logo=#LOGO0,0(logo)
+Release=Zynaps RAM disassembly 20261226
+Copyright=&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.
+Repository=https://github.com/pobtastic/zynaps/
+Canonical=https://skoolkit.arcadegeek.co.uk/zynaps/
+GameIndexUrl=https://skoolkit.arcadegeek.co.uk/zynaps/
+OgImage=https://skoolkit.arcadegeek.co.uk/zynaps/images/logo.png
+LinkInternalOperands=1
+AddressAnchor={address#IF({base}==16)(:04x)}
+StyleSheet=skoolkit.css;zynaps.css
+
+[PageHeaders]
+GameIndex=The complete<>RAM disassembly
+Locations=Levels
+
+[Titles+]
+Locations=Levels
+
+[Paths+]
+Graphics=graphics/graphics.html
+Locations=graphics/levels.html
+Sounds=sound/sounds.html
+
+[Links+]
+Graphics=[Graphics]
+Locations=[Levels]
+Sounds=[Sounds]
+
+[Page:Graphics]
+SectionPrefix=Graphics
+
+[Page:Locations]
+JavaScript=openseadragon.min.js;landscape-viewer.js
+SectionPrefix=Location
+
+[Page:Sounds]
+SectionPrefix=Audio
+
+[Index:Graphics:Graphics And Sounds]
+Graphics
+Locations
+Sounds
+
+[Expand]
+; Header logo. publish.ref calls #LOGO1,1(logo-hex) and #LOGO0,1(logo-dec).
+; Wipes the star from the right of the title and grabs the "HEWSON" logo, then
+; clears the area below the title and puts "HEWSON" there to make a single image.
+#DEF(#LOGO(dark,trans)(fname)
+  #PUSHS
+  #POKES$40EE,$00,$08,$0100
+  #SCR$02,$19,$17,$06,$01,$4000,$5800(*logo-hewson)
+  #POKES$4800,$00,$0800;$5900,$47,$40
+  #SCR$02,$01,$01,$0F,$09,$4000,$5800(*logo-canvas)
+  #OVER$04,$08,$04(logo-canvas,logo-hewson)
+  #POPS
+  #FRAMES(logo-canvas)({ImagePath}/$fname)
+)
