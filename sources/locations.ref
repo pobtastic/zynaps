@@ -1,4 +1,4 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 ; The landscapes are drawn by ZynapsHtmlWriter in zyn.py. The second argument is
 ; the number of columns which can be seen before the scrolling stops.

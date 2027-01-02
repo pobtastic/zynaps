@@ -1,4 +1,4 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 [Fact:safeShip:Safe Ship]
 The ship has a switch which would make it impossible to destroy. #R$9A5B checks
@@ -17,7 +17,7 @@ There's also a gap in the enemy graphics at #R$C600, between the normal enemies
 and the wide ones. It's filled with a pattern of crosses.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$47,$04($C600-$C610-$10;$C608-$C618-$10)(enemy-unused) }
+{ #UDGARRAY$02,$47,$04($C600-$C610-$10;$C608-$C618-$10)(enemy-unused) }
 UDGTABLE#
 
 [Fact:scriptBug:Script Bug]

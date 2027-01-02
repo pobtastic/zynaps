@@ -1,7 +1,15 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 [Page:Changelog]
 SectionType=BulletPoints
+
+[Changelog:20270101]
+-
+
+- Added more notes to the code, including what every loop does.
+- Marked the routines which nothing calls as unused.
+- Documented the stack used by the level scripts.
+- Split the objects, rows and landscape runs into bytes and addresses.
 
 [Changelog:20261226]
 -

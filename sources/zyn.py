@@ -1,4 +1,4 @@
-# Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+# Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 """HtmlWriter for Zynaps.
 
 This draws the landscapes, and the blocks they're made of, from the game's own

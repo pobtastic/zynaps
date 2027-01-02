@@ -1,11 +1,11 @@
-; Copyright Hewson Consultants Ltd 1987, 2026 ArcadeGeek LTD.
+; Copyright Hewson Consultants Ltd 1987, 2027 ArcadeGeek LTD.
 ; Label naming is loosely based on Action_ActionName_SubAction e.g.
 ; Print_HighScore_Loop.
 
 > $4000 @rom
 > $4000 @start
-> $4000 @expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
-> $4000 @expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
+> $4000 @expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
+> $4000 @expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
 > $4000 @expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
 ; Makes a bolder copy of the ROM font at $D000, in the same way as $A321.
 > $4000 @expand=#FOR($00,$5F)(nn,#FOR($00,$07)(kk,#LET(vv=#PEEK($3D00+$08*nn+kk+(kk==$00)))#POKES($D000+$08*nn+kk,(kk!=$01)*({vv}|(({vv}*$02)&$F0)))))
@@ -3344,8 +3344,8 @@ g $7FFC Score Printing Buffer
 D $7FFC Working copy of a score, used by #R$A43C as the printing destroys it.
   $7FFC,$04
 
-c $8000 Start Game
-@ $8000 label=Start_Game
+c $8000 Game Entry Point
+@ $8000 label=GameEntryPoint
 D $8000 The first instruction to run once the game is in place.
   $8000,$03 Jump to #R$B6FF.
 
@@ -3426,13 +3426,26 @@ D $8024 Enemy graphics which are waiting for #R$ACA6 to prepare them.
 N $8026 Each entry is a graphic number, and the address of the sprite to
 . prepare.
 @ $8026 label=GraphicsQueue
-  $8026,$18,$03
+  $8026,$01
+W $8027,$02
+L $8026,$03,$08,$02
 
 g $803E New Enemy
 @ $803E label=NewEnemy
 D $803E A template for the enemies in a new wave. #R$91EC fills it in, then
 . copies it for each one.
-  $803E,$2C
+W $803E,$02
+  $8040,$01
+W $8041,$04,$02
+  $8045,$02
+W $8047,$02
+  $8049,$03
+W $804C,$08,$02
+  $8054,$07
+W $805B,$02
+  $805D,$0A
+W $8067,$02
+  $8069,$01
 
 g $806A New Enemy Patterns
 @ $806A label=NewEnemy_Patterns
@@ -3691,16 +3704,16 @@ b $8198 Key Names
 @ $8198 label=Table_KeyNames
 D $8198 The character for each key, with five for each keyboard row. Anything
 . below #N$04 is a key whose name is a message, counting from message #N$09.
-B $8198,$01 CAPS SHIFT.
+  $8198,$01 CAPS SHIFT.
 T $8199,$1D
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$1D)))(key-names-1)
-B $81B6,$01 ENTER.
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$1D)))(key-names-1)
+  $81B6,$01 ENTER.
 T $81B7,$04
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$04)))(key-names-2)
-B $81BB,$01 SPACE.
-B $81BC,$01 SYMBOL SHIFT.
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$04)))(key-names-2)
+  $81BB,$01 SPACE.
+  $81BC,$01 SYMBOL SHIFT.
 T $81BD,$03
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$03)))(key-names-3)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$03)))(key-names-3)
 
 b $81C0 Life Icon Offsets
 @ $81C0 label=Table_LifeIconOffsets
@@ -3764,7 +3777,13 @@ N $81E3 Set to #N$FF by the level script to start the landscape scrolling.
 N $81E4 Counts down while part of the level's script is repeated.
 @ $81E4 label=LevelScript_RepeatCounter
 W $81E4,$02
-  $81E6,$14
+N $81E6 The script's own stack, for the call and return commands. It's filled
+. from the end backwards.
+@ $81E6 label=LevelScript_Stack
+W $81E6,$10,$02
+N $81F6 Copied along with the rest of the level state, but not used for
+. anything.
+  $81F6,$04
 
 b $81FA Default Level State
 @ $81FA label=Data_DefaultLevelState
@@ -3806,35 +3825,35 @@ N $8261 Each high score starts with control codes for the position, followed
   $8261,$02 Row: #N(#PEEK(#PC+$01)).
   $8263,$02 Column: #N(#PEEK(#PC+$01)).
 T $8265,$03
-. #FONT#($D000,attr=$46,chars=0(#STR(#PC,$04,$03)))(text-ego)
+. #FONT#($D000,attr=$46,chars=$00(#STR(#PC,$04,$03)))(text-ego)
   $8268,$02 Print message #N(#PEEK(#PC+$01)).
   $826A,$01 Terminator.
   $826B,$04 Score.
   $826F,$02 Row: #N(#PEEK(#PC+$01)).
   $8271,$02 Column: #N(#PEEK(#PC+$01)).
 T $8273,$03
-. #FONT#($D000,attr=$46,chars=0(#STR(#PC,$04,$03)))(text-dfr)
+. #FONT#($D000,attr=$46,chars=$00(#STR(#PC,$04,$03)))(text-dfr)
   $8276,$02 Print message #N(#PEEK(#PC+$01)).
   $8278,$01 Terminator.
   $8279,$04 Score.
   $827D,$02 Row: #N(#PEEK(#PC+$01)).
   $827F,$02 Column: #N(#PEEK(#PC+$01)).
 T $8281,$03
-. #FONT#($D000,attr=$46,chars=0(#STR(#PC,$04,$03)))(text-bav)
+. #FONT#($D000,attr=$46,chars=$00(#STR(#PC,$04,$03)))(text-bav)
   $8284,$02 Print message #N(#PEEK(#PC+$01)).
   $8286,$01 Terminator.
   $8287,$04 Score.
   $828B,$02 Row: #N(#PEEK(#PC+$01)).
   $828D,$02 Column: #N(#PEEK(#PC+$01)).
 T $828F,$03
-. #FONT#($D000,attr=$46,chars=0(#STR(#PC,$04,$03)))(text-hnr)
+. #FONT#($D000,attr=$46,chars=$00(#STR(#PC,$04,$03)))(text-hnr)
   $8292,$02 Print message #N(#PEEK(#PC+$01)).
   $8294,$01 Terminator.
   $8295,$04 Score.
   $8299,$02 Row: #N(#PEEK(#PC+$01)).
   $829B,$02 Column: #N(#PEEK(#PC+$01)).
 T $829D,$03
-. #FONT#($D000,attr=$46,chars=0(#STR(#PC,$04,$03)))(text-bmr)
+. #FONT#($D000,attr=$46,chars=$00(#STR(#PC,$04,$03)))(text-bmr)
   $82A0,$02 Print message #N(#PEEK(#PC+$01)).
   $82A2,$01 Terminator.
   $82A3,$04 Score.
@@ -3956,27 +3975,27 @@ N $8396 Message #N$08: the line of full stops for each high score.
 @ $8396 label=Messaging_ScoreFullStops
   $8396,$02 COLOUR: #COLOUR(#PEEK(#PC+$01)).
 T $8398,$05
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$05)))(text-full-stops)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$05)))(text-full-stops)
   $839D,$01 Terminator.
 N $839E Message #N$09: the name of CAPS SHIFT.
 @ $839E label=Messaging_CapsShift
 T $839E,$02
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$02)))(text-cs)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$02)))(text-cs)
   $83A0,$01 Terminator.
 N $83A1 Message #N$0A: the name of SYMBOL SHIFT.
 @ $83A1 label=Messaging_SymbolShift
 T $83A1,$02
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$02)))(text-ss)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$02)))(text-ss)
   $83A3,$01 Terminator.
 N $83A4 Message #N$0B: the name of SPACE.
 @ $83A4 label=Messaging_Space
 T $83A4,$02
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$02)))(text-sp)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$02)))(text-sp)
   $83A6,$01 Terminator.
 N $83A7 Message #N$0C: the name of ENTER.
 @ $83A7 label=Messaging_Enter
 T $83A7,$02
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$02)))(text-en)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$02)))(text-en)
   $83A9,$01 Terminator.
 N $83AA Message #N$0D: the heading for defining the keys.
 @ $83AA label=Messaging_KeyboardDefinition
@@ -3985,14 +4004,14 @@ N $83AA Message #N$0D: the heading for defining the keys.
   $83AE,$02 Column: #N(#PEEK(#PC+$01)).
   $83B0,$02 Row: #N(#PEEK(#PC+$01)).
 T $83B2,$14
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$14)))(text-keyboard-definition)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$14)))(text-keyboard-definition)
   $83C6,$01 Terminator.
 N $83C7 Message #N$0E: fire.
 @ $83C7 label=Messaging_Fire
   $83C7,$02 Column: #N(#PEEK(#PC+$01)).
   $83C9,$02 Move down: #N(#PEEK(#PC+$01)).
 T $83CB,$04
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$04)))(text-fire)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$04)))(text-fire)
   $83CF,$02 Column: #N(#PEEK(#PC+$01)).
   $83D1,$01 Terminator.
 N $83D2 Message #N$0F: up.
@@ -4000,7 +4019,7 @@ N $83D2 Message #N$0F: up.
   $83D2,$02 Column: #N(#PEEK(#PC+$01)).
   $83D4,$02 Move down: #N(#PEEK(#PC+$01)).
 T $83D6,$02
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$02)))(text-up)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$02)))(text-up)
   $83D8,$02 Column: #N(#PEEK(#PC+$01)).
   $83DA,$01 Terminator.
 N $83DB Message #N$10: down.
@@ -4008,7 +4027,7 @@ N $83DB Message #N$10: down.
   $83DB,$02 Column: #N(#PEEK(#PC+$01)).
   $83DD,$02 Move down: #N(#PEEK(#PC+$01)).
 T $83DF,$04
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$04)))(text-down)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$04)))(text-down)
   $83E3,$02 Column: #N(#PEEK(#PC+$01)).
   $83E5,$01 Terminator.
 N $83E6 Message #N$11: left.
@@ -4016,7 +4035,7 @@ N $83E6 Message #N$11: left.
   $83E6,$02 Column: #N(#PEEK(#PC+$01)).
   $83E8,$02 Move down: #N(#PEEK(#PC+$01)).
 T $83EA,$04
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$04)))(text-left)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$04)))(text-left)
   $83EE,$02 Column: #N(#PEEK(#PC+$01)).
   $83F0,$01 Terminator.
 N $83F1 Message #N$12: right.
@@ -4024,7 +4043,7 @@ N $83F1 Message #N$12: right.
   $83F1,$02 Column: #N(#PEEK(#PC+$01)).
   $83F3,$02 Move down: #N(#PEEK(#PC+$01)).
 T $83F5,$05
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$05)))(text-right)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$05)))(text-right)
   $83FA,$02 Column: #N(#PEEK(#PC+$01)).
   $83FC,$01 Terminator.
 N $83FD Message #N$13: the number of players.
@@ -4034,15 +4053,15 @@ N $83FD Message #N$13: the number of players.
   $8401,$02 Column: #N(#PEEK(#PC+$01)).
   $8403,$02 Row: #N(#PEEK(#PC+$01)).
 T $8405,$0A
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$0A)))(text-selections)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$0A)))(text-selections)
   $840F,$02 Row: #N(#PEEK(#PC+$01)).
   $8411,$02 Column: #N(#PEEK(#PC+$01)).
 T $8413,$08
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$08)))(text-1-player)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$08)))(text-1-player)
   $841B,$02 Row: #N(#PEEK(#PC+$01)).
   $841D,$02 Column: #N(#PEEK(#PC+$01)).
 T $841F,$0A
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$0A)))(text-2-players)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$0A)))(text-2-players)
   $8429,$01 Terminator.
 N $842A Message #N$14: the name under "BY" on the title screen.
 @ $842A label=Messaging_DominicRobinson
@@ -4050,7 +4069,7 @@ N $842A Message #N$14: the name under "BY" on the title screen.
   $842C,$02 Column: #N(#PEEK(#PC+$01)).
   $842E,$02 Move down: #N(#PEEK(#PC+$01)).
 T $8430,$10
-. #FONT#($D000,attr=$46,chars=0(#STR(#PC,$04,$10)))(text-dominic-robinson)
+. #FONT#($D000,attr=$46,chars=$00(#STR(#PC,$04,$10)))(text-dominic-robinson)
   $8440,$01 Terminator.
 N $8441 Message #N$15: the title screen.
 @ $8441 label=Messaging_TitleScreen
@@ -4060,7 +4079,7 @@ N $8441 Message #N$15: the title screen.
   $8447,$02 Column: #N(#PEEK(#PC+$01)).
   $8449,$02 Row: #N(#PEEK(#PC+$01)).
 T $844B,$02
-. #FONT#($D000,attr=$05,chars=0(#STR(#PC,$04,$02)))(text-by)
+. #FONT#($D000,attr=$05,chars=$00(#STR(#PC,$04,$02)))(text-by)
   $844D,$02 Print message #N(#PEEK(#PC+$01)).
   $844F,$02 Row: #N(#PEEK(#PC+$01)).
   $8451,$02 Print message #N(#PEEK(#PC+$01)).
@@ -4068,31 +4087,31 @@ T $844B,$02
   $8455,$02 Column: #N(#PEEK(#PC+$01)).
   $8457,$02 Row: #N(#PEEK(#PC+$01)).
 T $8459,$08
-. #FONT#($D000,attr=$05,chars=0(#STR(#PC,$04,$08)))(text-graphics)
+. #FONT#($D000,attr=$05,chars=$00(#STR(#PC,$04,$08)))(text-graphics)
   $8461,$02 COLOUR: #COLOUR(#PEEK(#PC+$01)).
   $8463,$02 Column: #N(#PEEK(#PC+$01)).
   $8465,$02 Move down: #N(#PEEK(#PC+$01)).
 T $8467,$0A
-. #FONT#($D000,attr=$46,chars=0(#STR(#PC,$04,$0A)))(text-steve-crow)
+. #FONT#($D000,attr=$46,chars=$00(#STR(#PC,$04,$0A)))(text-steve-crow)
   $8471,$02 Print message #N(#PEEK(#PC+$01)).
   $8473,$02 COLOUR: #COLOUR(#PEEK(#PC+$01)).
   $8475,$02 Column: #N(#PEEK(#PC+$01)).
   $8477,$02 Row: #N(#PEEK(#PC+$01)).
 T $8479,$05
-. #FONT#($D000,attr=$05,chars=0(#STR(#PC,$04,$05)))(text-music)
+. #FONT#($D000,attr=$05,chars=$00(#STR(#PC,$04,$05)))(text-music)
   $847E,$02 COLOUR: #COLOUR(#PEEK(#PC+$01)).
   $8480,$02 Column: #N(#PEEK(#PC+$01)).
   $8482,$02 Move down: #N(#PEEK(#PC+$01)).
 T $8484,$0C
-. #FONT#($D000,attr=$46,chars=0(#STR(#PC,$04,$0C)))(text-steve-turner)
+. #FONT#($D000,attr=$46,chars=$00(#STR(#PC,$04,$0C)))(text-steve-turner)
   $8490,$02 COLOUR: #COLOUR(#PEEK(#PC+$01)).
   $8492,$02 Column: #N(#PEEK(#PC+$01)).
   $8494,$02 Row: #N(#PEEK(#PC+$01)).
 T $8496,$09
-. #FONT#($D000,attr=$03,chars=0(#STR(#PC,$04,$09)))(text-copyright)
+. #FONT#($D000,attr=$03,chars=$00(#STR(#PC,$04,$09)))(text-copyright)
   $849F,$02 Column: #N(#PEEK(#PC+$01)).
 T $84A1,$0B
-. #FONT#($D000,attr=$03,chars=0(#STR(#PC,$04,$0B)))(text-hewson-1987)
+. #FONT#($D000,attr=$03,chars=$00(#STR(#PC,$04,$0B)))(text-hewson-1987)
   $84AC,$01 Terminator.
 N $84AD Message #N$16: the high scores screen.
 @ $84AD label=Messaging_HighScoreScreen
@@ -4103,18 +4122,18 @@ N $84B2 Message #N$17: the player number.
 @ $84B2 label=Messaging_Player
   $84B2,$02 Column: #N(#PEEK(#PC+$01)).
 T $84B4,$07
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$07)))(text-player)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$07)))(text-player)
 N $84BB The number is replaced by #R$B023.
 @ $84BB label=Messaging_PlayerNumber
 T $84BB,$01
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$01)))(text-player-number)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$01)))(text-player-number)
   $84BC,$01 Terminator.
 N $84BD Message #N$18: shown before each life.
 @ $84BD label=Messaging_PrepareForCombat
   $84BD,$02 Row: #N(#PEEK(#PC+$01)).
   $84BF,$02 Column: #N(#PEEK(#PC+$01)).
 T $84C1,$12
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$12)))(text-prepare-for-combat)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$12)))(text-prepare-for-combat)
   $84D3,$02 Row: #N(#PEEK(#PC+$01)).
   $84D5,$02 Print message #N(#PEEK(#PC+$01)).
   $84D7,$01 Terminator.
@@ -4124,7 +4143,7 @@ N $84D8 Message #N$19: the heading for a new high score.
   $84DA,$02 Row: #N(#PEEK(#PC+$01)).
   $84DC,$02 Column: #N(#PEEK(#PC+$01)).
 T $84DE,$0E
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$0E)))(text-role-of-honour)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$0E)))(text-role-of-honour)
   $84EC,$02 Row: #N(#PEEK(#PC+$01)).
   $84EE,$02 Print message #N(#PEEK(#PC+$01)).
   $84F0,$01 Terminator.
@@ -4133,14 +4152,14 @@ N $84F1 Message #N$1A: when a score isn't good enough.
   $84F1,$02 Row: #N(#PEEK(#PC+$01)).
   $84F3,$02 Column: #N(#PEEK(#PC+$01)).
 T $84F5,$08
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$08)))(text-unranked)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$08)))(text-unranked)
   $84FD,$01 Terminator.
 N $84FE Message #N$1B: when a score is good enough.
 @ $84FE label=Messaging_EnterYourInitials
   $84FE,$02 Row: #N(#PEEK(#PC+$01)).
   $8500,$02 Column: #N(#PEEK(#PC+$01)).
 T $8502,$13
-. #FONT#($D000,attr=$45,chars=0(#STR(#PC,$04,$13)))(text-enter-your-initials)
+. #FONT#($D000,attr=$45,chars=$00(#STR(#PC,$04,$13)))(text-enter-your-initials)
   $8515,$01 Terminator.
 
 c $8516 Set Up Interrupts
@@ -4152,6 +4171,7 @@ D $8516 Points the interrupts at #R$A9E4, and seeds the random number generator.
 N $851D Every entry in the vector table is the same byte, so whatever is on
 . the data bus, the interrupt always goes to #R$FDFD.
   $851D,$05 Fill the vector table at #R$FE00 with #N$FD.
+N $8522 The table needs an entry for every value that could be on the data bus.
 @ $8522 label=SetUp_Interrupts_Loop
   $8522,$04 Repeat until #N$0100 bytes have been written.
   $8526,$02 Write the last byte of the vector table.
@@ -4162,6 +4182,7 @@ N $8533 Combine the first five bytes of the ROM with the refresh register,
   $8533,$03 Point #REGhl at the start of the ROM, #SKOOLKID$0000(START).
   $8536,$03 Point #REGde at #R$7F71.
   $8539,$02 Set a counter for #N$05 seeds.
+N $853B Each of the seeds uses a different ROM byte.
 @ $853B label=SetUp_Seeds_Loop
   $853B,$04 Write the refresh register combined with the ROM byte to the seed.
   $853F,$02 Move to the next ROM byte and the next seed.
@@ -4216,6 +4237,7 @@ N $85B2 Each step goes over all of the colours, taking out more of the INK
   $85B2,$02 Set a counter for the #N$03 sections of the attribute buffer.
   $85B4,$03 Point #REGhl at #N$5800 (attribute buffer).
   $85B7,$03 Wait for three frames.
+N $85BA There are #N$0100 colours in each section.
 @ $85BA label=Fade_Screen_Loop
   $85BA,$03 Keep only the parts of the colour which are left at this step.
   $85BD,$04 Move along the section, and loop back to #R$85BA until it's
@@ -4346,6 +4368,7 @@ N $86B6 This row was quicker than usual, so use up the time which the missing
 . blocks would have taken.
 @ $86B6 label=Draw_Row_Wait
   $86B6,$02 Set a short delay.
+N $86B8 This does nothing except use up time.
 @ $86B8 label=Draw_Row_Wait_Loop
   $86B8,$02 Decrease the delay and loop back to #R$86B8 until it's zero.
   $86BA,$03 Loop back to #R$86B6 for each character block which wasn't drawn.
@@ -4500,20 +4523,19 @@ N $8880 Every row has its own star now.
 . the routine.
   $8883,$01 Return.
 
-c $8884 Set Stars
-@ $8884 label=Set_Stars
-D $8884 Turns the stars on or off, and creates new ones. Nothing uses this.
+u $8884
+D $8884 Turns the stars on or off, and creates new ones.
 R $8884 A #N$01 to turn the stars on
-  $8884,$06 Jump to #R$888E if the stars should be on.
-  $888A,$02 Reset bit 7 of *#R$81DA, to hide the stars.
-  $888C,$02 Jump to #R$8890.
+C $8884,$06 Jump to #R$888E if the stars should be on.
+C $888A,$02 Reset bit 7 of *#R$81DA, to hide the stars.
+C $888C,$02 Jump to #R$8890.
 N $888E The stars should be on.
 @ $888E label=Set_Stars_On
-  $888E,$02 Set bit 7 of *#R$81DA, to show the stars.
+C $888E,$02 Set bit 7 of *#R$81DA, to show the stars.
 N $8890 The old stars are replaced in both cases.
 @ $8890 label=Set_Stars_Create
-  $8890,$03 Call #R$8846.
-  $8893,$01 Return.
+C $8890,$03 Call #R$8846.
+C $8893,$01 Return.
 
 c $8894 Move Stars
 @ $8894 label=Move_Stars
@@ -4648,6 +4670,8 @@ D $896D Makes the tiles for up to six rows of the new column, from the bottom
   $8971,$03 Load the address of the new column in the landscape map.
   $8974,$03 Set a counter for #N$06 rows, and load the number of rows left.
   $8977,$03 Return if all of the rows are done.
+N $897A The rows are made one at a time, as each of them has its own run of
+. tiles.
 @ $897A label=Make_NewColumn_Loop
   $897A,$05 Call #R$899E, keeping the counters.
   $897F,$05 Move up to the next row.
@@ -4722,6 +4746,7 @@ N $8A15 The instructions are ready, so set everything up for copying the tile.
 @ $8A15 label=Make_ScrollingTile_Prepare
   $8A15,$05 Remember this tile as the previous one.
   $8A1A,$02 Set a counter for #N$08 lines.
+N $8A1C Every line of the tile is needed at all four of its positions.
 @ $8A1C label=Make_ScrollingTile_Loop
   $8A1C,$01 Fetch the line of the tile.
 N $8A1D The direction depends on whether the tile is upside down.
@@ -4783,6 +4808,7 @@ N $8AA3 Look ahead in the landscape map, to see how many tiles the run will
 @ $8AA3 label=Start_NewRun_CountTiles
   $8AA3,$02 Fetch the landscape map pointer.
   $8AA5,$02 Set a counter for the largest number of tiles.
+N $8AA7 A run is never more than four tiles long.
 @ $8AA7 label=Start_NewRun_CountLoop
   $8AA7,$04 Jump to #R$8AB2 if there isn't a tile here.
   $8AAB,$01 Move to the next column.
@@ -4918,7 +4944,10 @@ N $8BCE Use the new tile's colour for the PAPER.
   $8BD2,$02 Jump to #R$8BDC.
 N $8BD4 There isn't a new tile, but there might be the end of the previous one.
 @ $8BD4 label=Scroll_Landscape_NoTile
-  $8BD4,$08 Use the old colour, unless the run has ended.
+  $8BD4,$07 Keep all of the old colour, or none of it if the run has ended.
+N $8BDB There's nothing left to colour once the run has ended.
+@ $8BDB label=Scroll_Landscape_KeepColour
+  $8BDB,$01 Apply this to the old colour.
 N $8BDC The colour is ready, whichever way it was chosen.
 @ $8BDC label=Scroll_Landscape_StoreColour
   $8BDC,$01 Write the colour for the new column.
@@ -4932,6 +4961,7 @@ N $8BF1 The landscape map goes round and round, so clear a column which will
   $8BF7,$02,b$01 Keep only bits 0-5, which is one row of the map.
   $8BF9,$03 Store the column, and load an empty byte.
   $8BFC,$02 Set a counter for #N$09 pages, with two rows in each.
+N $8BFE Each page of the landscape map holds two of the rows.
 @ $8BFE label=Scroll_Landscape_ClearLoop
   $8BFE,$0C Clear the tile and colour for both rows.
   $8C0A,$03 Move to the next page, and loop back to #R$8BFE until the whole
@@ -4941,6 +4971,7 @@ N $8C0D Empty rows take less time, so make up the difference.
 N $8C14 There's time to use up for each empty row after the first #N($09).
 @ $8C14 label=Scroll_Landscape_Wait
   $8C14,$02 Set a short delay.
+N $8C16 This does nothing except use up time.
 @ $8C16 label=Scroll_Landscape_WaitLoop
   $8C16,$02 Decrease the delay and loop back to #R$8C16 until it's zero.
   $8C18,$03 Loop back to #R$8C14 for each extra row.
@@ -4967,6 +4998,8 @@ D $8C3B Empties the landscape, ready to draw it from the beginning of a level.
 N $8C3B Link all of the runs together, as none of them are being used.
   $8C3B,$06 Point *#R$7F68 at #R$F800.
   $8C41,$03 Set a counter for #N$5F runs.
+N $8C44 Spare runs are kept in a list, so each one needs the address of the
+. next.
 @ $8C44 label=Clear_Landscape_RunLoop
   $8C44,$08 Point each run at the next one.
   $8C4C,$02 Decrease the counter and loop back to #R$8C44 until the last run.
@@ -5008,12 +5041,16 @@ N $8CE6 Fill a table with every byte written backwards, for mirrored graphics.
 N $8CE9 The table has an entry for every possible byte.
 @ $8CE9 label=Clear_Landscape_MirrorByte
   $8CE9,$02 Load a marker, to show when all eight bits have been moved.
+N $8CEB The bits come out of one end of the byte and go into the other, which
+. puts them in the opposite order.
 @ $8CEB label=Clear_Landscape_MirrorLoop
   $8CEB,$05 Move one bit across, and loop back to #R$8CEB until the marker comes
 . out.
   $8CF0,$04 Store the byte, and loop back to #R$8CE9 until the table is full.
 N $8CF4 Reset everything about the enemies.
   $8CF4,$08 Point #REGhl at #R$8075, and set a counter for #N$06 waves.
+N $8CFC New waves look for an unused entry, so all of them have to start that
+. way.
 @ $8CFC label=Clear_Landscape_WaveLoop
   $8CFC,$05 Mark the wave as unused, and loop back to #R$8CFC until they're all
 . done.
@@ -5024,6 +5061,7 @@ N $8CF4 Reset everything about the enemies.
   $8D1A,$06 Clear both bytes at #R$80BD.
   $8D20,$08 Set a counter for #N$06 sprites, and point #REGhl at the number of
 . enemies using the first one in #R$7EF2.
+N $8D28 There aren't any enemies now, so nothing can be using the sprites.
 @ $8D28 label=Clear_Landscape_SpriteLoop
   $8D28,$04 Mark the sprite as unused, and loop back to #R$8D28 until they're
 . all done.
@@ -5075,6 +5113,7 @@ c $8D7A Draw Landscape Layout
 D $8D7A Works through one of the layouts from #R$732F.
 R $8D7A A Layout number
   $8D7A,$0C Look up the layout in #R$72E1.
+N $8D86 A layout is a list of pieces, with some instructions mixed in.
 @ $8D86 label=Draw_LandscapeLayout_Loop
   $8D86,$06 Fetch the next byte, and jump to #R$8D9A if it isn't a piece number.
   $8D8C,$04 Call #R$8DCA, keeping the layout pointer.
@@ -5204,6 +5243,7 @@ N $8EAC The flags for flipping the tiles are kept in the same byte as the
   $8EAC,$02,b$01 Add the flags. The value is written here at #R$8DFA.
   $8EAE,$03 Store the result in the instruction which writes it.
   $8EB1,$02 Fetch the byte which says where the tiles are.
+N $8EB3 The byte has one bit for each column of the block.
 @ $8EB3 label=Draw_LandscapeBlockRow_Loop
   $8EB3,$03 Jump to #R$8EBE if there isn't a tile here.
   $8EB6,$04 Copy the tile into the landscape map, keeping the other bits.
@@ -5243,11 +5283,14 @@ R $8EDB HL Pointer to the tiles
 N $8EDB The empty tile before the graphics shows when the sprite isn't lined
 . up with a character row.
   $8EDB,$0A Clear the tile before the graphics, keeping the tile pointer.
+N $8EE5 The tiles go down each column in turn, so copy them in the same order.
 @ $8EE5 label=Copy_EnemyTiles_ColumnLoop
   $8EE5,$01 Stash the size on the stack.
+N $8EE6 Each column is copied from top to bottom.
 @ $8EE6 label=Copy_EnemyTiles_TileLoop
   $8EE6,$03 Stash the tile counter on the stack, and set a counter for #N$08
 . lines.
+N $8EE9 The tiles are stored normally, but sprites have to be inverted.
 @ $8EE9 label=Copy_EnemyTiles_LineLoop
   $8EE9,$07 Copy and invert the line, and loop back to #R$8EE9 until the tile is
 . done.
@@ -5256,15 +5299,19 @@ N $8EDB The empty tile before the graphics shows when the sprite isn't lined
   $8EF3,$03 Call #R$8EFF for the empty row.
   $8EF6,$04 Restore the size from the stack, and loop back to #R$8EE5 until all
 . of the columns are done.
+N $8EFA The sprite also needs an empty column on the right, to move into.
 @ $8EFA label=Copy_EnemyTiles_EmptyLoop
   $8EFA,$05 Call #R$8EFF for all but the last tile of the empty column.
 N $8EFF This is also used on its own, to write a single empty tile.
 @ $8EFF label=Write_EmptyTile
-  $8EFF,$04 Stash the counters, and set a counter for #N$08 lines.
+  $8EFF,$04 Keep #REGaf, stash #REGbc on the stack and set a counter for #N$08
+. lines.
   $8F03,$02 Load an empty line, which has every bit set as sprites are inverted.
+N $8F05 The memory could still hold an older sprite, so even an empty tile has
+. to be written.
 @ $8F05 label=Write_EmptyTile_Loop
   $8F05,$04 Write the line, and loop back to #R$8F05 until the tile is done.
-  $8F09,$02 Restore the counters.
+  $8F09,$02 Restore #REGbc from the stack, then restore #REGaf.
   $8F0B,$01 Return.
 
 c $8F0C Copy Large Enemy
@@ -5292,6 +5339,7 @@ N $8F2F Both enemies are copied in the same way from here.
 N $8F38 Each column has a byte for its shape, with one bit for each tile.
 @ $8F38 label=Copy_LargeEnemy_ColumnLoop
   $8F38,$04 Fetch the shape of the column, and set a counter for #N$07 rows.
+N $8F3C Empty tiles aren't stored, so the shape shows where they go.
 @ $8F3C label=Copy_LargeEnemy_TileLoop
   $8F3C,$02 Move the next bit of the shape into the carry flag.
   $8F3E,$03 Call #R$8EFF if this tile is empty.
@@ -5310,6 +5358,7 @@ R $8F4B HL Pointer to the tile
 R $8F4B O:HL Pointer to the next tile
   $8F4B,$03 Keep #REGaf, and set a counter for #N$08 lines.
   $8F4E,$01 Keep the page, for finding the next tile.
+N $8F4F The tiles are stored normally, but sprites have to be inverted.
 @ $8F4F label=Copy_LargeEnemyTile_Loop
   $8F4F,$03 Copy and invert the line.
 N $8F52 The lines are either one byte apart or one page apart, depending on
@@ -5332,9 +5381,11 @@ R $8F5A B Width in character blocks
 R $8F5A C Bytes in each column
 R $8F5A HL Pointer to the graphics
   $8F5A,$03 Set the distance between the columns.
+N $8F5D Each line is moved on its own, starting from the left-hand column.
 @ $8F5D label=Move_GraphicsRight_LineLoop
   $8F5D,$02 Stash the counters and the line's address on the stack.
   $8F5F,$01 Start with an empty pixel.
+N $8F60 The pixel which leaves one column goes into the next one.
 @ $8F60 label=Move_GraphicsRight_ColumnLoop
   $8F60,$04 Move the byte one pixel right, bringing in the last pixel of the one
 . before.
@@ -5360,6 +5411,7 @@ D $8F9B Works out which rows every active object is on, ready for #R$85CA to
   $8F9B,$03 Call #R$8F70.
   $8F9E,$06 Start with the last object, at #R$F600, and set a counter for #N$10
 . objects.
+N $8FA4 Only active objects are drawn, so skip the others.
 @ $8FA4 label=Place_Sprites_Loop
   $8FA4,$06 Jump to #R$8FAF if the object isn't active.
   $8FAA,$05 Call #R$8FC2, keeping the counter.
@@ -5387,6 +5439,7 @@ R $8FC2 IY Pointer to the object
   $8FC8,$07 Point the stack pointer at the object's sprite.
   $8FCF,$05 Fetch the address of the graphics, the distance between frames and
 . the frame number.
+N $8FD4 The frames are all the same size, and stored one after another.
 @ $8FD4 label=Place_Sprite_FrameLoop
   $8FD4,$03 Move to the next frame, and loop back to #R$8FD4 until it's the
 . right one.
@@ -5394,6 +5447,7 @@ R $8FC2 IY Pointer to the object
   $8FD9,$06 Fetch the pixel within the column.
   $8FDF,$02 Keep only the positions that this sprite has.
   $8FE1,$03 Jump to #R$8FE7 if it's the first position.
+N $8FE4 There's a separate copy of the graphics for each pixel position.
 @ $8FE4 label=Place_Sprite_PositionLoop
   $8FE4,$03 Move to the next position, and loop back to #R$8FE4 until it's the
 . right one.
@@ -5405,6 +5459,7 @@ N $8FE7 Columns are counted from #N($10), so that objects can be partly off
   $8FF0,$03 Jump to #R$9004 unless the left-hand side is off the screen.
   $8FF3,$06 Jump to #R$90AA if all of it is off the screen.
   $8FF9,$01 Set a counter for the columns which can't be seen.
+N $8FFA The hidden columns come first in the graphics.
 @ $8FFA label=Place_Sprite_LeftLoop
   $8FFA,$03 Skip a column of the graphics, and loop back to #R$8FFA until the
 . first one which can be seen.
@@ -5427,6 +5482,8 @@ M $901A,$0F Move the graphics down by the line within the row.
   $901A,$06 Fetch the vertical position.
   $9020,$02,b$01 Keep only bits 0-2, for the line.
   $9022,$07 Take it away from the address of the graphics.
+N $9029 The screen address is made from the row and the column.
+@ $9029 label=Place_Sprite_ScreenAddress
 M $9029,$0D Work out the low byte of the screen address.
   $9029,$06 Fetch the row, and add one for the row above the playing area.
   $902F,$02,b$01 Keep only bits 0-2.
@@ -5447,6 +5504,7 @@ N $905B Rows which aren't drawn still have an entry, so move past those.
 N $9067 The entries are written backwards, so start from the end.
 @ $9067 label=Place_Sprite_FirstEntry
   $9067,$08 Point the stack pointer at the end of the entry.
+N $906F Each character row that the sprite touches gets its own entry.
 @ $906F label=Place_Sprite_RowLoop
   $906F,$02 Add one to the number of sprites on this row.
   $9071,$05 Write the address of the sprite which was already first on this row.
@@ -5479,20 +5537,20 @@ N $90AA The object can't be seen at all.
   $90B2,$02 Restore the object pointer from the stack.
   $90B4,$01 Return.
 
-c $90B5 Find Free Object
-@ $90B5 label=Find_FreeObject
-D $90B5 Looks for an object which isn't active. Nothing uses this.
+u $90B5
+D $90B5 Looks for an object which isn't active.
 R $90B5 O:F Carry flag set if every object is active
 R $90B5 O:IY Pointer to the object
-  $90B5,$0A Point #REGiy at #R$F36C, and set a counter for #N$10 objects.
+C $90B5,$0A Point #REGiy at #R$F36C, and set a counter for #N$10 objects.
+N $90BF Any object which isn't active will do.
 @ $90BF label=Find_FreeObject_Loop
-  $90BF,$06 Jump to #R$90CA if this object isn't active.
-  $90C5,$04 Move to the next object, and loop back to #R$90BF until they've all
+C $90BF,$06 Jump to #R$90CA if this object isn't active.
+C $90C5,$04 Move to the next object, and loop back to #R$90BF until they've all
 . been checked.
-  $90C9,$01 Set the carry flag, as they're all active.
+C $90C9,$01 Set the carry flag, as they're all active.
 N $90CA The carry flag is already clear if one was found.
 @ $90CA label=Find_FreeObject_Return
-  $90CA,$01 Return.
+C $90CA,$01 Return.
 
 c $90CB Mark Enemy Positions
 @ $90CB label=Mark_EnemyPositions
@@ -5503,6 +5561,7 @@ D $90CB Marks every column and row which the enemies and their shots are in,
 . #R$9143.
   $90CF,$03 Start with bit 0, for the first enemy.
   $90D2,$09 Point #REGiy at #R$F398, and set a counter for #N$08 objects.
+N $90DB Only objects which are on the screen can touch anything.
 @ $90DB label=Mark_EnemyPositions_Loop
   $90DB,$0D Jump to #R$913C unless the object is active and on the screen.
 N $90E8 Mark the columns first, in #R$FC00. There are four bytes for each one.
@@ -5512,6 +5571,7 @@ N $90E8 Mark the columns first, in #R$FC00. There are four bytes for each one.
   $90F1,$03 Combine it with the column to make the first position.
   $90F4,$04 Set a counter from the width of the sprite.
   $90F8,$05 Point #REGhl at the position, and set the distance between columns.
+N $90FD An object can be several columns wide, so mark all of them.
 @ $90FD label=Mark_EnemyPositions_ColumnLoop
   $90FD,$03 Set the object's bit.
   $9100,$05 Move to the next column, and loop back to #R$90FD until the last
@@ -5568,6 +5628,7 @@ D $9150 Finds which enemies are touching the ship, its laser shots and the
   $9158,$05 Set the distance from the ship to the first laser shot, and clear
 . the enemies hit.
   $915D,$02 Set a counter for #N$08 objects.
+N $915F The ship is first, then its laser shots and the special weapons.
 @ $915F label=Test_Collisions_Loop
   $915F,$08 Fetch the object's sprite and its width.
   $9167,$08 Take one from the width unless this is a laser shot.
@@ -5577,6 +5638,7 @@ N $916F Look at every column which this object covers, to see what else is
   $916F,$04 Fetch the horizontal and vertical positions.
   $9173,$02,b$01 Keep only bits 6-7, for the part of the column.
   $9175,$08 Point the stack pointer at the position in #R$FC00.
+N $917D Each position has a bit for every enemy or shot which is there.
 @ $917D label=Test_Collisions_ColumnLoop
   $917D,$08 Collect the bits from all of the columns which this object covers.
 N $9185 Now look at every row in the same way, as an enemy has to share both.
@@ -5584,6 +5646,7 @@ N $9185 Now look at every row in the same way, as an enemy has to share both.
   $918A,$01 Fetch the vertical position.
   $918B,$02,b$01 Keep only bits 5-7, for the line.
   $918D,$09 Point the stack pointer at the position in #R$FD00.
+N $9196 The rows have a bit for every enemy or shot as well.
 @ $9196 label=Test_Collisions_RowLoop
   $9196,$0E Collect the bits from all of the rows which this object covers.
   $91A4,$04 Store only the enemies which are in both.
@@ -5611,6 +5674,7 @@ D $91C6 Clears all #N$0190 bytes of #R$FC00 and #R$FD00 which are used for
   $91CA,$06 Point the stack pointer at the end of the positions, and load two
 . empty bytes.
   $91D0,$02 Set a counter for #N$14 blocks of #N$14 bytes.
+N $91D2 Every value put on the stack clears two bytes.
 @ $91D2 label=Clear_EnemyPositions_Loop
   $91D2,$0C Clear a block, and loop back to #R$91D2 until they're all clear.
 N $91DE All of the positions are clear.
@@ -5661,6 +5725,7 @@ N $9212 This entry is free.
   $9238,$02 Jump to #R$9245 if the movement pattern is the same as the enemy
 . type.
   $923A,$04 Fetch the movement pattern, and move past the two bytes.
+N $923E The wave chose this pattern, so all of its enemies move in the same way.
 @ $923E label=Create_EnemyWave_PatternLoop
   $923E,$04 Use the pattern for every enemy.
   $9242,$03 Fetch the enemy type and jump to #R$9249.
@@ -5760,6 +5825,7 @@ R $938D O:IY Pointer to the enemy
   $938D,$06 Return if *#R$8072 is zero.
   $9393,$01 Take one from it.
   $9394,$07 Start with the first enemy, at #R$F398.
+N $939B There's always a free enemy, as the number available was checked first.
 @ $939B label=Get_FreeEnemy_Loop
   $939B,$06 Jump to #R$93A5 if this enemy isn't active.
   $93A1,$04 Move to the next enemy and jump to #R$939B.
@@ -5781,6 +5847,8 @@ N $93B3 See if one of the sprites already has the right graphic.
 @ $93B3 label=Get_EnemySprite_Search
   $93B3,$08 Point #REGhl at the number of enemies using the first sprite, and
 . set a counter for #N$06 sprites.
+N $93BB A sprite which isn't being used doesn't count, as its memory might have
+. been used for something else.
 @ $93BB label=Get_EnemySprite_SearchLoop
   $93BB,$05 Jump to #R$93CE if this sprite isn't being used.
   $93C0,$02 Fetch the graphic which it holds.
@@ -5819,6 +5887,7 @@ D $940A Finds the address of one of the enemy sprites.
 R $940A B Sprite number, from #N$01
 R $940A O:HL Pointer to the sprite
   $940A,$06 Point #REGhl at #R$7EE2, and set the size of a sprite in #REGde.
+N $9410 The sprites are all the same size, and stored one after another.
 @ $9410 label=Get_SpriteAddress_Loop
   $9410,$03 Move to the next sprite, and loop back to #R$9410 until it's the
 . right one.
@@ -5833,6 +5902,7 @@ D $9414 Makes room for a new sprite, by releasing the one which the fewest
   $9414,$02 Stash #REGaf and #REGbc on the stack.
   $9416,$0A Point #REGhl at the number of enemies using the first sprite, and
 . set a counter for #N$06 sprites.
+N $9420 Taking away the least used sprite affects the fewest enemies.
 @ $9420 label=Release_EnemySprite_Loop
   $9420,$04 Jump to #R$942B if this sprite isn't being used.
   $9424,$03 Jump to #R$942B unless it's used by fewer enemies than any so far.
@@ -5864,7 +5934,7 @@ R $9441 HL Pointer to the sprite
   $944A,$0C Point #REGhl at the entry in #R$8026.
   $9456,$05 Write the graphic number and the sprite pointer.
   $945B,$05 Set bit 7 of *#R$81C5, to run #R$ACA6.
-  $9460,$02 Restore the sprite pointer and #REGaf.
+  $9460,$02 Restore the sprite pointer, and #REGaf from the stack.
   $9462,$01 Return.
 
 c $9463 Update Objects
@@ -5878,6 +5948,8 @@ N $9468 The ship is always updated first, even if it isn't active.
 N $9475 The other objects are updated from last to first.
   $9475,$07 Start the others with the last one, at #R$F600, and set the counters
 . for #N$0F objects.
+N $947C Active objects are counted, to work out how much time is left at the
+. end.
 @ $947C label=Update_Objects_Loop
   $947C,$06 Jump to #R$948E if the object isn't active.
   $9482,$01 Count another active object.
@@ -5899,6 +5971,7 @@ N $94A0 Objects which aren't active don't take any time, so wait if there were
 N $94A7 There's time to use up for each of the extra objects.
 @ $94A7 label=Update_Objects_Wait
   $94A7,$02 Set a short delay.
+N $94A9 This does nothing except use up time.
 @ $94A9 label=Update_Objects_WaitLoop
   $94A9,$02 Decrease the delay and loop back to #R$94A9 until it's zero.
   $94AB,$03 Loop back to #R$94A7 for each extra object.
@@ -5908,6 +5981,7 @@ N $94AE Everything has dealt with what it hit, so clear all of the collisions.
   $94BB,$03 Clear the enemies hit by the ship.
   $94BE,$08 Point #REGhl at the enemies hit by the first laser shot, and set a
 . counter for #N$07 objects.
+N $94C6 Each object has its own record of the enemies it's touching.
 @ $94C6 label=Update_Objects_ClearLoop
   $94C6,$04 Clear the enemies hit, and loop back to #R$94C6 until all of the
 . objects are done.
@@ -6409,6 +6483,7 @@ N $98DB The answer is now between #N$00 and #N($07), depending on how many
   $98DB,$02 Start one above the highest answer.
   $98DD,$06 Multiply the shorter distance by #N$08.
   $98E3,$04 Multiply the longer distance by #N$08.
+N $98E7 Each pass takes off the longer distance once more.
 @ $98E7 label=Get_Direction_DivideLoop
   $98E7,$03 Take one from the answer, and jump to #R$98EE if it's zero.
   $98EA,$04 Take away the longer distance, and loop back to #R$98E7 while
@@ -6429,6 +6504,7 @@ R $98F1 IY Pointer to the object
   $98F1,$02 Keep the speed, and stash the direction on the stack.
   $98F3,$0C Fetch the distance for this direction from #R$8144.
   $98FF,$03 Start from zero.
+N $9902 The speed is how many times to add the distance.
 @ $9902 label=Set_Speed_HorizontalLoop
   $9902,$03 Add the distance, and loop back to #R$9902 for each step of the
 . speed.
@@ -6438,6 +6514,7 @@ R $98F1 IY Pointer to the object
   $990F,$02,b$01 Keep only bits 0-5.
   $9911,$0C Fetch the distance for this direction from #R$8144.
   $991D,$03 Start from zero.
+N $9920 The vertical speed is worked out in the same way.
 @ $9920 label=Set_Speed_VerticalLoop
   $9920,$03 Add the distance, and loop back to #R$9920 for each step of the
 . speed.
@@ -6705,6 +6782,7 @@ N $9B5F See #POKE(immunity,Immunity).
   $9B5F,$05 Write #N$16 to *#R$7F7B.
   $9B64,$08 Point #REGhl at the flags of #R$F36C, and set a counter for #N$10
 . objects.
+N $9B6C Everything disappears, to make way for the explosion.
 @ $9B6C label=Object_UpdateShip_RemoveLoop
   $9B6C,$05 Make the object inactive, and loop back to #R$9B6C until they're all
 . gone.
@@ -6738,6 +6816,7 @@ R $9BAB IY Pointer to the object
   $9BAB,$0D Fetch the object's position, less one column and one row.
   $9BB8,$08 Stash the object pointer on the stack, point #REGiy at #R$F398 and
 . set a counter for #N$05 enemies.
+N $9BC0 Each explosion goes to a random place near the object.
 @ $9BC0 label=Create_BigExplosion_Loop
   $9BC0,$06 Get a random number from #R$8544, keeping the counter on the stack.
   $9BC6,$02,b$01 Keep only bits 0-1.
@@ -6935,8 +7014,11 @@ c $9E03 Object: Corner Markers
 D $9E03 Moves the corner markers in front of the ship. They follow where it's
 . been, so they lag behind a little.
 R $9E03 IY Pointer to the corner markers
-  $9E03,$0D Use #COLOUR($78), or #COLOUR$70 if *#R$80E2 shows that there's a
+  $9E03,$0A Use #COLOUR($78), or #COLOUR$70 if *#R$80E2 shows that there's a
 . target.
+N $9E0D The colour tells the player when the missile is locked on.
+@ $9E0D label=Object_UpdateCornerMarkers_SetColour
+  $9E0D,$03 Store the colour of the markers.
   $9E10,$06 Write the enemies inside the markers to *#R$80E4.
 N $9E16 This is also used by #R$9DA5, to put the markers in the right place to
 . begin with.
@@ -7060,6 +7142,7 @@ N $9F50 The target has gone, so look for another one.
 @ $9F50 label=Object_UpdateSeekerMissile_NextTarget
   $9F50,$06 Jump to #R$9F30 if it's already following the ship.
   $9F56,$03 Set the size of an object.
+N $9F59 Carry on from the last target, so that every enemy gets a turn.
 @ $9F59 label=Object_UpdateSeekerMissile_FindLoop
   $9F59,$05 Move to the next enemy, and jump to #R$9F65 unless they've all been
 . checked.
@@ -7166,6 +7249,7 @@ N $A05B It's seven rows high, so don't draw the ones which are below the
 . playing area.
   $A05B,$09 Start with all of the rows, and jump to #R$A06A if they all fit.
   $A064,$02 Set a counter for the rows which don't.
+N $A066 Every row which is below the playing area has to be left out.
 @ $A066 label=Object_UpdateLargeEnemy_RowLoop
   $A066,$04 Remove a row, and loop back to #R$A066 until the rest fit.
 N $A06A The rows which can be seen are known.
@@ -7436,6 +7520,7 @@ N $A358 The left-hand half of each line is thickened, and the top line is
   $A358,$03 Set a counter for #N$06 lines, and which pixels to thicken.
   $A35B,$06 Thicken the first line which isn't empty, and write it to the top.
   $A361,$04 Leave the next line empty.
+N $A365 The rest of the lines are all handled in the same way.
 @ $A365 label=Print_Character_Loop
   $A365,$09 Thicken a line, and loop back to #R$A365 until the character is
 . done.
@@ -7448,6 +7533,7 @@ N $A376 The game's own characters are printed as they are.
 @ $A376 label=Print_Character_Special
   $A376,$04 Point #REGhl at the character in #R$B54F.
   $A37A,$02 Set a counter for #N$08 lines.
+N $A37C Each character is eight bytes, with one for each line.
 @ $A37C label=Print_Character_SpecialLoop
   $A37C,$06 Copy a line, and loop back to #R$A37C until the character is done.
   $A382,$02 Jump to #R$A36E.
@@ -7543,6 +7629,7 @@ c $A401 Print Text
 D $A401 Prints text until it reaches an #N$FF terminator.
 R $A401 HL Pointer to the text
   $A401,$02 Stash the character and the text pointer on the stack.
+N $A403 Each byte could be a character, a control code or a value for one.
 @ $A403 label=Print_Text_Loop
 M $A403,$09 Jump to #R$A414 if a control code is waiting for its value, as the
 . next byte is that value whatever it is.
@@ -7576,6 +7663,7 @@ N $A427 The messages are different lengths, so find the right one by counting
   $A427,$03 Point #REGhl at the terminator before the first message.
   $A42A,$02 Set a counter for the number of terminators to find.
   $A42C,$03 Search for #N($FF), with a length which is too long to run out.
+N $A42F Every terminator is the end of another message.
 @ $A42F label=Print_Message_Loop
   $A42F,$02 Move past the next terminator.
   $A431,$03 Decrease the counter and loop back to #R$A42F until it's zero.
@@ -7599,6 +7687,7 @@ N $A43E The main entry point, for when #REGc is already set.
 N $A450 Each byte holds two digits, which are rotated out one at a time. #N$0F
 . goes in at the other end to show when both have been used.
   $A450,$02 Load the marker into #REGa.
+N $A452 Zeros at the start of the score aren't printed as digits.
 @ $A452 label=Print_Score_LeadingLoop
   $A452,$02 Rotate the next digit into #REGa.
   $A454,$04 Jump to #R$A45B if this isn't the marker.
@@ -7648,6 +7737,7 @@ N $A49E The right player has been found, so add the points from the last pair
 . of digits to the first.
 @ $A49E label=Add_Points_Start
   $A49E,$02 Set a counter for #N$04 bytes.
+N $A4A0 Anything carried over from one pair of digits goes into the next.
 @ $A4A0 label=Add_Points_Loop
   $A4A0,$08 Add the pair of digits, and loop back to #R$A4A0 until the whole
 . score is done.
@@ -7686,6 +7776,7 @@ R $A4DA HL Pointer to the second score
 R $A4DA O:F Carry flag set if the first score is higher
   $A4DA,$03 Stash #REGhl, #REGde and #REGbc on the stack.
   $A4DD,$02 Set a counter for #N$04 bytes.
+N $A4DF The first bytes are worth the most, so the first difference settles it.
 @ $A4DF label=Compare_Scores_Loop
   $A4DF,$04 Jump to #R$A4E5 if these two bytes are the same.
   $A4E3,$02 Jump to #R$A4EA.
@@ -7711,6 +7802,7 @@ D $A4EF Lights up one icon on the status panel for each life left, up to a
   $A4F6,$07 Fetch the current player's lives.
   $A4FD,$02 Set a counter for #N$06 icons.
   $A4FF,$02 Start with #COLOUR$42.
+N $A501 The icons are always there, but they can only be seen when they're lit.
 @ $A501 label=Update_LivesDisplay_Loop
   $A501,$04 Decrease the lives, and jump to #R$A507 if this one should be lit.
   $A505,$02 Use #COLOUR$00 for this icon and all of the ones after it.
@@ -7747,11 +7839,13 @@ N $A539 The television picture starts with the border, so there isn't anything
 . to colour yet.
 @ $A539 label=Interrupt_ColourText_Delay
   $A539,$02 Set a short delay.
+N $A53B This does nothing except use up time.
 @ $A53B label=Interrupt_ColourText_DelayLoop
   $A53B,$02 Decrease the delay and loop back to #R$A53B until it's zero.
   $A53D,$02,b$01 Keep every bit, which only uses up some time.
   $A53F,$05 Loop back to #R$A539 until the whole delay has finished.
   $A544,$02 Set one more short delay.
+N $A546 This does nothing except use up time.
 @ $A546 label=Interrupt_ColourText_LastDelayLoop
   $A546,$02 Decrease the delay and loop back to #R$A546 until it's zero.
   $A548,$04 Set the border colour to #INK$00.
@@ -7809,6 +7903,7 @@ c $A5A7 Clear Text Colours
 @ $A5A7 label=Clear_TextColours
 D $A5A7 Makes the colour of every line #COLOUR($00), which hides the text.
   $A5A7,$04 Point #REGhl at #R$FC00, and load #COLOUR($00).
+N $A5AB Text can't be seen when its INK is the same as its PAPER.
 @ $A5AB label=Clear_TextColours_Loop
   $A5AB,$04 Write the colour, and loop back to #R$A5AB until the whole page is
 . done.
@@ -7834,6 +7929,7 @@ N $A5B6 Each entry is either a colour, or a number of lines followed by a
   $A5BC,$06 Jump to #R$A5C8 if this is a colour, which is used for one line.
   $A5C2,$02,b$01 Keep only bits 0-6, for the number of lines.
   $A5C4,$04 Set the number of lines, and fetch the colour.
+N $A5C8 One colour can be used for several lines.
 @ $A5C8 label=Make_TextColours_LineLoop
   $A5C8,$03 Jump back to #R$A5B6 if there aren't any more lines of this colour.
   $A5CB,$04 Write the colour, and loop back to #R$A5C8 until everything is
@@ -7881,10 +7977,12 @@ R $A623 B Bit for the key
 R $A623 C Port for the key
   $A623,$03 Stash #REGaf, #REGhl and #REGbc on the stack.
   $A626,$02 Start before the first keyboard row.
+N $A628 The port shows which keyboard row the key is in.
 @ $A628 label=Print_KeyName_RowLoop
   $A628,$06 Move to the next row, and loop back to #R$A628 until it's the right
 . one.
   $A62E,$01 Start before the first key in the row.
+N $A62F The bit shows which key in the row it is.
 @ $A62F label=Print_KeyName_KeyLoop
   $A62F,$05 Move to the next key, and loop back to #R$A62F until it's the right
 . one.
@@ -7912,11 +8010,13 @@ R $A65B O:C Port for the key
 N $A65E Keep checking the whole keyboard until the player presses something.
 @ $A65E label=Get_Key_Start
   $A65E,$05 Point #REGhl at #R$8192, and set a counter for #N$06 keyboard rows.
+N $A663 Each keyboard row has its own port, and five keys.
 @ $A663 label=Get_Key_RowLoop
   $A663,$04 Read the row, and flip the bits so that they're set for keys which
 . are being pressed.
   $A667,$02,b$01 Keep only bits 0-4.
   $A669,$03 Jump to #R$A672 if nothing is being pressed, or keep a copy.
+N $A66C Move the keys out one at a time, to see if there's only one.
 @ $A66C label=Get_Key_BitLoop
   $A66C,$04 Loop back to #R$A66C until the first key has been moved out.
   $A670,$02 Jump to #R$A677 if it was the only one.
@@ -7954,6 +8054,7 @@ D $A6AE Waits for a number of frames.
 R $A6AE A Number of frames
   $A6AE,$02 Stash #REGbc on the stack, and set the counter.
   $A6B0,$01 Enable interrupts.
+N $A6B1 There are fifty frames in every second.
 @ $A6B1 label=Wait_Frames_Loop
   $A6B1,$03 Wait for the next frame, then loop back to #R$A6B1 until the counter
 . is zero.
@@ -7967,6 +8068,7 @@ D $A6B6 Reads the keys which the player defined, along with either a Kempston
   $A6B6,$04 Stash #REGaf, #REGhl, #REGde and #REGbc on the stack.
   $A6BA,$02 Start with nothing being pressed.
   $A6BC,$05 Point #REGhl at #R$8188, and set a counter for #N$05 keys.
+N $A6C1 Each control has a port and a bit, for the key which the player chose.
 @ $A6C1 label=Read_Controls_KeyLoop
   $A6C1,$05 Read the key, using its port and bit.
   $A6C6,$04 Add it to the controls.
@@ -8073,8 +8175,8 @@ N $A76C Fire is being pressed.
   $A76D,$01 Restore #REGhl from the stack.
   $A76E,$01 Return.
 
-c $A76F Handle Title Screen Keys
-@ $A76F label=Handle_TitleScreenKeys
+c $A76F Handler: Title Screen Keys
+@ $A76F label=Handler_TitleScreenKeys
 D $A76F Lets the player choose the number of players, or define the keys.
   $A76F,$04 Stash #REGaf, #REGhl, #REGde and #REGbc on the stack.
   $A773,$04 Read from the keyboard;
@@ -8118,9 +8220,12 @@ N $A7CD The colours will move behind the choice which the player made.
 @ $A7CD label=Set_NumberOfPlayers_Print
   $A7CD,$05 Call #R$A423 with message #N$13 ("SELECTIONS").
   $A7D2,$02 Set a counter to repeat the movement #N$08 times.
+N $A7D4 The pattern is back where it started after #N$10 lines, so the movement
+. can be repeated without a jump.
 @ $A7D4 label=Set_NumberOfPlayers_RepeatLoop
   $A7D4,$04 Stash the counter and the colours pointer on the stack, and set a
 . counter for #N$10 lines of movement.
+N $A7D8 The colours are filled in again each time, one line further up.
 @ $A7D8 label=Set_NumberOfPlayers_MoveLoop
   $A7D8,$02 Wait for two frames.
   $A7DA,$02 Stash the counter and the colours pointer on the stack.
@@ -8144,6 +8249,8 @@ D $A7F7 Checks if the current player has one of the five best scores, and lets
   $A7FF,$08 Point #REGde at the current player's score.
   $A807,$05 Point #REGhl at the best score in #R$8261(#N$826B), and set a
 . counter for #N$05 scores.
+N $A80C The scores are in order, so the first one which is lower is the player's
+. place.
 @ $A80C label=Enter_HighScore_FindLoop
   $A80C,$05 Call #R$A4DA, and jump to #R$A82C if the player's score is higher.
   $A811,$08 Move to the next score, and loop back to #R$A80C until they've all
@@ -8151,6 +8258,8 @@ D $A7F7 Checks if the current player has one of the five best scores, and lets
 N $A819 The score isn't good enough.
   $A819,$05 Call #R$A423 with message #N$1A ("UNRANKED").
   $A81E,$02 Set a counter for #N$96 frames.
+N $A820 Leave the message on the screen for a while, unless the player wants to
+. move on.
 @ $A820 label=Enter_HighScore_UnrankedLoop
   $A820,$01 Wait for the next frame.
   $A821,$06 Call #R$A748, and jump to #R$A8B7 if fire is being pressed.
@@ -8165,6 +8274,7 @@ N $A833 Move all of the lower scores down a place, starting with the last. The
 . it does nothing.
   $A833,$06 Point #REGde at the start of the ROM, and #REGhl at the last entry
 . in #R$8261(#N$829D).
+N $A839 This works upwards, so that each entry is copied before it's replaced.
 @ $A839 label=Enter_HighScore_MoveLoop
   $A839,$09 Copy the initials and score to the entry below, and make this the
 . next one to copy to.
@@ -8240,6 +8350,7 @@ N $A8E8 Turn the emblem around, by reading the graphics backwards.
 @ $A8E8 label=Draw_Emblem_TurnedRow
   $A8E8,$03 Stash the row counter on the stack, and set a counter for #N$08
 . lines.
+N $A8EB The stored half is for the left, so the table gives the other half.
 @ $A8EB label=Draw_Emblem_TurnedLoop
   $A8EB,$07 Fetch the line, and its mirror image from #R$FB00.
   $A8F2,$03 Write the mirror image on the right and the line on the left.
@@ -8253,6 +8364,7 @@ N $A901 Draw the emblem normally.
 @ $A901 label=Draw_Emblem_Row
   $A901,$03 Stash the row counter on the stack, and set a counter for #N$08
 . lines.
+N $A904 Only the left-hand half is stored, so the table gives the other half.
 @ $A904 label=Draw_Emblem_Loop
   $A904,$03 Write the line on the left.
   $A907,$06 Write its mirror image from #R$FB00 on the right.
@@ -8271,11 +8383,11 @@ D $A919 The spinning emblem on both sides of the status panel. It starts with
   $A919,$10
 N $A929 The left-hand half of each frame.
 @ $A929 label=Graphics_Emblem
-  $A929,$10 #UDGARRAY1,$47,$04($A929-$A931-$08)(emblem-1)
-  $A939,$10 #UDGARRAY1,$47,$04($A939-$A941-$08)(emblem-2)
-  $A949,$10 #UDGARRAY1,$47,$04($A949-$A951-$08)(emblem-3)
-  $A959,$10 #UDGARRAY1,$47,$04($A959-$A961-$08)(emblem-4)
-  $A969,$10 #UDGARRAY1,$47,$04($A969-$A971-$08)(emblem-5)
+  $A929,$10 #UDGARRAY$01,$47,$04($A929-$A931-$08)(emblem-1)
+  $A939,$10 #UDGARRAY$01,$47,$04($A939-$A941-$08)(emblem-2)
+  $A949,$10 #UDGARRAY$01,$47,$04($A949-$A951-$08)(emblem-3)
+  $A959,$10 #UDGARRAY$01,$47,$04($A959-$A961-$08)(emblem-4)
+  $A969,$10 #UDGARRAY$01,$47,$04($A969-$A971-$08)(emblem-5)
 
 c $A979 Draw Status Panel
 @ $A979 label=Draw_StatusPanel
@@ -8383,12 +8495,14 @@ N $AA7C Everything above takes about the same time, so that the drawing always
 . starts at the same point on the television picture.
 @ $AA7C label=Interrupt_Playing_Delay
   $AA7C,$02 Set a short delay.
+N $AA7E This does nothing except use up time.
 @ $AA7E label=Interrupt_Playing_DelayLoop
   $AA7E,$02 Decrease the delay and loop back to #R$AA7E until it's zero.
   $AA80,$04 Loop back to #R$AA7C until the whole delay has finished.
   $AA84,$03 Call #R$8894.
   $AA87,$03 Call #R$AB13.
   $AA8A,$04 Set one more short delay.
+N $AA8E This does nothing except use up time.
 @ $AA8E label=Interrupt_Playing_SecondDelayLoop
   $AA8E,$02 Decrease the delay and loop back to #R$AA8E until it's zero.
   $AA90,$03 Set the border colour to #INK$00.
@@ -8406,6 +8520,7 @@ N $AAC3 The drawing and the movement are finished, so only the new column is
 . left to do.
 @ $AAC3 label=Interrupt_Playing_ThirdDelay
   $AAC3,$04 Set another short delay.
+N $AAC7 This does nothing except use up time.
 @ $AAC7 label=Interrupt_Playing_ThirdDelayLoop
   $AAC7,$02 Decrease the delay and loop back to #R$AAC7 until it's zero.
   $AAC9,$03 Set the border colour to #INK$00.
@@ -8476,6 +8591,7 @@ N $AB1D The PAPER is the only part of the colour which changes.
 @ $AB1D label=Animate_StatusPanel_PowerUp
   $AB1D,$05 Point #REGhl at #N$5AC6 (attribute buffer), and set a counter for
 . two columns.
+N $AB22 The selected power-up is two columns wide.
 @ $AB22 label=Animate_StatusPanel_PowerUpLoop
   $AB22,$02 Change the colour.
   $AB24,$02,b$01 Keep only bits 0-2 and 6-7.
@@ -8487,6 +8603,7 @@ N $AB2A Show the ship's speed as a row of up to four blocks.
   $AB38,$09 Clear all four blocks at #N$5AEE (attribute buffer), by writing
 . #COLOUR$01.
   $AB41,$03 Point #REGhl at the first block.
+N $AB44 Each step of speed lights up another block.
 @ $AB44 label=Animate_StatusPanel_SpeedLoop
   $AB44,$05 Write #COLOUR($31), and loop back to #R$AB44 until the speed is
 . shown.
@@ -8529,6 +8646,7 @@ N $ABA2 The middle of the panel only changes on every other interrupt.
   $ABA7,$01 Return if this isn't the right interrupt.
   $ABA8,$09 Point #REGhl at #N$5AAB (attribute buffer) and #REGde at #N$5ACB
 . (attribute buffer), with a counter for #N$0A columns.
+N $ABB1 Remove the last pulse before showing the new one.
 @ $ABB1 label=Animate_StatusPanel_ClearLoop
   $ABB1,$06 Clear the column, and loop back to #R$ABB1 until they're all clear.
   $ABB7,$06 Return if *#R$7F77 is zero, as there isn't a pulse to show.
@@ -8581,6 +8699,7 @@ N $AC11 Find the highest bit which is set. #REGa starts with every bit set,
   $AC11,$02 Start the task number at #N($FF), so that the first one is #N$00.
   $AC13,$01 Keep the waiting tasks in #REGc.
   $AC14,$01 Set every bit in #REGa.
+N $AC15 The highest task is always the most important one.
 @ $AC15 label=Run_WaitingTask_Loop
   $AC15,$01 Move to the next task number.
   $AC16,$04 Shift #REGa right, and loop back to #R$AC15 until it's lower than
@@ -8611,9 +8730,11 @@ D $AC2C Shows the selected power-up on the status panel.
 N $AC5E Draw two tiles next to each other.
 @ $AC5E label=Task_ShowPowerUp_Row
   $AC5E,$02 Set a counter for the two tiles.
+N $AC60 The icon is two tiles wide.
 @ $AC60 label=Task_ShowPowerUp_TileLoop
   $AC60,$03 Stash the screen address on the stack, and set a counter for #N$08
 . lines.
+N $AC63 The lines of each tile are stored one after another.
 @ $AC63 label=Task_ShowPowerUp_LineLoop
   $AC63,$06 Copy the line, and loop back to #R$AC63 until the tile is done.
   $AC69,$05 Restore the screen address from the stack, and loop back to #R$AC60
@@ -8647,6 +8768,8 @@ c $ACA6 Task: Prepare Enemy Graphics
 @ $ACA6 label=Task_PrepareEnemyGraphics
 D $ACA6 Prepares all of the graphics in the queue at #R$8026.
   $ACA6,$07 Don't allow any tasks to interrupt this one, in *#R$81C6.
+N $ACAD Keep going until the queue is empty, as enemies can ask for more at any
+. time.
 @ $ACAD label=Task_PrepareEnemyGraphics_Loop
   $ACAD,$08 Return if *#R$8024 is the same as *#R$8025, as the queue is empty.
   $ACB5,$04 Move to the next entry (going back to the start after #N$08
@@ -8701,6 +8824,8 @@ R $AD16 HL Pointer to the sprite
   $AD24,$08 Store which positions are needed in the instruction at #R$AD46.
   $AD2C,$07 Store the size of the sprite in the instruction at #R$AD49.
   $AD33,$05 Always make the first copy, and set a counter for #N$07 pixels.
+N $AD38 The graphics move one pixel each time, but a copy is only kept where the
+. sprite needs one.
 @ $AD38 label=Make_PixelPositions_Loop
   $AD38,$04 Stash the counter on the stack, and jump to #R$AD48 if this position
 . doesn't need a copy.
@@ -8739,6 +8864,7 @@ c $AD66 Run Level Script
 D $AD66 Runs the commands in the current level's script which are due. This
 . happens once in every group of four interrupts.
   $AD66,$05 Return if *#R$7F7B shows that the ship has been destroyed.
+N $AD6B Commands without a delay between them all run at once.
 @ $AD6B label=Run_LevelScript_Loop
   $AD6B,$0A Jump to #R$AD8B if *#R$81E1 hasn't reached the delay for the next
 . command.
@@ -8991,11 +9117,13 @@ D $AEE3 Stops drawing the landscape, but leaves what's already on the screen.
 . The large enemies need the memory which holds its tiles.
   $AEE3,$09 Point #REGix at #R$F12C, and set a counter for #N$12 rows.
   $AEEC,$03 Point #REGhl at #R$85E4, which doesn't draw anything.
+N $AEEF What's already on the screen stays there, but it won't be drawn again.
 @ $AEEF label=ScriptCommand_FreezeLandscape_RowLoop
   $AEEF,$0A Remove all of the tiles from the row.
   $AEF9,$07 Point #REGde' at the colours for the row.
   $AF00,$05 Point #REGhl' at the tiles for the same columns.
   $AF05,$03 Set a counter for #N$20 columns.
+N $AF08 The colours are only needed where there's a tile.
 @ $AF08 label=ScriptCommand_FreezeLandscape_ColumnLoop
   $AF08,$04 Clear the colour if there isn't a tile here.
 N $AF0C Columns with a tile keep their colour, so they stay on the screen.
@@ -9019,6 +9147,7 @@ c $AF26 Script Command: Test Enemies
 D $AF26 Looks for any enemies which are on the screen and can be destroyed.
 . The result isn't zero if there are, so the script can wait until they've gone.
   $AF26,$09 Point #REGix at #R$F398, and set a counter for #N$05 enemies.
+N $AF2F One enemy is enough to keep the script waiting.
 @ $AF2F label=ScriptCommand_TestEnemies_Loop
   $AF2F,$07 Jump to #R$AF40 if the enemy isn't on the screen.
   $AF36,$04 Jump to #R$AF40 if it isn't active.
@@ -9078,6 +9207,7 @@ N $AF9A Get this column ready, then make its tiles in three parts.
 @ $AF9A label=Prepare_Landscape_Column
   $AF9A,$03 Call #R$894D.
   $AF9D,$02 Set a counter for #N$03 passes.
+N $AF9F The column is made in three parts, in the same way as during the game.
 @ $AF9F label=Prepare_Landscape_PassLoop
   $AF9F,$01 Stash the pass counter on the stack.
   $AFA0,$03 Call #R$8D45.
@@ -9170,6 +9300,7 @@ R $B062 IX Pointer to the player's data
   $B06A,$09 Look up the player's position in the level order at #R$8003.
   $B073,$02 Set a counter to one more than the level number.
   $B075,$06 Start one entry before #R$6B2D, and move #N$08 bytes at a time.
+N $B07B Each level uses #N$08 bytes.
 @ $B07B label=Load_Level_Loop
   $B07B,$03 Move to the next level, and loop back to #R$B07B until the counter
 . is zero.
@@ -9208,6 +9339,7 @@ R $B0C9 O:F Carry flag set if the player wants to start a game
   $B0D1,$05 Write #COLOUR$46 to *#R$80AC.
   $B0D6,$03 Point #REGhl at #R$8261.
   $B0D9,$02 Set a counter for #N$05 scores.
+N $B0DB Each entry is the player's initials, followed by their score.
 @ $B0DB label=Show_HighScores_Loop
   $B0DB,$01 Stash the counter on the stack.
   $B0DC,$03 Call #R$A401 to print the player's initials.
@@ -9219,6 +9351,7 @@ R $B0C9 O:F Carry flag set if the player wants to start a game
 N $B0EE Leave the scores on the screen for ten seconds, unless fire is
 . pressed.
   $B0EE,$03 Set a counter for #N$01F4 frames.
+N $B0F1 Check on every frame, so that the player can start straight away.
 @ $B0F1 label=Show_HighScores_WaitLoop
   $B0F1,$01 Wait for the next frame.
   $B0F2,$05 Call #R$A748, keeping the counter.
@@ -9226,13 +9359,12 @@ N $B0EE Leave the scores on the screen for ten seconds, unless fire is
   $B0F8,$05 Decrease the counter and loop back to #R$B0F1 until it's zero.
   $B0FD,$01 Return.
 
-c $B0FE Unused Return
-@ $B0FE label=Unused_Return
-D $B0FE A single instruction which nothing uses.
-  $B0FE,$01 Return.
+u $B0FE
+D $B0FE A single return instruction.
+C $B0FE,$01 Return.
 
-c $B0FF Handle End Of Play
-@ $B0FF label=Handle_EndOfPlay
+c $B0FF Handler: End Of Play
+@ $B0FF label=Handler_EndOfPlay
 D $B0FF Decides what happens next, after the current player has stopped playing.
 R $B0FF A The reason, from *#R$7F7D
 R $B0FF O:F Carry flag set if the game is over
@@ -9251,8 +9383,8 @@ W $B113,$02 The level is complete.
 W $B115,$02 Reason #N($03), which isn't used.
 W $B117,$02 The player quit.
 
-c $B119 Handle Lost Life
-@ $B119 label=Handle_LostLife
+c $B119 Handler: Lost Life
+@ $B119 label=Handler_LostLife
 D $B119 Takes away the player's weapons, and either moves on to the next life
 . or ends the game.
 R $B119 O:F Carry flag set if the game is over
@@ -9270,12 +9402,12 @@ N $B130 This was the player's last life. If there's nobody else left to play,
   $B141,$01 Return.
 N $B142 This player can carry on, but in a two player game it might be the
 . other player's turn.
-@ $B142 label=Handle_LostLife_Continue
+@ $B142 label=Handler_LostLife_Continue
   $B142,$03 Call #R$B149.
   $B145,$01 Clear the carry flag, as the game isn't over.
   $B146,$01 Return.
 N $B147 Nobody has any lives left.
-@ $B147 label=Handle_LostLife_GameOver
+@ $B147 label=Handler_LostLife_GameOver
   $B147,$01 Set the carry flag, as the game is over.
   $B148,$01 Return.
 
@@ -9332,6 +9464,7 @@ c $B197 Pause Game
 D $B197 Stops everything until the player presses fire to carry on, or "Q" to
 . quit.
   $B197,$03 Call #R$ABF0.
+N $B19A The game stays paused until the player chooses what to do.
 @ $B19A label=Pause_Game_Loop
   $B19A,$03 Set a delay counter.
 N $B19D This slows down how often the keys are read.
@@ -9408,7 +9541,7 @@ D $B21C Puts the ship at its starting position, and sets up the special weapon
   $B220,$08 Set the horizontal position to #N$1400.
   $B228,$08 Set the vertical position to #N$0800.
   $B230,$04 Make the ship active.
-  $B234,$04 Write #N$68 to the ship's colour.
+  $B234,$04 Write #COLOUR$68 to the ship's colour.
   $B238,$0A Set the horizontal acceleration to #N($20), and the vertical
 . acceleration to #N$40.
   $B242,$08 Make #R$F600 (the corner markers) inactive.
@@ -9421,6 +9554,7 @@ N $B24E Fill the whole trail with the starting position. The stack is the
   $B253,$03 Point the stack pointer at the end of #R$80C0.
   $B256,$06 Load the starting position into #REGhl and #REGde.
   $B25C,$02 Set a counter for #N$08 positions.
+N $B25E All of the trail positions are the same to begin with.
 @ $B25E label=Reset_Ship_TrailLoop
   $B25E,$04 Write the position, and loop back to #R$B25E until the trail is
 . full.
@@ -9444,6 +9578,7 @@ c $B28B Reset Enemies
 D $B28B Clears all of the enemies, then everything they've fired.
   $B28B,$02 Set a counter for #N$05 enemies.
   $B28D,$04 Point #REGiy at #R$F398.
+N $B291 None of the enemies should be left over from the last life.
 @ $B291 label=Reset_Enemies_Loop
   $B291,$01 Stash the counter on the stack.
   $B292,$04 Make the enemy inactive.
@@ -9459,9 +9594,10 @@ c $B2AA Reset Enemy Shots
 D $B2AA Clears everything which the enemies have fired.
   $B2AA,$02 Set a counter for #N$03 shots.
   $B2AC,$04 Point #REGiy at #R$F474.
+N $B2B0 All of the enemy shots start out the same.
 @ $B2B0 label=Reset_EnemyShots_Loop
   $B2B0,$01 Stash the counter on the stack.
-  $B2B1,$04 Write #N$48 to the shot's colour.
+  $B2B1,$04 Write #COLOUR$48 to the shot's colour.
   $B2B5,$04 Set the object type to #N$05.
   $B2B9,$04 Make the shot inactive.
   $B2BD,$09 Point its target at #R$F36C (the ship).
@@ -9476,10 +9612,11 @@ D $B2CF Clears everything which the player has fired with the laser.
   $B2CF,$05 Write #N$04 to *#R$80BA.
   $B2D4,$02 Set a counter for #N$04 shots.
   $B2D6,$04 Point #REGiy at #R$F4F8.
+N $B2DA All of the laser shots start out the same.
 @ $B2DA label=Reset_LaserShots_Loop
   $B2DA,$01 Stash the counter on the stack.
   $B2DB,$04 Draw only the first character row of the shot.
-  $B2DF,$04 Write #N$78 to the shot's colour.
+  $B2DF,$04 Write #COLOUR$78 to the shot's colour.
   $B2E3,$04 Make the shot inactive.
   $B2E7,$05 Move to the next shot.
   $B2EC,$03 Restore the counter from the stack, and loop back to #R$B2DA until
@@ -9530,12 +9667,14 @@ N $B348 If bit 7 of the flags is set, the two pitches are used together, with
 N $B355 The first section always starts with the first pitch.
 @ $B355 label=Play_Sound_Start
   $B355,$03 Show that this is the first pitch.
+N $B358 The same sound carries on until the next interrupt.
 @ $B358 label=Play_Sound_WaveLoop
   $B358,$03 Set a counter for the two halves of the wave.
   $B35B,$02 Turn the speaker on for the first half.
 N $B35D This runs twice, once with the speaker on and once with it off.
 @ $B35D label=Play_Sound_HalfWave
   $B35D,$03 Fetch the pitch, and set the speaker.
+N $B360 The pitch is how long to wait, so a lower number makes a higher sound.
 @ $B360 label=Play_Sound_DelayLoop
   $B360,$05 Decrease the pitch and loop back to #R$B360 until it's zero.
   $B365,$03 Swap the pitches, and turn the speaker off for the second half.
@@ -9636,6 +9775,7 @@ N $B44C Phrases can be used more than once, so the music is a list of their
 . addresses.
 @ $B44C label=Play_TitleMusic_Phrase
   $B44C,$04 Fetch the address of the next phrase.
+N $B450 The player can stop the music before any of its notes.
 @ $B450 label=Play_TitleMusic_Loop
   $B450,$05 Call #R$A748, using the shadow registers to protect the music
 . pointers.
@@ -9667,6 +9807,7 @@ N $B473 Play one note. The two sounds have slightly different pitches, which
   $B47E,$02 Make the second pitch one lower than the first.
   $B480,$04 Load the length of the note from *#R$B4AD.
   $B484,$02 Set the counter for the first pitch, and start with the speaker off.
+N $B486 Both pitches are counted on every pass, until the note is finished.
 @ $B486 label=Play_TitleMusic_NoteLoop
   $B486,$03 Decrease the first pitch counter, and jump to #R$B48C unless it's
 . zero.
@@ -9697,11 +9838,10 @@ N $B4A7 The music has either finished or been stopped.
   $B4A7,$01 Enable interrupts.
   $B4A8,$01 Return.
 
-c $B4A9 Unused Clear Carry
-@ $B4A9 label=Unused_ClearCarry
-D $B4A9 Nothing uses this.
-  $B4A9,$01 Clear the carry flag.
-  $B4AA,$01 Return.
+u $B4A9
+D $B4A9 Clears the carry flag.
+C $B4A9,$01 Clear the carry flag.
+C $B4AA,$01 Return.
 
 u $B4AB
   $B4AB,$02
@@ -9717,15 +9857,15 @@ b $B4AF Graphics: Power-Up Icons
 @ $B4AF label=Graphics_PowerUpIcons
 D $B4AF The icons on the status panel, for the selected power-up.
 N $B4AF Speed.
-  $B4AF,$20,$08 #UDGARRAY2,$46,$04($B4AF-$B4C7-$08)(power-up-icon-1)
+  $B4AF,$20,$08 #UDGARRAY$02,$46,$04($B4AF-$B4C7-$08)(power-up-icon-1)
 N $B4CF Laser power.
-  $B4CF,$20,$08 #UDGARRAY2,$46,$04($B4CF-$B4E7-$08)(power-up-icon-2)
+  $B4CF,$20,$08 #UDGARRAY$02,$46,$04($B4CF-$B4E7-$08)(power-up-icon-2)
 N $B4EF Bombs.
-  $B4EF,$20,$08 #UDGARRAY2,$46,$04($B4EF-$B507-$08)(power-up-icon-3)
+  $B4EF,$20,$08 #UDGARRAY$02,$46,$04($B4EF-$B507-$08)(power-up-icon-3)
 N $B50F Homing missiles.
-  $B50F,$20,$08 #UDGARRAY2,$46,$04($B50F-$B527-$08)(power-up-icon-4)
+  $B50F,$20,$08 #UDGARRAY$02,$46,$04($B50F-$B527-$08)(power-up-icon-4)
 N $B52F Seeker missile.
-  $B52F,$20,$08 #UDGARRAY2,$46,$04($B52F-$B547-$08)(power-up-icon-5)
+  $B52F,$20,$08 #UDGARRAY$02,$46,$04($B52F-$B547-$08)(power-up-icon-5)
 
 b $B54F Graphics: Special Characters
 @ $B54F label=Graphics_SpecialCharacters
@@ -9741,12 +9881,14 @@ D $B6FF Moves some of the data into place, and inverts some of the graphics.
   $B700,$03 Set the stack pointer to just below where the data will go.
   $B703,$0B Copy the data from #R$BC00 to #R$5C00.
   $B70E,$06 Point #REGhl at #R$E000, and set a counter for #N$0748 bytes.
+N $B714 Sprites are drawn from inverted graphics, but these are stored normally.
 @ $B714 label=Initialise_Data_InvertLoop
   $B714,$03 Invert the byte.
   $B717,$01 Move to the next byte.
   $B718,$05 Decrease the counter and loop back to #R$B714 until it's zero.
   $B71D,$06 Point #REGhl at #R$F048, and set a counter for #N($00C0,$04,$04)
 . bytes.
+N $B723 The power-up is stored separately, but has to be inverted as well.
 @ $B723 label=Initialise_Data_SecondInvertLoop
   $B723,$03 Invert the byte.
   $B726,$01 Move to the next byte.
@@ -9766,7 +9908,7 @@ b $BC00 Graphics: Landscape Tiles
 D $BC00 The tiles for the landscape, which #R$B6FF moves to #R$5C00. They're
 . stored as the first line of every tile, then the second line of every tile and
 . so on. The last #N$24 are for the second large enemy.
-N $BC00 #UDGARRAY32,$47,$02,$0100($BC00-$BCFF-$01)(landscape-tiles)
+N $BC00 #UDGARRAY$20,$47,$02,$0100($BC00-$BCFF-$01)(landscape-tiles)
 N $BC00 The second large enemy.
 . #LET(a$=$C800;$C800;$C800;$C800;$BCEC;$BCF2;$C800;$C800;$C800)
 . #LET(b$=$C800;$C800;$BCE2;$BCE7;$BCED;$BCF3;$BCF8;$BCFC;$C800)
@@ -9776,7 +9918,7 @@ N $BC00 The second large enemy.
 . #LET(f$=$BCDE;$BCE1;$BCE6;$BCEB;$BCF1;$BCF7;$C800;$C800;$C800)
 . #LET(g$=$C800;$C800;$C800;$C800;$C800;$C800;$C800;$C800;$C800)
 . #LET(h$=#FORMAT0({a$};{b$};{c$};{d$};{e$};{f$};{g$}))
-. #UDGARRAY#(9,$47,$04,$0100(#FORMAT0({h$})))(large-enemy-2)
+. #UDGARRAY#($09,$47,$04,$0100(#FORMAT0({h$})))(large-enemy-2)
   $BC00,$0800,$20
 
 b $C400 Graphics: Enemies
@@ -9785,50 +9927,50 @@ D $C400 The tiles for each enemy, which #R$B6FF moves to #R$6400. They go down
 . each column in turn. There's one for each entry in #R$6A65, shown here in its
 . own colour.
   $C400,$20,$08
-. #UDGARRAY2,$05,$04($C400-$C410-$10;$C408-$C418-$10)(enemy-0)
+. #UDGARRAY$02,$05,$04($C400-$C410-$10;$C408-$C418-$10)(enemy-0)
   $C420,$20,$08
-. #UDGARRAY2,$07,$04($C420-$C430-$10;$C428-$C438-$10)(enemy-1)
+. #UDGARRAY$02,$07,$04($C420-$C430-$10;$C428-$C438-$10)(enemy-1)
   $C440,$20,$08
-. #UDGARRAY2,$43,$04($C440-$C450-$10;$C448-$C458-$10)(enemy-2)
+. #UDGARRAY$02,$43,$04($C440-$C450-$10;$C448-$C458-$10)(enemy-2)
   $C460,$20,$08
-. #UDGARRAY2,$42,$04($C460-$C470-$10;$C468-$C478-$10)(enemy-3)
+. #UDGARRAY$02,$42,$04($C460-$C470-$10;$C468-$C478-$10)(enemy-3)
   $C480,$20,$08
-. #UDGARRAY2,$43,$04($C480-$C490-$10;$C488-$C498-$10)(enemy-4)
+. #UDGARRAY$02,$43,$04($C480-$C490-$10;$C488-$C498-$10)(enemy-4)
   $C4A0,$20,$08
-. #UDGARRAY2,$05,$04($C4A0-$C4B0-$10;$C4A8-$C4B8-$10)(enemy-5)
+. #UDGARRAY$02,$05,$04($C4A0-$C4B0-$10;$C4A8-$C4B8-$10)(enemy-5)
   $C4C0,$20,$08
-. #UDGARRAY2,$42,$04($C4C0-$C4D0-$10;$C4C8-$C4D8-$10)(enemy-6)
+. #UDGARRAY$02,$42,$04($C4C0-$C4D0-$10;$C4C8-$C4D8-$10)(enemy-6)
   $C4E0,$20,$08
-. #UDGARRAY2,$44,$04($C4E0-$C4F0-$10;$C4E8-$C4F8-$10)(enemy-7)
+. #UDGARRAY$02,$44,$04($C4E0-$C4F0-$10;$C4E8-$C4F8-$10)(enemy-7)
   $C500,$20,$08
-. #UDGARRAY2,$43,$04($C500-$C510-$10;$C508-$C518-$10)(enemy-8)
+. #UDGARRAY$02,$43,$04($C500-$C510-$10;$C508-$C518-$10)(enemy-8)
   $C520,$20,$08
-. #UDGARRAY2,$07,$04($C520-$C530-$10;$C528-$C538-$10)(enemy-9)
+. #UDGARRAY$02,$07,$04($C520-$C530-$10;$C528-$C538-$10)(enemy-9)
   $C540,$20,$08
-. #UDGARRAY2,$06,$04($C540-$C550-$10;$C548-$C558-$10)(enemy-10)
+. #UDGARRAY$02,$06,$04($C540-$C550-$10;$C548-$C558-$10)(enemy-10)
   $C560,$20,$08
-. #UDGARRAY2,$07,$04($C560-$C570-$10;$C568-$C578-$10)(enemy-11)
+. #UDGARRAY$02,$07,$04($C560-$C570-$10;$C568-$C578-$10)(enemy-11)
   $C580,$20,$08
-. #UDGARRAY2,$06,$04($C580-$C590-$10;$C588-$C598-$10)(enemy-12)
+. #UDGARRAY$02,$06,$04($C580-$C590-$10;$C588-$C598-$10)(enemy-12)
   $C5A0,$20,$08
-. #UDGARRAY2,$07,$04($C5A0-$C5B0-$10;$C5A8-$C5B8-$10)(enemy-13)
+. #UDGARRAY$02,$07,$04($C5A0-$C5B0-$10;$C5A8-$C5B8-$10)(enemy-13)
   $C5C0,$20,$08
-. #UDGARRAY2,$06,$04($C5C0-$C5D0-$10;$C5C8-$C5D8-$10)(enemy-14)
+. #UDGARRAY$02,$06,$04($C5C0-$C5D0-$10;$C5C8-$C5D8-$10)(enemy-14)
   $C5E0,$20,$08
-. #UDGARRAY2,$47,$04($C5E0-$C5F0-$10;$C5E8-$C5F8-$10)(enemy-15)
+. #UDGARRAY$02,$47,$04($C5E0-$C5F0-$10;$C5E8-$C5F8-$10)(enemy-15)
 N $C600 There isn't an enemy here, only a pattern of crosses which is never
 . used.
   $C600,$20,$08
-. #UDGARRAY2,$47,$04($C600-$C610-$10;$C608-$C618-$10)(enemy-unused)
+. #UDGARRAY$02,$47,$04($C600-$C610-$10;$C608-$C618-$10)(enemy-unused)
 N $C620 The wide enemies.
   $C620,$30,$08
-. #UDGARRAY3,$05,$04($C620-$C640-$10;$C628-$C648-$10)(enemy-16)
+. #UDGARRAY$03,$05,$04($C620-$C640-$10;$C628-$C648-$10)(enemy-16)
   $C650,$30,$08
-. #UDGARRAY3,$42,$04($C650-$C670-$10;$C658-$C678-$10)(enemy-17)
+. #UDGARRAY$03,$42,$04($C650-$C670-$10;$C658-$C678-$10)(enemy-17)
   $C680,$30,$08
-. #UDGARRAY3,$43,$04($C680-$C6A0-$10;$C688-$C6A8-$10)(enemy-18)
+. #UDGARRAY$03,$43,$04($C680-$C6A0-$10;$C688-$C6A8-$10)(enemy-18)
   $C6B0,$30,$08
-. #UDGARRAY3,$42,$04($C6B0-$C6D0-$10;$C6B8-$C6D8-$10)(enemy-19)
+. #UDGARRAY$03,$42,$04($C6B0-$C6D0-$10;$C6B8-$C6D8-$10)(enemy-19)
 
 b $C6E0 Graphics: Large Enemy
 @ $C6E0 label=Graphics_LargeEnemy
@@ -9843,7 +9985,7 @@ N $C6E0 The whole enemy.
 . #LET(f$=$E000;$E000;$C728;$C750;$C780;$C7B0;$E000;$E000;$E000)
 . #LET(g$=$E000;$E000;$E000;$E000;$E000;$E000;$E000;$E000;$E000)
 . #LET(h$=#FORMAT0({a$};{b$};{c$};{d$};{e$};{f$};{g$}))
-. #UDGARRAY#(9,$47,$04(#FORMAT0({h$})))(large-enemy-1)
+. #UDGARRAY#($09,$47,$04(#FORMAT0({h$})))(large-enemy-1)
   $C6E0,$08 #UDG(#PC)
 L $C6E0,$08,$24,$02
 
@@ -9862,95 +10004,95 @@ D $E000 The ship, at each of its eight pixel positions. The empty bytes before
 . graphics.
   $E000,$08
   $E008,$48,$18
-. #UDGARRAY3,$46,$04($E008-$E038-$18;$E010-$E040-$18;$E018-$E048-$18)(ship-1)
+. #UDGARRAY$03,$46,$04($E008-$E038-$18;$E010-$E040-$18;$E018-$E048-$18)(ship-1)
   $E050,$48,$18
-. #UDGARRAY3,$46,$04($E050-$E080-$18;$E058-$E088-$18;$E060-$E090-$18)(ship-2)
+. #UDGARRAY$03,$46,$04($E050-$E080-$18;$E058-$E088-$18;$E060-$E090-$18)(ship-2)
   $E098,$48,$18
-. #UDGARRAY3,$46,$04($E098-$E0C8-$18;$E0A0-$E0D0-$18;$E0A8-$E0D8-$18)(ship-3)
+. #UDGARRAY$03,$46,$04($E098-$E0C8-$18;$E0A0-$E0D0-$18;$E0A8-$E0D8-$18)(ship-3)
   $E0E0,$48,$18
-. #UDGARRAY3,$46,$04($E0E0-$E110-$18;$E0E8-$E118-$18;$E0F0-$E120-$18)(ship-4)
+. #UDGARRAY$03,$46,$04($E0E0-$E110-$18;$E0E8-$E118-$18;$E0F0-$E120-$18)(ship-4)
   $E128,$48,$18
-. #UDGARRAY3,$46,$04($E128-$E158-$18;$E130-$E160-$18;$E138-$E168-$18)(ship-5)
+. #UDGARRAY$03,$46,$04($E128-$E158-$18;$E130-$E160-$18;$E138-$E168-$18)(ship-5)
   $E170,$48,$18
-. #UDGARRAY3,$46,$04($E170-$E1A0-$18;$E178-$E1A8-$18;$E180-$E1B0-$18)(ship-6)
+. #UDGARRAY$03,$46,$04($E170-$E1A0-$18;$E178-$E1A8-$18;$E180-$E1B0-$18)(ship-6)
   $E1B8,$48,$18
-. #UDGARRAY3,$46,$04($E1B8-$E1E8-$18;$E1C0-$E1F0-$18;$E1C8-$E1F8-$18)(ship-7)
+. #UDGARRAY$03,$46,$04($E1B8-$E1E8-$18;$E1C0-$E1F0-$18;$E1C8-$E1F8-$18)(ship-7)
   $E200,$48,$18
-. #UDGARRAY3,$46,$04($E200-$E230-$18;$E208-$E238-$18;$E210-$E240-$18)(ship-8)
+. #UDGARRAY$03,$46,$04($E200-$E230-$18;$E208-$E238-$18;$E210-$E240-$18)(ship-8)
 
 b $E248 Graphics: Corner Markers
 @ $E248 label=Graphics_CornerMarkers
 D $E248 The corner markers which are used to aim the homing missiles, at each
 . of their eight pixel positions.
   $E248,$48,$18
-. #UDGARRAY3,$47,$04($E248-$E278-$18;$E250-$E280-$18;$E258-$E288-$18)(mark-1)
+. #UDGARRAY$03,$47,$04($E248-$E278-$18;$E250-$E280-$18;$E258-$E288-$18)(mark-1)
   $E290,$48,$18
-. #UDGARRAY3,$47,$04($E290-$E2C0-$18;$E298-$E2C8-$18;$E2A0-$E2D0-$18)(mark-2)
+. #UDGARRAY$03,$47,$04($E290-$E2C0-$18;$E298-$E2C8-$18;$E2A0-$E2D0-$18)(mark-2)
   $E2D8,$48,$18
-. #UDGARRAY3,$47,$04($E2D8-$E308-$18;$E2E0-$E310-$18;$E2E8-$E318-$18)(mark-3)
+. #UDGARRAY$03,$47,$04($E2D8-$E308-$18;$E2E0-$E310-$18;$E2E8-$E318-$18)(mark-3)
   $E320,$48,$18
-. #UDGARRAY3,$47,$04($E320-$E350-$18;$E328-$E358-$18;$E330-$E360-$18)(mark-4)
+. #UDGARRAY$03,$47,$04($E320-$E350-$18;$E328-$E358-$18;$E330-$E360-$18)(mark-4)
   $E368,$48,$18
-. #UDGARRAY3,$47,$04($E368-$E398-$18;$E370-$E3A0-$18;$E378-$E3A8-$18)(mark-5)
+. #UDGARRAY$03,$47,$04($E368-$E398-$18;$E370-$E3A0-$18;$E378-$E3A8-$18)(mark-5)
   $E3B0,$48,$18
-. #UDGARRAY3,$47,$04($E3B0-$E3E0-$18;$E3B8-$E3E8-$18;$E3C0-$E3F0-$18)(mark-6)
+. #UDGARRAY$03,$47,$04($E3B0-$E3E0-$18;$E3B8-$E3E8-$18;$E3C0-$E3F0-$18)(mark-6)
   $E3F8,$48,$18
-. #UDGARRAY3,$47,$04($E3F8-$E428-$18;$E400-$E430-$18;$E408-$E438-$18)(mark-7)
+. #UDGARRAY$03,$47,$04($E3F8-$E428-$18;$E400-$E430-$18;$E408-$E438-$18)(mark-7)
   $E440,$48,$18
-. #UDGARRAY3,$47,$04($E440-$E470-$18;$E448-$E478-$18;$E450-$E480-$18)(mark-8)
+. #UDGARRAY$03,$47,$04($E440-$E470-$18;$E448-$E478-$18;$E450-$E480-$18)(mark-8)
 
 b $E488 Graphics: Explosion
 @ $E488 label=Graphics_Explosion
 D $E488 The eight frames of an explosion.
   $E488,$30,$18
-. #UDGARRAY2,$47,$04($E488-$E4A0-$18;$E490-$E4A8-$18;$E498-$E4B0-$18)(blast-1)
+. #UDGARRAY$02,$47,$04($E488-$E4A0-$18;$E490-$E4A8-$18;$E498-$E4B0-$18)(blast-1)
   $E4B8,$30,$18
-. #UDGARRAY2,$47,$04($E4B8-$E4D0-$18;$E4C0-$E4D8-$18;$E4C8-$E4E0-$18)(blast-2)
+. #UDGARRAY$02,$47,$04($E4B8-$E4D0-$18;$E4C0-$E4D8-$18;$E4C8-$E4E0-$18)(blast-2)
   $E4E8,$30,$18
-. #UDGARRAY2,$47,$04($E4E8-$E500-$18;$E4F0-$E508-$18;$E4F8-$E510-$18)(blast-3)
+. #UDGARRAY$02,$47,$04($E4E8-$E500-$18;$E4F0-$E508-$18;$E4F8-$E510-$18)(blast-3)
   $E518,$30,$18
-. #UDGARRAY2,$47,$04($E518-$E530-$18;$E520-$E538-$18;$E528-$E540-$18)(blast-4)
+. #UDGARRAY$02,$47,$04($E518-$E530-$18;$E520-$E538-$18;$E528-$E540-$18)(blast-4)
   $E548,$30,$18
-. #UDGARRAY2,$47,$04($E548-$E560-$18;$E550-$E568-$18;$E558-$E570-$18)(blast-5)
+. #UDGARRAY$02,$47,$04($E548-$E560-$18;$E550-$E568-$18;$E558-$E570-$18)(blast-5)
   $E578,$30,$18
-. #UDGARRAY2,$47,$04($E578-$E590-$18;$E580-$E598-$18;$E588-$E5A0-$18)(blast-6)
+. #UDGARRAY$02,$47,$04($E578-$E590-$18;$E580-$E598-$18;$E588-$E5A0-$18)(blast-6)
   $E5A8,$30,$18
-. #UDGARRAY2,$47,$04($E5A8-$E5C0-$18;$E5B0-$E5C8-$18;$E5B8-$E5D0-$18)(blast-7)
+. #UDGARRAY$02,$47,$04($E5A8-$E5C0-$18;$E5B0-$E5C8-$18;$E5B8-$E5D0-$18)(blast-7)
   $E5D8,$30,$18
-. #UDGARRAY2,$47,$04($E5D8-$E5F0-$18;$E5E0-$E5F8-$18;$E5E8-$E600-$18)(blast-8)
+. #UDGARRAY$02,$47,$04($E5D8-$E5F0-$18;$E5E0-$E5F8-$18;$E5E8-$E600-$18)(blast-8)
 
 b $E608 Graphics: Laser Shot
 @ $E608 label=Graphics_LaserShot
 D $E608 A shot from the ship's laser, at each of its four pixel positions.
   $E608,$10,$08
-. #UDGARRAY2,$47,$04($E608-$E610-$08)(laser-shot-1)
+. #UDGARRAY$02,$47,$04($E608-$E610-$08)(laser-shot-1)
   $E618,$10,$08
-. #UDGARRAY2,$47,$04($E618-$E620-$08)(laser-shot-2)
+. #UDGARRAY$02,$47,$04($E618-$E620-$08)(laser-shot-2)
   $E628,$10,$08
-. #UDGARRAY2,$47,$04($E628-$E630-$08)(laser-shot-3)
+. #UDGARRAY$02,$47,$04($E628-$E630-$08)(laser-shot-3)
   $E638,$10,$08
-. #UDGARRAY2,$47,$04($E638-$E640-$08)(laser-shot-4)
+. #UDGARRAY$02,$47,$04($E638-$E640-$08)(laser-shot-4)
 
 b $E648 Graphics: Round Shot
 @ $E648 label=Graphics_RoundShot
 D $E648 A shot from an enemy or a special weapon, at each of its eight pixel
 . positions.
   $E648,$20,$10
-. #UDGARRAY2,$47,$04($E648-$E658-$10;$E650-$E660-$10)(round-shot-1)
+. #UDGARRAY$02,$47,$04($E648-$E658-$10;$E650-$E660-$10)(round-shot-1)
   $E668,$20,$10
-. #UDGARRAY2,$47,$04($E668-$E678-$10;$E670-$E680-$10)(round-shot-2)
+. #UDGARRAY$02,$47,$04($E668-$E678-$10;$E670-$E680-$10)(round-shot-2)
   $E688,$20,$10
-. #UDGARRAY2,$47,$04($E688-$E698-$10;$E690-$E6A0-$10)(round-shot-3)
+. #UDGARRAY$02,$47,$04($E688-$E698-$10;$E690-$E6A0-$10)(round-shot-3)
   $E6A8,$20,$10
-. #UDGARRAY2,$47,$04($E6A8-$E6B8-$10;$E6B0-$E6C0-$10)(round-shot-4)
+. #UDGARRAY$02,$47,$04($E6A8-$E6B8-$10;$E6B0-$E6C0-$10)(round-shot-4)
   $E6C8,$20,$10
-. #UDGARRAY2,$47,$04($E6C8-$E6D8-$10;$E6D0-$E6E0-$10)(round-shot-5)
+. #UDGARRAY$02,$47,$04($E6C8-$E6D8-$10;$E6D0-$E6E0-$10)(round-shot-5)
   $E6E8,$20,$10
-. #UDGARRAY2,$47,$04($E6E8-$E6F8-$10;$E6F0-$E700-$10)(round-shot-6)
+. #UDGARRAY$02,$47,$04($E6E8-$E6F8-$10;$E6F0-$E700-$10)(round-shot-6)
   $E708,$20,$10
-. #UDGARRAY2,$47,$04($E708-$E718-$10;$E710-$E720-$10)(round-shot-7)
+. #UDGARRAY$02,$47,$04($E708-$E718-$10;$E710-$E720-$10)(round-shot-7)
   $E728,$20,$10
-. #UDGARRAY2,$47,$04($E728-$E738-$10;$E730-$E740-$10)(round-shot-8)
+. #UDGARRAY$02,$47,$04($E728-$E738-$10;$E730-$E740-$10)(round-shot-8)
 
 b $E748 Graphics: Status Panel
 @ $E748 label=Graphics_StatusPanel
@@ -9971,13 +10113,13 @@ b $F048 Graphics: Power-Up
 D $F048 A power-up, with a different shape at each of its four pixel positions
 . so that it seems to spin as it moves. #R$B6FF inverts the graphics.
   $F048,$30,$10
-. #UDGARRAY3,$47,$04($F048-$F068-$10;$F050-$F070-$10)(power-up-1)
+. #UDGARRAY$03,$47,$04($F048-$F068-$10;$F050-$F070-$10)(power-up-1)
   $F078,$30,$10
-. #UDGARRAY3,$47,$04($F078-$F098-$10;$F080-$F0A0-$10)(power-up-2)
+. #UDGARRAY$03,$47,$04($F078-$F098-$10;$F080-$F0A0-$10)(power-up-2)
   $F0A8,$30,$10
-. #UDGARRAY3,$47,$04($F0A8-$F0C8-$10;$F0B0-$F0D0-$10)(power-up-3)
+. #UDGARRAY$03,$47,$04($F0A8-$F0C8-$10;$F0B0-$F0D0-$10)(power-up-3)
   $F0D8,$30,$10
-. #UDGARRAY3,$47,$04($F0D8-$F0F8-$10;$F0E0-$F100-$10)(power-up-4)
+. #UDGARRAY$03,$47,$04($F0D8-$F0F8-$10;$F0E0-$F100-$10)(power-up-4)
 
 u $F108
   $F108,$24
@@ -10009,7 +10151,12 @@ D $F12C Everything needed to draw each of the #N$12 rows of the playing area,
 . { #N$1C | Screen address and pixel of the star (two bytes) }
 . { #N$1E | Flags and colour of the star (two bytes) }
 . TABLE#
-  $F12C,$0240,$20
+W $F12C,$08,$02
+  $F134,$05
+W $F139,$02
+  $F13B,$07
+W $F142,$0A,$02
+L $F12C,$20,$12
 
 g $F36C Objects
 @ $F36C label=Object_Ship
@@ -10052,24 +10199,104 @@ D $F36C Everything which moves around the screen. Each object uses #N$2C bytes.
 . { #N$2B | How far it can turn each time }
 . TABLE#
 N $F36C The ship.
-  $F36C,$2C
+W $F36C,$02
+  $F36E,$01
+W $F36F,$04,$02
+  $F373,$02
+W $F375,$02
+  $F377,$03
+W $F37A,$08,$02
+  $F382,$07
+W $F389,$02
+  $F38B,$0A
+W $F395,$02
+  $F397,$01
 N $F398 The five enemies.
 @ $F398 label=Object_Enemies
-  $F398,$DC,$2C
+W $F398,$02
+  $F39A,$01
+W $F39B,$04,$02
+  $F39F,$02
+W $F3A1,$02
+  $F3A3,$03
+W $F3A6,$08,$02
+  $F3AE,$07
+W $F3B5,$02
+  $F3B7,$0A
+W $F3C1,$02
+  $F3C3,$01
+L $F398,$2C,$05,$02
 N $F474 The three enemy shots.
 @ $F474 label=Object_EnemyShots
-  $F474,$84,$2C
+W $F474,$02
+  $F476,$01
+W $F477,$04,$02
+  $F47B,$02
+W $F47D,$02
+  $F47F,$03
+W $F482,$08,$02
+  $F48A,$07
+W $F491,$02
+  $F493,$0A
+W $F49D,$02
+  $F49F,$01
+L $F474,$2C,$03,$02
 N $F4F8 The four laser shots.
 @ $F4F8 label=Object_LaserShots
-  $F4F8,$B0,$2C
+W $F4F8,$02
+  $F4FA,$01
+W $F4FB,$04,$02
+  $F4FF,$02
+W $F501,$02
+  $F503,$03
+W $F506,$08,$02
+  $F50E,$07
+W $F515,$02
+  $F517,$0A
+W $F521,$02
+  $F523,$01
+L $F4F8,$2C,$04,$02
 N $F5A8 These two are used by the special weapons.
 @ $F5A8 label=Object_SpecialWeapon_Second
-  $F5A8,$2C
+W $F5A8,$02
+  $F5AA,$01
+W $F5AB,$04,$02
+  $F5AF,$02
+W $F5B1,$02
+  $F5B3,$03
+W $F5B6,$08,$02
+  $F5BE,$07
+W $F5C5,$02
+  $F5C7,$0A
+W $F5D1,$02
+  $F5D3,$01
 @ $F5D4 label=Object_SpecialWeapon_First
-  $F5D4,$2C
+W $F5D4,$02
+  $F5D6,$01
+W $F5D7,$04,$02
+  $F5DB,$02
+W $F5DD,$02
+  $F5DF,$03
+W $F5E2,$08,$02
+  $F5EA,$07
+W $F5F1,$02
+  $F5F3,$0A
+W $F5FD,$02
+  $F5FF,$01
 N $F600 The corner markers, which are used to aim the homing missiles.
 @ $F600 label=Object_CornerMarkers
-  $F600,$2C
+W $F600,$02
+  $F602,$01
+W $F603,$04,$02
+  $F607,$02
+W $F609,$02
+  $F60B,$03
+W $F60E,$08,$02
+  $F616,$07
+W $F61D,$02
+  $F61F,$0A
+W $F629,$02
+  $F62B,$01
 
 g $F62C Sprite Drawing Entries
 @ $F62C label=SpriteDrawingEntries
@@ -10098,7 +10325,11 @@ D $F800 Room for #N$60 runs of up to four landscape tiles, eight bytes each.
 . { #N$04 | Address of the next run (two bytes) }
 . { #N$06 | Number of tiles }
 . TABLE#
-  $F800,$0300,$08
+W $F800,$02
+  $F802,$02
+W $F804,$02
+  $F806,$02
+L $F800,$08,$60
 
 g $FB00 Mirrored Bytes
 @ $FB00 label=MirroredBytes

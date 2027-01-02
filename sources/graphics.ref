@@ -1,18 +1,18 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 [Graphics:ship:Ship]
 The ship at #R$E000. It is yellow while the game is being played, and flashes
 when fire has been held down for long enough to get a power-up.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY3,$46,$04($E008-$E038-$18;$E010-$E040-$18;$E018-$E048-$18)(ship-1) }
+{ #UDGARRAY$03,$46,$04($E008-$E038-$18;$E010-$E040-$18;$E018-$E048-$18)(ship-1) }
 UDGTABLE#
 
 [Graphics:laser-shot:Laser Shot]
 A shot from #R$E608, which is fired by #R$9C1D.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$47,$04($E608-$E610-$08)(laser-shot-1) }
+{ #UDGARRAY$02,$47,$04($E608-$E610-$08)(laser-shot-1) }
 UDGTABLE#
 
 [Graphics:round-shot:Round Shot]
@@ -20,21 +20,21 @@ A shot from #R$E648. The enemies, the bombs and both kinds of missile all use
 this picture.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$47,$04($E648-$E658-$10;$E650-$E660-$10)(round-shot-1) }
+{ #UDGARRAY$02,$47,$04($E648-$E658-$10;$E650-$E660-$10)(round-shot-1) }
 UDGTABLE#
 
 [Graphics:explosion:Explosion]
 The eight frames at #R$E488, and the animation played by #R$A1C8.
 
 #UDGTABLE(default,centre,centre,centre,centre,centre)
-{ #UDGARRAY2,$47,$04($E488-$E4A0-$18;$E490-$E4A8-$18;$E498-$E4B0-$18)(blast-1*)
-| #UDGARRAY2,$47,$04($E4B8-$E4D0-$18;$E4C0-$E4D8-$18;$E4C8-$E4E0-$18)(blast-2*)
-| #UDGARRAY2,$47,$04($E4E8-$E500-$18;$E4F0-$E508-$18;$E4F8-$E510-$18)(blast-3*)
-| #UDGARRAY2,$47,$04($E518-$E530-$18;$E520-$E538-$18;$E528-$E540-$18)(blast-4*) }
-{ #UDGARRAY2,$47,$04($E548-$E560-$18;$E550-$E568-$18;$E558-$E570-$18)(blast-5*)
-| #UDGARRAY2,$47,$04($E578-$E590-$18;$E580-$E598-$18;$E588-$E5A0-$18)(blast-6*)
-| #UDGARRAY2,$47,$04($E5A8-$E5C0-$18;$E5B0-$E5C8-$18;$E5B8-$E5D0-$18)(blast-7*)
-| #UDGARRAY2,$47,$04($E5D8-$E5F0-$18;$E5E0-$E5F8-$18;$E5E8-$E600-$18)(blast-8*)
+{ #UDGARRAY$02,$47,$04($E488-$E4A0-$18;$E490-$E4A8-$18;$E498-$E4B0-$18)(blast-1*)
+| #UDGARRAY$02,$47,$04($E4B8-$E4D0-$18;$E4C0-$E4D8-$18;$E4C8-$E4E0-$18)(blast-2*)
+| #UDGARRAY$02,$47,$04($E4E8-$E500-$18;$E4F0-$E508-$18;$E4F8-$E510-$18)(blast-3*)
+| #UDGARRAY$02,$47,$04($E518-$E530-$18;$E520-$E538-$18;$E528-$E540-$18)(blast-4*) }
+{ #UDGARRAY$02,$47,$04($E548-$E560-$18;$E550-$E568-$18;$E558-$E570-$18)(blast-5*)
+| #UDGARRAY$02,$47,$04($E578-$E590-$18;$E580-$E598-$18;$E588-$E5A0-$18)(blast-6*)
+| #UDGARRAY$02,$47,$04($E5A8-$E5C0-$18;$E5B0-$E5C8-$18;$E5B8-$E5D0-$18)(blast-7*)
+| #UDGARRAY$02,$47,$04($E5D8-$E5F0-$18;$E5E0-$E5F8-$18;$E5E8-$E600-$18)(blast-8*)
 | #FRAMES(blast-1,$04;blast-2;blast-3;blast-4;blast-5;blast-6;blast-7;blast-8)(explosion) }
 UDGTABLE#
 
@@ -43,17 +43,17 @@ The four pictures at #R$F048. The game picks one from the position on the
 screen, so the power-up seems to spin as it moves.
 
 #UDGTABLE(default,centre,centre,centre,centre)
-{ #UDGARRAY3,$47,$04($F048-$F068-$10;$F050-$F070-$10)(power-up-1)
-| #UDGARRAY3,$47,$04($F078-$F098-$10;$F080-$F0A0-$10)(power-up-2)
-| #UDGARRAY3,$47,$04($F0A8-$F0C8-$10;$F0B0-$F0D0-$10)(power-up-3)
-| #UDGARRAY3,$47,$04($F0D8-$F0F8-$10;$F0E0-$F100-$10)(power-up-4) }
+{ #UDGARRAY$03,$47,$04($F048-$F068-$10;$F050-$F070-$10)(power-up-1)
+| #UDGARRAY$03,$47,$04($F078-$F098-$10;$F080-$F0A0-$10)(power-up-2)
+| #UDGARRAY$03,$47,$04($F0A8-$F0C8-$10;$F0B0-$F0D0-$10)(power-up-3)
+| #UDGARRAY$03,$47,$04($F0D8-$F0F8-$10;$F0E0-$F100-$10)(power-up-4) }
 UDGTABLE#
 
 [Graphics:corner-markers:Corner Markers]
 The markers at #R$E248, which are used to aim the homing missiles.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY3,$47,$04($E248-$E278-$18;$E250-$E280-$18;$E258-$E288-$18)(mark-1) }
+{ #UDGARRAY$03,$47,$04($E248-$E278-$18;$E250-$E280-$18;$E258-$E288-$18)(mark-1) }
 UDGTABLE#
 
 [Graphics:power-up-icons:Power-Up Icons]
@@ -61,11 +61,11 @@ The icons at #R$B4AF, which show the selected power-up on the status panel.
 
 #UDGTABLE(default,centre,centre)
 { =h Power-Up | =h Icon }
-{ Speed | #UDGARRAY2,$46,$04($B4AF-$B4C7-$08)(power-up-icon-1) }
-{ Laser Power | #UDGARRAY2,$46,$04($B4CF-$B4E7-$08)(power-up-icon-2) }
-{ Bombs | #UDGARRAY2,$46,$04($B4EF-$B507-$08)(power-up-icon-3) }
-{ Homing Missiles | #UDGARRAY2,$46,$04($B50F-$B527-$08)(power-up-icon-4) }
-{ Seeker Missile | #UDGARRAY2,$46,$04($B52F-$B547-$08)(power-up-icon-5) }
+{ Speed | #UDGARRAY$02,$46,$04($B4AF-$B4C7-$08)(power-up-icon-1) }
+{ Laser Power | #UDGARRAY$02,$46,$04($B4CF-$B4E7-$08)(power-up-icon-2) }
+{ Bombs | #UDGARRAY$02,$46,$04($B4EF-$B507-$08)(power-up-icon-3) }
+{ Homing Missiles | #UDGARRAY$02,$46,$04($B50F-$B527-$08)(power-up-icon-4) }
+{ Seeker Missile | #UDGARRAY$02,$46,$04($B52F-$B547-$08)(power-up-icon-5) }
 UDGTABLE#
 
 [Graphics:enemy-0:Enemy #N$00]
@@ -73,7 +73,7 @@ The tiles at #R$C400. It takes one hit to destroy. Found in levels #N($03),
 #N($04), #N($06), #N$08 and #N$0A.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$05,$04($C400-$C410-$10;$C408-$C418-$10)(enemy-0) }
+{ #UDGARRAY$02,$05,$04($C400-$C410-$10;$C408-$C418-$10)(enemy-0) }
 UDGTABLE#
 
 [Graphics:enemy-1:Enemy #N$01]
@@ -81,7 +81,7 @@ The tiles at #R$C420. It takes one hit to destroy. Found in levels #N($04),
 #N($07), #N$08 and #N$0A.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$07,$04($C420-$C430-$10;$C428-$C438-$10)(enemy-1) }
+{ #UDGARRAY$02,$07,$04($C420-$C430-$10;$C428-$C438-$10)(enemy-1) }
 UDGTABLE#
 
 [Graphics:enemy-2:Enemy #N$02]
@@ -89,7 +89,7 @@ The tiles at #R$C440. It takes one hit to destroy. Found in levels #N($00),
 #N($04), #N$07 and #N$0A.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$43,$04($C440-$C450-$10;$C448-$C458-$10)(enemy-2) }
+{ #UDGARRAY$02,$43,$04($C440-$C450-$10;$C448-$C458-$10)(enemy-2) }
 UDGTABLE#
 
 [Graphics:enemy-3:Enemy #N$03]
@@ -97,7 +97,7 @@ The tiles at #R$C460. It takes one hit to destroy. Found in levels #N($05),
 #N($07), #N($08), #N$09 and #N$0B.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$42,$04($C460-$C470-$10;$C468-$C478-$10)(enemy-3) }
+{ #UDGARRAY$02,$42,$04($C460-$C470-$10;$C468-$C478-$10)(enemy-3) }
 UDGTABLE#
 
 [Graphics:enemy-4:Enemy #N$04]
@@ -105,7 +105,7 @@ The tiles at #R$C480. It takes one hit to destroy. Found in levels #N($06),
 #N($07), #N($08), #N$0A and #N$0B.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$43,$04($C480-$C490-$10;$C488-$C498-$10)(enemy-4) }
+{ #UDGARRAY$02,$43,$04($C480-$C490-$10;$C488-$C498-$10)(enemy-4) }
 UDGTABLE#
 
 [Graphics:enemy-5:Enemy #N$05]
@@ -113,7 +113,7 @@ The tiles at #R$C4A0. It takes one hit to destroy. Found in levels #N($00),
 #N($01), #N($02), #N($03), #N($04), #N($05), #N$07 and #N$0A.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$05,$04($C4A0-$C4B0-$10;$C4A8-$C4B8-$10)(enemy-5) }
+{ #UDGARRAY$02,$05,$04($C4A0-$C4B0-$10;$C4A8-$C4B8-$10)(enemy-5) }
 UDGTABLE#
 
 [Graphics:enemy-6:Enemy #N$06]
@@ -121,7 +121,7 @@ The tiles at #R$C4C0. It takes one hit to destroy. Found in levels #N($01),
 #N($04), #N$06 and #N$08.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$42,$04($C4C0-$C4D0-$10;$C4C8-$C4D8-$10)(enemy-6) }
+{ #UDGARRAY$02,$42,$04($C4C0-$C4D0-$10;$C4C8-$C4D8-$10)(enemy-6) }
 UDGTABLE#
 
 [Graphics:enemy-7:Enemy #N$07]
@@ -129,7 +129,7 @@ The tiles at #R$C4E0. It takes one hit to destroy. Found in levels #N($00),
 #N($01), #N($02), #N($05), #N($06), #N($07), #N($08), #N$09 and #N$0B.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$44,$04($C4E0-$C4F0-$10;$C4E8-$C4F8-$10)(enemy-7) }
+{ #UDGARRAY$02,$44,$04($C4E0-$C4F0-$10;$C4E8-$C4F8-$10)(enemy-7) }
 UDGTABLE#
 
 [Graphics:enemy-8:Enemy #N$08]
@@ -137,7 +137,7 @@ The tiles at #R$C500. It takes one hit to destroy. Found in levels #N($02),
 #N($06), #N$08 and #N$0A.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$43,$04($C500-$C510-$10;$C508-$C518-$10)(enemy-8) }
+{ #UDGARRAY$02,$43,$04($C500-$C510-$10;$C508-$C518-$10)(enemy-8) }
 UDGTABLE#
 
 [Graphics:enemy-9:Enemy #N$09]
@@ -145,14 +145,14 @@ The tiles at #R$C520. It takes one hit to destroy. Found in levels #N($01),
 #N($03), #N($04), #N($05), #N($07), #N($08), #N($09), #N$0A and #N$0B.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$07,$04($C520-$C530-$10;$C528-$C538-$10)(enemy-9) }
+{ #UDGARRAY$02,$07,$04($C520-$C530-$10;$C528-$C538-$10)(enemy-9) }
 UDGTABLE#
 
 [Graphics:enemy-10:Enemy #N$0A]
 The tiles at #R$C540. It takes #N$08 hits to destroy. Found in level #N$0B.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$06,$04($C540-$C550-$10;$C548-$C558-$10)(enemy-10) }
+{ #UDGARRAY$02,$06,$04($C540-$C550-$10;$C548-$C558-$10)(enemy-10) }
 UDGTABLE#
 
 [Graphics:enemy-11:Enemy #N$0B]
@@ -160,7 +160,7 @@ The tiles at #R$C560. It can't be destroyed. Found in levels #N($01), #N($03),
 #N$05 and #N$09.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$07,$04($C560-$C570-$10;$C568-$C578-$10)(enemy-11) }
+{ #UDGARRAY$02,$07,$04($C560-$C570-$10;$C568-$C578-$10)(enemy-11) }
 UDGTABLE#
 
 [Graphics:enemy-12:Enemy #N$0C]
@@ -168,21 +168,21 @@ The tiles at #R$C580. It takes one hit to destroy. Found in levels #N($03),
 #N($05), #N($06), #N($07), #N$0A and #N$0B.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$06,$04($C580-$C590-$10;$C588-$C598-$10)(enemy-12) }
+{ #UDGARRAY$02,$06,$04($C580-$C590-$10;$C588-$C598-$10)(enemy-12) }
 UDGTABLE#
 
 [Graphics:enemy-13:Enemy #N$0D]
 The tiles at #R$C5A0. It takes #N$04 hits to destroy. Found in level #N$0B.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$07,$04($C5A0-$C5B0-$10;$C5A8-$C5B8-$10)(enemy-13) }
+{ #UDGARRAY$02,$07,$04($C5A0-$C5B0-$10;$C5A8-$C5B8-$10)(enemy-13) }
 UDGTABLE#
 
 [Graphics:enemy-14:Enemy #N$0E]
 The tiles at #R$C5C0. It takes one hit to destroy. None of the levels use it.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$06,$04($C5C0-$C5D0-$10;$C5C8-$C5D8-$10)(enemy-14) }
+{ #UDGARRAY$02,$06,$04($C5C0-$C5D0-$10;$C5C8-$C5D8-$10)(enemy-14) }
 UDGTABLE#
 
 [Graphics:enemy-15:Enemy #N$0F]
@@ -190,21 +190,21 @@ The tiles at #R$C5E0. It takes #N$02 hits to destroy. Found in levels #N$00 and
 #N$04.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY2,$47,$04($C5E0-$C5F0-$10;$C5E8-$C5F8-$10)(enemy-15) }
+{ #UDGARRAY$02,$47,$04($C5E0-$C5F0-$10;$C5E8-$C5F8-$10)(enemy-15) }
 UDGTABLE#
 
 [Graphics:enemy-16:Enemy #N$10]
 The tiles at #R$C620. It takes #N$0A hits to destroy. Found in level #N$09.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY3,$05,$04($C620-$C640-$10;$C628-$C648-$10)(enemy-16) }
+{ #UDGARRAY$03,$05,$04($C620-$C640-$10;$C628-$C648-$10)(enemy-16) }
 UDGTABLE#
 
 [Graphics:enemy-17:Enemy #N$11]
 The tiles at #R$C650. It takes #N$08 hits to destroy. Found in level #N$05.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY3,$42,$04($C650-$C670-$10;$C658-$C678-$10)(enemy-17) }
+{ #UDGARRAY$03,$42,$04($C650-$C670-$10;$C658-$C678-$10)(enemy-17) }
 UDGTABLE#
 
 [Graphics:enemy-18:Enemy #N$12]
@@ -212,14 +212,14 @@ The tiles at #R$C680. It takes #N$08 hits to destroy. Found in levels #N$01 and
 #N$03.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY3,$43,$04($C680-$C6A0-$10;$C688-$C6A8-$10)(enemy-18) }
+{ #UDGARRAY$03,$43,$04($C680-$C6A0-$10;$C688-$C6A8-$10)(enemy-18) }
 UDGTABLE#
 
 [Graphics:enemy-19:Enemy #N$13]
 The tiles at #R$C6B0. It takes #N$06 hits to destroy. Found in level #N$00.
 
 #UDGTABLE(default,centre)
-{ #UDGARRAY3,$42,$04($C6B0-$C6D0-$10;$C6B8-$C6D8-$10)(enemy-19) }
+{ #UDGARRAY$03,$42,$04($C6B0-$C6D0-$10;$C6B8-$C6D8-$10)(enemy-19) }
 UDGTABLE#
 
 [Graphics:large-enemy-1:First Large Enemy]
@@ -236,7 +236,7 @@ to destroy, but a homing missile counts as four of them. Found in levels
 #LET(g$=$E000;$E000;$E000;$E000;$E000;$E000;$E000;$E000;$E000)
 #LET(h$=#FORMAT0({a$};{b$};{c$};{d$};{e$};{f$};{g$}))
 #UDGTABLE(default,centre)
-{ #UDGARRAY#(9,$47,$04(#FORMAT0({h$})))(large-enemy-1) }
+{ #UDGARRAY#($09,$47,$04(#FORMAT0({h$})))(large-enemy-1) }
 UDGTABLE#
 
 [Graphics:large-enemy-2:Second Large Enemy]
@@ -253,7 +253,7 @@ to destroy, but a homing missile counts as four of them. Found in levels
 #LET(g$=$C800;$C800;$C800;$C800;$C800;$C800;$C800;$C800;$C800)
 #LET(h$=#FORMAT0({a$};{b$};{c$};{d$};{e$};{f$};{g$}))
 #UDGTABLE(default,centre)
-{ #UDGARRAY#(9,$47,$04,$0100(#FORMAT0({h$})))(large-enemy-2) }
+{ #UDGARRAY#($09,$47,$04,$0100(#FORMAT0({h$})))(large-enemy-2) }
 UDGTABLE#
 
 [Graphics:status-panel:Status Panel]

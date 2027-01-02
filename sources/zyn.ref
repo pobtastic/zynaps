@@ -1,4 +1,4 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 ;
 ; SkoolKit ref file for Zynaps
@@ -17,8 +17,8 @@ HtmlWriterClass=:zyn.ZynapsHtmlWriter
 [Game]
 Game=Zynaps
 Logo=#LOGO0,0(logo)
-Release=Zynaps RAM disassembly 20261226
-Copyright=&#169; 1987 Hewson Consultants Ltd<br />&#169; 2026 ArcadeGeek LTD.
+Release=Zynaps RAM disassembly 20270101
+Copyright=&#169; 1987 Hewson Consultants Ltd<br />&#169; 2027 ArcadeGeek LTD.
 Repository=https://github.com/pobtastic/zynaps/
 Canonical=https://skoolkit.arcadegeek.co.uk/zynaps/
 GameIndexUrl=https://skoolkit.arcadegeek.co.uk/zynaps/
@@ -27,11 +27,17 @@ LinkInternalOperands=1
 AddressAnchor={address#IF({base}==16)(:04x)}
 StyleSheet=skoolkit.css;zynaps.css
 
-[PageHeaders]
+[PageHeaders+]
+Asm-g=Game Status Buffer
 GameIndex=The complete<>RAM disassembly
 Locations=Levels
 
 [Titles+]
+Asm-g=Game Status Buffer entry at {entry[address]}
+GameStatusBuffer=Game Status Buffer
+GraphicGlitches=Graphic Glitches
+MemoryMap=Memory Map
+UnusedMap=Unused Addresses
 Locations=Levels
 
 [Paths+]
@@ -53,6 +59,16 @@ SectionPrefix=Location
 
 [Page:Sounds]
 SectionPrefix=Audio
+
+[Index:DataTables:Data Tables And Buffers]
+GameStatusBuffer
+
+[Index:MemoryMaps:Memory Maps]
+MemoryMap
+RoutinesMap
+DataMap
+MessagesMap
+UnusedMap
 
 [Index:Graphics:Graphics And Sounds]
 Graphics
